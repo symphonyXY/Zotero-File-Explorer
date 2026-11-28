@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-28",
+  "selection": "User-approved B v2, smaller magnifying glass",
+  "tool": "built-in image_gen; existing chosen image, no new generation",
+  "edit_prompt": "Mode: built-in image_gen; transparent_background=true\nEdit target: main-b-1024.png\n\nUse case: precise-object-edit.\nImage 1: EDIT TARGET — candidate B application icon. Make ONE small compositional adjustment only.\nReduce the ENTIRE magnifying glass (circular lens, silver-white ring AND attached 45-degree down-right handle) uniformly to about 78% of its current linear size (roughly 22% smaller). Keep it floating at the lower-right foreground of the blue document card, with its center in the same lower-right area; keep a natural slightly overlapping card edge visible through the lens. It must remain one intact clean magnifying glass with an exactly circular clear lens, curved refractive crescent highlights, and a straight single handle.\nKeep EVERYTHING ELSE unchanged: the same centered ice-white porcelain continuous-curve squircle base, the same 83% canvas coverage and transparent safety margins, the two overlapping translucent luminous blue frosted document cards, rear card slight tilt, three short horizontal white abstract strokes, same blue/white colors and rich but restrained glass refractions, same front-facing perspective and overall card dimensions.\nRestore the naturally continuous underlying card and porcelain where the old larger lens used to be. No ghost ring, no duplicate handle.\nOutput one square high-resolution RGBA icon with genuine transparent background and clean smooth outer alpha edge. Preserve transparency. No text, letters, Z, arrows, folders, red marks, neon glow or added decorations. No labels or comparison board.\n",
+  "original_generation_prompts": {
+    "mode": "built-in image_gen",
+    "use_case": "stylized-concept",
+    "initial": {
+      "A": "Use case: stylized-concept\nAsset type: premium desktop application icon, single square 1024x1024 RGBA PNG.\nPrimary request: Apple OS 27 liquid-glass structure with OriginOS 7 warm optical depth. Minimal, quiet, polished native macOS system app quality.\nScene/backdrop: genuinely fully transparent alpha outside the icon, including corners; no white rectangle, no checkerboard pixels.\nComposition: front view, centered classic Apple continuous-curve SQUIRCLE white porcelain base plate (not a circle, not a folder). The base occupies exactly 83% of canvas width and height (about x=87..937,y=87..937). Keep all artwork and very soft bottom contact shadow inside canvas with generous transparent margin, no clipping.\nThree layers: (1) ice-clear white porcelain base #FBFDFF to #EBF2FB, hairline 1px top glass highlight and faint cool gray contour, readable on dark and pale Windows taskbars. (2) Exactly TWO translucent frosted blue DOCUMENT CARDS, slightly overlapping, upright portrait rounded rectangles; rear card pale mist blue tilted only 5 degrees, foreground card upright glass blue #007AFF to #4D8BFF, only 2–3 restrained short straight white frosted horizontal strokes suggesting abstract text. (3) ONE clear refractive liquid-glass magnifying lens floating at the lower right foreground; silver-white subtly blue warm rounded ring, highly transparent curved lens, soft crescent edge reflection; one straight intact handle pointing down-right at 45 degrees. Blue card edge naturally brightens/refracts through lens.\nMaterials: exquisite soft refraction, satin frost, subtle contact depth; cool blue and ice white, no garish bloom.\nText: NONE. No letters, NO Z, no numerals, no logo lettering, no watermark, no red Zotero-like mark. Horizontal document strokes only, never glyphs.\nAvoid: folder silhouettes, file-folder tabs, arrows, neon cyan outer glow, sparkles, tiny decorative objects, complicated background, broken/extra handles, extreme perspective.\n\nVariant A — balanced restrained Apple classic. Calm balanced proportions, two blue cards centered, elegant moderately thin silver-white clear optical ring at lower right, sparse 3 short frosted strokes. Understated, porcelain-soft and timeless. A single finished icon only, no labels, no presentation board.",
+      "B": "Use case: stylized-concept\nAsset type: premium desktop application icon, single square 1024x1024 RGBA PNG.\nPrimary request: Apple OS 27 liquid-glass structure with OriginOS 7 warm optical depth. Minimal, quiet, polished native macOS system app quality.\nScene/backdrop: genuinely fully transparent alpha outside the icon, including corners; no white rectangle, no checkerboard pixels.\nComposition: front view, centered classic Apple continuous-curve SQUIRCLE white porcelain base plate (not a circle, not a folder). The base occupies exactly 83% of canvas width and height (about x=87..937,y=87..937). Keep all artwork and very soft bottom contact shadow inside canvas with generous transparent margin, no clipping.\nThree layers: (1) ice-clear white porcelain base #FBFDFF to #EBF2FB, hairline 1px top glass highlight and faint cool gray contour, readable on dark and pale Windows taskbars. (2) Exactly TWO translucent frosted blue DOCUMENT CARDS, slightly overlapping, upright portrait rounded rectangles; rear card pale mist blue tilted only 5 degrees, foreground card upright glass blue #007AFF to #4D8BFF, only 2–3 restrained short straight white frosted horizontal strokes suggesting abstract text. (3) ONE clear refractive liquid-glass magnifying lens floating at the lower right foreground; silver-white subtly blue warm rounded ring, highly transparent curved lens, soft crescent edge reflection; one straight intact handle pointing down-right at 45 degrees. Blue card edge naturally brightens/refracts through lens.\nMaterials: exquisite soft refraction, satin frost, subtle contact depth; cool blue and ice white, no garish bloom.\nText: NONE. No letters, NO Z, no numerals, no logo lettering, no watermark, no red Zotero-like mark. Horizontal document strokes only, never glyphs.\nAvoid: folder silhouettes, file-folder tabs, arrows, neon cyan outer glow, sparkles, tiny decorative objects, complicated background, broken/extra handles, extreme perspective.\n\nVariant B — luminous clear OriginOS glass. Slightly higher transparency of both blue cards, rich but restrained inner-edge refraction and gentle sky-blue transmitted light, rounded optical depth, richer sense of layered light than a plain frosted icon. Keep saturation blue, no cyan neon halo. Three short frosted horizontal strokes. Same extremely calm three-layer composition. A single finished icon only, no labels, no presentation board.",
+      "C": "Use case: stylized-concept\nAsset type: premium desktop application icon, single square 1024x1024 RGBA PNG.\nPrimary request: Apple OS 27 liquid-glass structure with OriginOS 7 warm optical depth. Minimal, quiet, polished native macOS system app quality.\nScene/backdrop: genuinely fully transparent alpha outside the icon, including corners; no white rectangle, no checkerboard pixels.\nComposition: front view, centered classic Apple continuous-curve SQUIRCLE white porcelain base plate (not a circle, not a folder). The base occupies exactly 83% of canvas width and height (about x=87..937,y=87..937). Keep all artwork and very soft bottom contact shadow inside canvas with generous transparent margin, no clipping.\nThree layers: (1) ice-clear white porcelain base #FBFDFF to #EBF2FB, hairline 1px top glass highlight and faint cool gray contour, readable on dark and pale Windows taskbars. (2) Exactly TWO translucent frosted blue DOCUMENT CARDS, slightly overlapping, upright portrait rounded rectangles; rear card pale mist blue tilted only 5 degrees, foreground card upright glass blue #007AFF to #4D8BFF, only 2–3 restrained short straight white frosted horizontal strokes suggesting abstract text. (3) ONE clear refractive liquid-glass magnifying lens floating at the lower right foreground; silver-white subtly blue warm rounded ring, highly transparent curved lens, soft crescent edge reflection; one straight intact handle pointing down-right at 45 degrees. Blue card edge naturally brightens/refracts through lens.\nMaterials: exquisite soft refraction, satin frost, subtle contact depth; cool blue and ice white, no garish bloom.\nText: NONE. No letters, NO Z, no numerals, no logo lettering, no watermark, no red Zotero-like mark. Horizontal document strokes only, never glyphs.\nAvoid: folder silhouettes, file-folder tabs, arrows, neon cyan outer glow, sparkles, tiny decorative objects, complicated background, broken/extra handles, extreme perspective.\n\nVariant C — extreme small-size clarity, clean minimalist icon. Simplify the front document to EXACTLY TWO CLEAR frosted white horizontal bars, slightly thicker and widely separated. Bold clean blue card silhouette with little surface texture. Deliberately thicker silver-white optical bevel around the hollow clear magnifying ring, slightly larger lens for clear recognition at 16px and 24px. Keep exactly two cards. No extra ornaments. Maximize calm readable shapes while preserving high-end glass and porcelain materials. Keep precise 83% white base size and clean transparent outer margin. No ambient haze outside base; only extremely faint short shadow immediately below. A single finished icon only, no labels, no presentation board."
+    },
+    "repairs": {
+      "A": "Use case: background-extraction. Image 1 is the EDIT TARGET, candidate A application icon.\nRepair only the outer alpha edge and safety margins. Keep the porcelain squircle, both blue document cards, 3 white strokes, clear silver magnifying glass and intact 45 degree handle visually unchanged.\nRemove ALL ragged white/gray speckles, haze, cyan fringes, cloudy fringe and stray semi-transparent pixels OUTSIDE the porcelain squircle. Entire exterior must be completely clean TRANSPARENT alpha, not black or white. No outer ambient glow. Retain only a tiny smooth, subtle cool gray shadow immediately beneath the base, no large surrounding shadow. Keep exact 83% centered base size with 8.5% empty margin on each side, safe bottom shadow margin. Continuous smooth antialiased squircle edge. Output square premium icon PNG with actual transparent alpha, no labels, no text or letters, no arrows, no folder.",
+      "B": "Use case: background-extraction. Image 1 is the EDIT TARGET, candidate B glass app icon.\nOnly refine the background transparency and outer margin. Preserve exactly the 2 translucent blue document cards, 3 sparse frosted bars, subtle inner refractions and the single clear silver-white magnifying lens and 45 degree down-right handle. Preserve the luminous OriginOS glass style.\nClean smooth continuous squircle boundary with no outer haze, no white speckles, no blue fringe, no glow. Outside the white porcelain squircle use actual fully transparent alpha, not painted white or black; retain only an extremely faint compact smooth bottom shadow. Center squircle so its width AND height are 83% of total square canvas, about 8.5% empty transparent margin each side. No clipping. No added text, letters, Z, arrows, red or folders.",
+      "C": "Use case: background-extraction. Image 1 is the EDIT TARGET, candidate C.\nSingle targeted repair: clean outer alpha background and correct base size. Preserve the strong minimalist blue card, EXACTLY TWO thick white frosted horizontal bars, rear tilted mist-blue card, the thick silver-white optical bevel of clear magnifying ring and one intact 45-degree handle. Keep the small-size readability.\nThe white porcelain classic continuous-curve squircle base must occupy exactly 83% width and height, centered with 8.5% transparent margin on all four sides. Remove every cloudy fringe, speckle, blue glow or haze outside the base; keep only an extremely faint compact bottom contact shadow. Exterior is clean real transparent alpha. No letters, Z, text, arrows, folders or other additions. Keep original glass materials and blue-white palette. Output one square transparent PNG."
+    },
+    "outputs": {
+      "A": "Generated images are saved to %USERPROFILE%\\.codex\\generated_images\\01a21fff-46ad-74b0-a2a0-250149c91e96 as %USERPROFILE%\\.codex\\generated_images\\01a21fff-46ad-74b0-a2a0-250149c91e96\\exec-b5e4cdd5-8e08-457d-a4bb-25cbf2c52504.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "B": "Generated images are saved to %USERPROFILE%\\.codex\\generated_images\\01a21fff-46ad-74b0-a2a0-250149c91e96 as %USERPROFILE%\\.codex\\generated_images\\01a21fff-46ad-74b0-a2a0-250149c91e96\\exec-485f63da-0fa2-48c4-bc5e-2e5f696db90d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "C": "Generated images are saved to %USERPROFILE%\\.codex\\generated_images\\01a21fff-46ad-74b0-a2a0-250149c91e96 as %USERPROFILE%\\.codex\\generated_images\\01a21fff-46ad-74b0-a2a0-250149c91e96\\exec-32711909-3949-4135-8933-a439de31f290.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    }
+  },
+  "source_sha256": "b0dfed5e2f5953fc2c6ae9d028cea2612736a922c3811b0402a4059e57670a16",
+  "main_sizes": [16, 24, 32, 48, 64, 128, 256],
+  "tray_sizes": [16, 32],
+  "tray_source": "SVG, independent 16px and 32px rasterization; ICO frames match direct SVG renders",
+  "alpha_preserved": true,
+  "files": {
+    "app-source.png": "b0dfed5e2f5953fc2c6ae9d028cea2612736a922c3811b0402a4059e57670a16",
+    "app.ico": "dfa384bf9c345886174df9923c1862d5b5ebb568c398c23c1a8e1cca35914b26",
+    "app.png": "c7402484466b4fd47b9cfd373b8910f8651d9330ca9b4b4633d97e74f4e98d34",
+    "tray-dark.ico": "782399d13fdfbbdcf687768e9412b91cacad86e9d6cc191e7de73dbe37cfd3bf",
+    "tray-dark.png": "759e008e2b79f806aa69da94b383f7a8bdecee454caa530dec4a05c6ba84d0fd",
+    "tray-dark@2x.png": "e7a502fd17440c0e3dea02c822e386190bb7e5ccd380f4a9ed3c2120ec5a268e",
+    "tray-light.ico": "16d068cb47044e29ac0f81055668836c7638ed65a0c1cd1ae58c3989f1b9feb1",
+    "tray-light.png": "02c948d2f41503f9bcb06c440c77b29217514baf29c74366f32d9192de6ed0ba",
+    "tray-light@2x.png": "4382da24efaa3c4199da1a22db6a3466d06aef270ab5bcfceda5e6aa454bf2d4",
+    "tray.svg": "5fefa3e39c56316a3acb1cb9d50aa8bcb495f407dd841f8fa0908055c9dbe16c"
+  },
+  "validation": {
+    "typecheck": "passed",
+    "tests": {
+      "passed": 80,
+      "failed": 0
+    },
+    "build": "passed",
+    "development_smoke": "passed",
+    "packaged_smoke": {
+      "date": "2026-11-28",
+      "executable": "packaged",
+      "runtime": {
+        "version": "2.0.0",
+        "packaged": true,
+        "electron": "45.5.0",
+        "chromium": "156.0.8078.109",
+        "node": "24.22.3"
+      },
+      "checks": [
+        "approved app/tray hashes, native icon loading, independent 16/32px tray images and live Tray swap",
+        "500 papers virtualized",
+        "quoted search and Ctrl+F",
+        "real CF_HDROP written and verified in PowerShell",
+        "Ctrl multi-selection and two-file CF_HDROP",
+        "attachment expansion and row selection",
+        "settings live preview, language, theme, Escape rollback",
+        "draft recovery, editor persistence, recall masking",
+        "isolated preload and no Markdown script execution",
+        "independent Spotlight search, keyboard copy and Escape",
+        "Electron main process exited",
+        "original attachment SHA-256 unchanged"
+      ],
+      "errors": [],
+      "manual": [
+        "Native mouse drag to Explorer/WeChat and Shift modifiers",
+        "real Zotero authorization/upload",
+        "clean offline PC and DPI 125/150/200%"
+      ]
+    },
+    "installer": {
+      "date": "2026-11-28",
+      "version": "2.0.0",
+      "filename": "release/ZoteroFileExplorer-Setup.exe",
+      "bytes": 122475678,
+      "sha256": "1ddc2c8645cb611802343552f22586480e394640a0c373d9fdf7548084c0a939",
+      "signature": "unsigned",
+      "offlineNsis": true
+    },
+    "installer_icon_extraction": "view_image confirmed adopted new icon",
+    "unexecuted": [
+      "production installation and Windows icon cache refresh",
+      "real physical multi-DPI/high-contrast desktop review",
+      "clean offline PC installation",
+      "real Zotero writes and external mouse drops"
+    ],
+    "resolved_smoke_harness_failures": [
+      "VM dynamic import callback unavailable",
+      "Tray has no getImage method; switched to documented isDestroyed and nativeImage validation"
+    ]
+  },
+  "maintenance": {
+    "backup_manifest": "%LOCALAPPDATA%\\ZoteroFileExplorer-Maintenance\\icon-adoption-1b24acdc5ff74fc9aad0db05da9e4c61\\manifest.json",
+    "candidate_cleanup_manifest": "%LOCALAPPDATA%\\ZoteroFileExplorer-Maintenance\\2026-11-28T03-18-36.255Z-icon-candidates-11ad6441.json",
+    "packaging_cleanup_manifest": "%LOCALAPPDATA%\\ZoteroFileExplorer-Maintenance\\2026-11-28T03-20-12.053Z-package-7f56a8cc.json",
+    "deleted_candidate_files": 38,
+    "deleted_packaging_files": 105,
+    "retained": [
+      "old app artwork and installer in scoped external backup",
+      "known Git checkpoint 2ab1bdb",
+      "concepts and unknown files",
+      "new verified installer",
+      "historical optional design script"
+    ]
+  }
+}

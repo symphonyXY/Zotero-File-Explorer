@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-28",
+  "version": "1.0.0",
+  "scope": "Local installer width and image aspect-ratio correction; no remote publication",
+  "layout": {
+    "outerDialogUnitsBefore": 331,
+    "outerDialogUnitsAfter": 415,
+    "extraWidthDialogUnits": 84,
+    "imageStretch": "AspectFitHeight",
+    "sidebarSourcePixels": [328, 628],
+    "headerSourcePixels": [300, 114],
+    "observedChineseWindowPixels": [1092, 749],
+    "observedEnglishWindowPixels": [1092, 665],
+    "historicalChineseWindowPixels": [872, 749],
+    "generatedResources": "out/installer-ui (rebuildable and ignored)",
+    "resourceValidation": "DIALOGEX parse, horizontal-only byte changes, preserved IDs/fonts/vertical geometry, PE resource round-trip",
+    "runtimeDependencyAdded": false,
+    "buildDependencyPinned": "resedit 1.7.2 (already present transitively)"
+  },
+  "preview": {
+    "locales": ["zh-CN", "en-US"],
+    "pages": ["welcome", "scope", "directory", "progress", "finish"],
+    "filesInstalled": false,
+    "registryWritten": false,
+    "screenshots": [
+      "wide-welcome-zh-preview.jpg",
+      "wide-scope-zh-preview.jpg",
+      "wide-finish-zh-preview.jpg",
+      "wide-welcome-en-preview.jpg",
+      "wide-directory-en-preview.jpg",
+      "wide-progress-en-preview.jpg",
+      "wide-finish-en-preview.jpg"
+    ],
+    "resolvedDuringPreview": [
+      "Header aspect-fit image initially extended beyond the right edge; widened its right-aligned container and rechecked both locales",
+      "Directory edit field did not use the added width; extended it and rechecked next to Browse",
+      "Show details button initially shifted; kept left-aligned buttons at their original x position and rechecked"
+    ]
+  },
+  "actualInstaller": {
+    "status": "passed",
+    "filename": "release/ZoteroFileExplorer-Setup.exe",
+    "sha256": "b52d4c664626ce2b2154f22cd36610eb9757e1a4cd45f10064dc527b98de89ee",
+    "locale": "zh-CN",
+    "pagesInspected": ["welcome", "scope", "directory"],
+    "exitedBeforeInstallation": true,
+    "noClippingOrOverlapObserved": true,
+    "screenshots": ["wide-welcome-zh.jpg", "wide-directory-zh.jpg"],
+    "uninstallerLayout": "Kept the original templates; widened resources are selected only for the installer"
+  },
+  "passed": [
+    "npm run installer:assets",
+    "npm run installer:preview (both locales, warnings as errors)",
+    "npm run typecheck",
+    "npm test: 86 passed",
+    "npm run build",
+    "npm run smoke",
+    "npm run benchmark: 500/5000/20000 synthetic papers",
+    "Final npm run build:exe and packaged smoke",
+    "Actual installer welcome/scope/directory UI inspection and cancellation",
+    "npm run release:verify",
+    "npm run check:docs",
+    "npm run check:repo",
+    "git diff --check"
+  ],
+  "failedChecksRemaining": [],
+  "unexecuted": [
+    "Fresh offline PC installation, elevation, uninstall and upgrade",
+    "Multiple DPI and high-contrast system combinations",
+    "Real Zotero writes and external mouse drops",
+    "Paint, event-loop latency and display FPS measurements"
+  ],
+  "maintenance": {
+    "checkpoint": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/installer-width-9cc75de1b76947839c5b50b14f252364/manifest.json",
+    "packageManifests": [
+      "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T07-24-28.780Z-package-608432ca.json",
+      "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T07-25-25.751Z-package-8098b898.json"
+    ],
+    "packageDeletedFiles": 217,
+    "packageDeletedBytes": 1003723367,
+    "previewManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T07-26-23.881Z-maintenance-2f3f7861.json",
+    "applyManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T07-26-29.819Z-maintenance-f1a4de16.json",
+    "additionalDeletedFiles": 0,
+    "retained": [
+      "Current branch and concurrent source changes",
+      "Source definitions, bitmap assets and UI screenshots",
+      "Developer dependencies and user data",
+      "Current installer/checksum and unchanged earlier source ZIP/checksum pair",
+      "External backup of previous installer and pre-task working files"
+    ]
+  }
+}

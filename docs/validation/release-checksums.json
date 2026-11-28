@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-28",
+  "version": "1.0.0",
+  "installer": {
+    "date": "2026-11-28",
+    "version": "1.0.0",
+    "filename": "release/ZoteroFileExplorer-Setup.exe",
+    "bytes": 122990238,
+    "sha256": "c5be7753e4059b304ccdb48550c7ba61a83c97f1de37f4550af723dc2f19d327",
+    "checksumFile": "release/SHA256SUMS.txt",
+    "signature": "unsigned",
+    "offlineNsis": true
+  },
+  "checksumFile": "release/SHA256SUMS.txt",
+  "checksumBytes": 95,
+  "sameHashInChecksumAndValidationJson": true,
+  "checksPassed": [
+    "typecheck",
+    "86 unit tests",
+    "production build",
+    "development smoke (passed on rerun after one screenshot stability timeout)",
+    "packaged smoke",
+    "offline NSIS full build with automatic checksum generation",
+    "500/5000/20000 synthetic benchmark",
+    "release:verify",
+    "check:docs",
+    "check:repo",
+    "git diff --check"
+  ],
+  "failedChecksRemaining": [],
+  "resolvedDuringTask": [
+    "First full build passed packaged smoke but its final directory guard rejected the existing current-version source ZIP/checksum pair. The guard now allows only that optional exact-name pair; complete build:exe rerun passed.",
+    "First development smoke timed out waiting for titlebar screenshot stability and consequently did not reach draft checks. The unchanged full test passed on rerun; the original failure report is retained externally."
+  ],
+  "failedSmokeEvidence": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-17-05.392Z-github-publication/development-smoke-first-failure.json",
+  "manualUnexecuted": [
+    "fresh offline PC installation",
+    "real Zotero authorization and external mouse drops",
+    "multi-DPI and real install/uninstall/upgrade combinations"
+  ],
+  "maintenance": {
+    "checkpoint": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-17-05.392Z-github-publication",
+    "packageManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-20-46.256Z-package-d075866a.json",
+    "packageDeletedFiles": 104,
+    "packageDeletedBytes": 501561380,
+    "retained": [
+      "Current source, approved offline assets, lock file, tests and docs",
+      "Original local branch and Git history",
+      "Developer dependencies and user runtime data",
+      "Current installer/checksum and source ZIP/checksum",
+      "Remote old history and Release assets backed up outside project"
+    ]
+  }
+}

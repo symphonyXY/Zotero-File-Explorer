@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-28",
+  "version": "1.0.0",
+  "source": "assets/icons/app-source.png",
+  "sourceSha256": "b0dfed5e2f5953fc2c6ae9d028cea2612736a922c3811b0402a4059e57670a16",
+  "crop": {
+    "x": 77,
+    "y": 78,
+    "width": 869,
+    "height": 869
+  },
+  "method": "Deterministic export from approved source; about 1% safety margin, no artwork redraw.",
+  "localNative32pxComparison": {
+    "threshold": 128,
+    "edgeVisibleBounds": [0, 0, 32, 32],
+    "chromeVisibleBounds": [0, 0, 32, 32],
+    "appVisibleBounds": [0, 0, 32, 32]
+  },
+  "assets": [
+    {
+      "file": "assets/icons/app-source.png",
+      "sha256": "b0dfed5e2f5953fc2c6ae9d028cea2612736a922c3811b0402a4059e57670a16",
+      "bytes": 799876,
+      "size": [1024, 1024]
+    },
+    {
+      "file": "assets/icons/app.png",
+      "sha256": "ef85c3881b71365c5e7bd2fc405340104f4c0b1fafb5dceb099715005f5447eb",
+      "bytes": 309223,
+      "size": [512, 512]
+    },
+    {
+      "file": "assets/icons/app.ico",
+      "sha256": "313fc8701cbe171b9072db25f125063042ea8b5748886da8af67291c072cb8c2",
+      "bytes": 124740,
+      "frames": [
+        {
+          "size": [16, 16],
+          "alpha128Bounds": [0, 0, 16, 16]
+        },
+        {
+          "size": [24, 24],
+          "alpha128Bounds": [0, 0, 24, 24]
+        },
+        {
+          "size": [32, 32],
+          "alpha128Bounds": [0, 0, 32, 32]
+        },
+        {
+          "size": [48, 48],
+          "alpha128Bounds": [1, 0, 48, 48]
+        },
+        {
+          "size": [64, 64],
+          "alpha128Bounds": [1, 1, 63, 63]
+        },
+        {
+          "size": [128, 128],
+          "alpha128Bounds": [1, 1, 127, 127]
+        },
+        {
+          "size": [256, 256],
+          "alpha128Bounds": [3, 3, 253, 253]
+        }
+      ]
+    }
+  ]
+}

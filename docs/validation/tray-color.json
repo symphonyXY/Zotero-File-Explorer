@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-28",
+  "version": "1.0.0",
+  "scope": "Local color tray icon fix; no remote publication or production installation",
+  "behavior": "Window/taskbar and Tray share app.ico; theme updates no longer replace the tray with monochrome artwork",
+  "installer": {
+    "filename": "release/ZoteroFileExplorer-Setup.exe",
+    "sha256": "d0c973501c710ca7d7f52c42a4d26bab36c70f7f1f0ba4b0b964155eccef7bc9",
+    "checksumFile": "release/SHA256SUMS.txt"
+  },
+  "passed": [
+    "npm run typecheck",
+    "npm test: 86 passed",
+    "npm run build",
+    "npm run smoke: color ICO native Tray creation, hashes and existing UI checks",
+    "npm run build:exe: NSIS and packaged smoke",
+    "npm run benchmark: 500/5000/20000 synthetic papers",
+    "npm run release:verify",
+    "npm run check:docs",
+    "npm run check:repo",
+    "git diff --check"
+  ],
+  "failed": [],
+  "unexecuted": [
+    "Production installation and actual desktop tray visual confirmation",
+    "Multiple DPI, high contrast and fresh offline PC installation",
+    "Real Zotero writes and external mouse drops",
+    "Paint, event-loop latency and display FPS measurements"
+  ],
+  "maintenance": {
+    "checkpoint": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/tray-color-8810ebc7447348f6931ab0e8a81becd5/manifest.json",
+    "packageManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T07-14-27.360Z-package-3787fe88.json",
+    "packageDeletedFiles": 105,
+    "packageDeletedBytes": 501561905,
+    "previewManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T07-14-45.963Z-maintenance-8de87b47.json",
+    "applyManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T07-14-49.852Z-maintenance-4b7b8981.json",
+    "applyDeletedFiles": 2,
+    "applyDeletedBytes": 29374,
+    "retained": [
+      "Current branch, concurrent source edits and user data",
+      "Approved icon artwork and legacy monochrome assets",
+      "Developer dependencies, installer and updated checksum",
+      "Existing source ZIP/checksum pair, unchanged and predating this local fix",
+      "Validation reports and external backup of previous installer and touched files"
+    ]
+  }
+}

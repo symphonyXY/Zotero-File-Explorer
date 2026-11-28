@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-28",
+  "version": "1.0.0",
+  "filename": "release/ZoteroFileExplorer-Setup.exe",
+  "bytes": 122990894,
+  "sha256": "331ab6a8322532ea4e2e2200e392db5f136654b51e94f4c15ca8d3c3dc3dde35",
+  "checksumFile": "release/SHA256SUMS.txt",
+  "signature": "unsigned",
+  "offlineNsis": true
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-28",
+  "version": "1.0.0",
+  "repository": "https://github.com/symphonyXY/Zotero-File-Explorer",
+  "release": "https://github.com/symphonyXY/Zotero-File-Explorer/releases/tag/v1.0.0",
+  "presentation": "One parentless initial commit on main; v1.0.0 points to the same commit; existing Release assets refreshed",
+  "included": [
+    "Color taskbar/tray icon",
+    "Wide installer with aspect-preserving images",
+    "Initial-release README and CHANGELOG"
+  ],
+  "installerSha256": "331ab6a8322532ea4e2e2200e392db5f136654b51e94f4c15ca8d3c3dc3dde35",
+  "passedLocal": [
+    "TypeScript typecheck",
+    "86 unit tests",
+    "Production build",
+    "Development and packaged Electron smoke",
+    "Complete offline NSIS build",
+    "500/5000/20000 synthetic library benchmark",
+    "check:docs, check:repo, release:verify and git diff --check"
+  ],
+  "failedLocal": [],
+  "unexecuted": [
+    "Fresh offline PC installation and multiple DPI combinations",
+    "Real Zotero write authorization and external mouse drops",
+    "Production installation, upgrade and uninstall",
+    "Paint, event-loop latency and display FPS measurements"
+  ],
+  "sourceArchive": "Exported directly from the publication commit, with .git, dependencies, generated output and runtime data excluded",
+  "publicationEvidence": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/github-refresh-7d3c7b36b999423ca03dfafac3e51330/publication-result.json",
+  "maintenance": {
+    "checkpoint": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/github-refresh-7d3c7b36b999423ca03dfafac3e51330/source-before-manifest.json",
+    "packageManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T07-34-57.741Z-package-c83aabbb.json",
+    "deletedBuildFiles": 109,
+    "deletedBuildBytes": 501603818,
+    "previewManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T07-35-38.749Z-maintenance-96bb1a72.json",
+    "applyManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T07-35-38.827Z-maintenance-ab7769a4.json",
+    "additionalDeletedFiles": 0,
+    "retained": [
+      "Original local branch, index and work in progress",
+      "Source, approved assets, screenshots, dependencies and user data",
+      "Current installer/source archives and checksum files",
+      "Remote Dependabot pull requests and branches",
+      "External backup of local history, previous remote mirror and four verified previous Release assets"
+    ]
+  }
+}
