@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-28",
+  "version": "1.0.0",
+  "status": "completed local preparation; no remote publication",
+  "checkpoint": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-06-08.955Z-github-cleanup-checkpoint",
+  "obsoleteBackup": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-06-31.382Z-github-obsolete-backup",
+  "deletionManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-07-43.810Z-github-obsolete-040cf5ab.json",
+  "deletedFiles": 34,
+  "deletedBytes": 10952546,
+  "deletedTargets": [
+    "assets/icons/concepts/2026-11-26",
+    "assets/icons/concepts/2026-11-28-glass",
+    "scripts/build_icon_candidates.py",
+    "docs/releases/v1.1.0.md"
+  ],
+  "retained": [
+    "Current Electron source, approved assets, tests, installer definitions and license notices",
+    "All preexisting concurrent work and branch",
+    "node_modules development dependencies",
+    "release/ZoteroFileExplorer-Setup.exe and SHA256SUMS.txt",
+    "Git history including Python checkpoint bcfca9c",
+    "User runtime data and original Zotero attachments untouched"
+  ],
+  "historicalTextAudit": {
+    "reachableBlobs": 729,
+    "textBlobsChecked": 674,
+    "maxBlobBytes": 2097152,
+    "largerBlobsSkipped": 0,
+    "binaryBlobsSkipped": 55,
+    "personalPathFindings": 4,
+    "tokenOrPrivateKeyPatternFindings": 0,
+    "affectedHistoricalPaths": [
+      "docs/validation/cleanup.json",
+      "docs/validation/icons.json",
+      "assets/icons/candidates/generation-prompts.json",
+      "assets/icons/candidates/main-b-v2-quality.json"
+    ],
+    "report": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28-github-history-text-audit.json",
+    "excluded": "Commit metadata, ignored/unreachable objects and binary content. Pattern checks are not a complete secret audit.",
+    "resolution": "Preserve local Git history; deliver current source ZIP without .git or historical objects."
+  },
+  "checksPassed": [
+    "typecheck",
+    "86 tests (including 3 publication checks)",
+    "production build",
+    "development Electron smoke with real CF_HDROP and unchanged synthetic originals",
+    "500/5000/20000 synthetic benchmark (paint/event-loop/display FPS not measured)",
+    "release:verify (original installer hash unchanged)",
+    "check:docs",
+    "check:repo (current file patterns only)",
+    "git diff --check",
+    "clean.ps1 preview then Apply"
+  ],
+  "checksUnexecuted": [
+    "NSIS rebuild and packaged smoke (application and installer unchanged by this cleanup)",
+    "Real Zotero writes, external mouse drops and fresh offline PC installation",
+    "Remote push, tags and GitHub Release publication"
+  ],
+  "checksFailedRemaining": [],
+  "resolvedDuringTask": [
+    "Initial publication scan misclassified the lowercase /api/users route as a home path; corrected case handling and added a regression."
+  ],
+  "warnings": [
+    "Existing Vite chunk size warning (>500 kB); production build succeeded."
+  ],
+  "validationEvidence": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28-github-cleanup-validation",
+  "maintenance": {
+    "qaPreview": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-11-33.111Z-maintenance-87c5eee5.json",
+    "qaApply": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-11-33.194Z-maintenance-527c1f95.json",
+    "qaDeletedFiles": 7,
+    "qaDeletedBytes": 886473,
+    "buildPreview": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-11-55.111Z-github-build-preview-75dafefa.json",
+    "buildApply": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-11-55.125Z-github-build-2020cc80.json",
+    "buildDeletedFiles": 13,
+    "buildDeletedBytes": 1098316,
+    "totalDeletedFiles": 54,
+    "totalDeletedBytes": 12937335,
+    "cleanerFix": "Preview now labels only names outside the known allow-list as unknown.",
+    "finalPreview": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-12-31.361Z-maintenance-cfce7659.json",
+    "finalApply": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T04-12-31.455Z-maintenance-7b5aaf75.json"
+  },
+  "sourceArchive": {
+    "filename": "release/ZoteroFileExplorer-Source-1.0.0.zip",
+    "checksumFile": "release/ZoteroFileExplorer-Source-1.0.0.zip.sha256",
+    "files": 136,
+    "scope": "Current tracked and non-ignored untracked files, excluding deletions. No .git, dependencies, installers, runtime data or historical objects.",
+    "verification": "Every archive entry is compared with the saved SHA-256 inventory after creation; external archive-result.json records the ZIP hash.",
+    "inventory": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28-github-cleanup-validation/source-inventory.json"
+  }
+}

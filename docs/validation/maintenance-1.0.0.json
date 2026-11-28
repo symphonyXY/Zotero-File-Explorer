@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-28",
+  "version": "1.0.0",
+  "checkpoint": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/20261128-112454-v1.0.0-checkpoint",
+  "packageManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T03-38-12.730Z-package-8fd4caac.json",
+  "packageDeletedFiles": 107,
+  "packageDeletedBytes": 501413908,
+  "maintenancePreview": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T03-38-38.249Z-maintenance-43f2cb5a.json",
+  "maintenanceApply": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T03-38-38.332Z-maintenance-53c3b17b.json",
+  "maintenanceDeletedFiles": 0,
+  "retained": [
+    "Source, docs, fixtures, install definitions and Git history",
+    "Approved app-source.png and app/tray exports",
+    "Unknown assets/icons/concepts files",
+    "node_modules developer dependencies",
+    "release/ZoteroFileExplorer-Setup.exe (only final installer)",
+    "User runtime data and Zotero originals untouched"
+  ],
+  "preexistingDeletions": "assets/icons/candidates deletions were already present at task start; no further source or design files deleted",
+  "installerResourceCheck": {
+    "fileVersion": "1.0.0",
+    "productVersion": "1.0.0",
+    "native32pxIconDifferentPixels": 0
+  }
+}

@@ -1,0 +1,24 @@
+name: Windows Electron checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: electron-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: npm
+      - run: npm.cmd ci
+      - run: npm.cmd run typecheck
+      - run: npm.cmd test
+      - run: npm.cmd run build
+      - run: npm.cmd run check:docs
+      - run: npm.cmd run check:repo
+      # Native clipboard and receiver drag acceptance needs an interactive desktop.

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-28",
+  "manifest": "%LOCALAPPDATA%\\ZoteroFileExplorer-Maintenance\\2026-11-28T02-51-01.170Z-migration-b1d6d93d.json",
+  "deletedFiles": 20789,
+  "deletedBytes": 2002154291,
+  "retained": [
+    ".git history including bcfca9c",
+    "assets/icons including concurrent candidate work",
+    "scripts/build_icon_candidates.py",
+    "licenses/OpenSSL-APACHE-2.0.txt",
+    "node_modules",
+    "release/ZoteroFileExplorer-Setup.exe"
+  ],
+  "outsideProjectRetained": "%LOCALAPPDATA%\\ZoteroFileExplorer-Maintenance\\retained-work-icon-candidates-20261128",
+  "taskToolManifest": "%LOCALAPPDATA%\\ZoteroFileExplorer-Maintenance\\2026-11-28T03-04-39.554Z-task-tool-5b3e69f4.json"
+}

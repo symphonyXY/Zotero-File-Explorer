@@ -1,0 +1,140 @@
+{
+  "name": "zotero-file-explorer",
+  "productName": "Zotero File Explorer",
+  "version": "1.0.0",
+  "description": "Offline desktop workspace for Zotero original attachments and Paper Cards",
+  "author": "Zotero File Explorer contributors",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "out/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "node scripts/build.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "icons:build": "node scripts/export-icons.mjs",
+    "installer:assets": "node scripts/build-installer-assets.mjs",
+    "installer:preview": "node scripts/preview-installer.mjs",
+    "release:checksums": "node scripts/release-checksums.mjs",
+    "release:verify": "node scripts/release-checksums.mjs --verify",
+    "check:docs": "node scripts/check-docs.mjs",
+    "check:repo": "node scripts/check-repo.mjs",
+    "build:exe": "node scripts/package.mjs"
+  },
+  "build": {
+    "appId": "org.zoterofileexplorer.electron",
+    "productName": "Zotero File Explorer",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "assets/icons"
+    },
+    "files": [
+      "out/main.cjs",
+      "out/preload.cjs",
+      "out/worker.cjs",
+      "out/renderer/**",
+      "!node_modules/**",
+      "package.json",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/icons/app.ico",
+        "to": "app.ico"
+      },
+      {
+        "from": "assets/icons/app.png",
+        "to": "app.png"
+      },
+      {
+        "from": "assets/icons/tray-light.png",
+        "to": "tray-light.png"
+      },
+      {
+        "from": "assets/icons/tray-light@2x.png",
+        "to": "tray-light@2x.png"
+      },
+      {
+        "from": "assets/icons/tray-dark.png",
+        "to": "tray-dark.png"
+      },
+      {
+        "from": "assets/icons/tray-dark@2x.png",
+        "to": "tray-dark@2x.png"
+      },
+      {
+        "from": "assets/icons/tray-light.ico",
+        "to": "tray-light.ico"
+      },
+      {
+        "from": "assets/icons/tray-dark.ico",
+        "to": "tray-dark.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icons/app.ico",
+      "signExecutable": false,
+      "artifactName": "ZoteroFileExplorer-Setup.exe"
+    },
+    "nsis": {
+      "include": "assets/installer/wizard.nsh",
+      "installerSidebar": "assets/installer/sidebar.bmp",
+      "uninstallerSidebar": "assets/installer/sidebar.bmp",
+      "installerHeader": "assets/installer/header.bmp",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": false,
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ]
+    }
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@tanstack/react-virtual": "3.14.28",
+    "lucide-react": "1.82.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.1",
+    "prettier": "3.10.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "minimatch@>=7 <11.0.1": "11.0.1"
+  },
+  "engines": {
+    "node": ">=26 <27"
+  }
+}

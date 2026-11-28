@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-28",
+  "results": [
+    {
+      "papers": 500,
+      "projectionMs": 12.46,
+      "queryMedianMs": 0.42,
+      "queryP95Ms": 0.67,
+      "heapMb": 9.3,
+      "paintDuration": "not measured",
+      "eventLoopLatency": "not measured",
+      "displayFps": "not measured"
+    },
+    {
+      "papers": 5000,
+      "projectionMs": 50.31,
+      "queryMedianMs": 2.44,
+      "queryP95Ms": 5.9,
+      "heapMb": 54.1,
+      "paintDuration": "not measured",
+      "eventLoopLatency": "not measured",
+      "displayFps": "not measured"
+    },
+    {
+      "papers": 20000,
+      "projectionMs": 155.8,
+      "queryMedianMs": 9.96,
+      "queryP95Ms": 24.7,
+      "heapMb": 74.5,
+      "paintDuration": "not measured",
+      "eventLoopLatency": "not measured",
+      "displayFps": "not measured"
+    }
+  ]
+}

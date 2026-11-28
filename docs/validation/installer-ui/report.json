@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-28",
+  "version": "1.0.0",
+  "previewLocales": ["zh-CN", "en-US"],
+  "previewPages": ["welcome", "scope", "directory", "progress", "finish"],
+  "previewInstalled": false,
+  "actualInstallerPreview": {
+    "locale": "zh-CN",
+    "pages": ["welcome", "scope", "directory"],
+    "exitedBeforeInstallation": true,
+    "screenshot": "docs/validation/installer-ui/welcome-zh.png",
+    "noClippingOrOverlapObserved": true
+  },
+  "packagedAcceptance": "passed on full rebuild",
+  "maintenance": {
+    "checkpoint": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/20261128-114224-installer-ui-checkpoint",
+    "packageManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T03-52-51.093Z-package-693cdfb4.json",
+    "deletedBuildFiles": 109,
+    "deletedBuildBytes": 502137108,
+    "previewManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T03-53-42.369Z-maintenance-b92fe334.json",
+    "applyManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-11-28T03-53-42.452Z-maintenance-581dc54c.json",
+    "additionalDeletedFiles": 0,
+    "retained": [
+      "source and prior concurrent changes",
+      "installer brand BMPs, generator and NSIS definitions",
+      "UI screenshots",
+      "developer dependencies",
+      "unknown assets and user data",
+      "release/ZoteroFileExplorer-Setup.exe",
+      "previous installer and failed attempt evidence in external checkpoint"
+    ]
+  },
+  "checksPassed": [
+    "typecheck",
+    "80 unit tests",
+    "production build",
+    "development Electron smoke",
+    "packaged Electron smoke",
+    "NSIS build",
+    "500/5000/20000 synthetic benchmark",
+    "NSIS bilingual UI fixture compilation with warnings as errors",
+    "zh-CN/en-US UI preview pages",
+    "actual installer welcome/scope/directory and cancellation",
+    "check:docs",
+    "git diff --check"
+  ],
+  "installer": {
+    "date": "2026-11-28",
+    "version": "1.0.0",
+    "filename": "release/ZoteroFileExplorer-Setup.exe",
+    "bytes": 122990246,
+    "sha256": "ef630ebab9ee833ccadb83ffbde47f2deca1da938b73e211a8ad899d0c95f533",
+    "signature": "unsigned",
+    "offlineNsis": true
+  },
+  "fileVersion": "1.0.0",
+  "productVersion": "1.0.0",
+  "initialPackagedAttempt": {
+    "result": "failed waiting for main treegrid (30s timeout), followed by missing-draft assertion because UI flow did not run",
+    "replay": "same packaged binary passed immediate standalone replay",
+    "followup": "removed firstWindow loading-order assumption; main window is selected by URL excluding #quick",
+    "fullRebuildAfterFollowup": "passed",
+    "initialReport": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/20261128-114224-installer-ui-checkpoint/first-packaged-smoke.json"
+  },
+  "unexecuted": [
+    "full fresh offline installation",
+    "administrator elevation",
+    "real uninstall and upgrade/downgrade installation",
+    "multi-DPI and high-contrast system combinations"
+  ],
+  "brandAssets": [
+    {
+      "file": "assets/installer/header.bmp",
+      "dimensions": [300, 114],
+      "bitsPerPixel": 24,
+      "sha256": "2271354203ca2fbc9b90e184b87540cb9c9a2c964238ad16613bc7110963124d"
+    },
+    {
+      "file": "assets/installer/sidebar.bmp",
+      "dimensions": [328, 628],
+      "bitsPerPixel": 24,
+      "sha256": "9c9a9697eb4a5aff6e4fb026b7943fc988de5bbd526232910c23ebc391733bf3"
+    }
+  ],
+  "installerSnapshotNote": "This is the earlier UI acceptance build. The current installer and checksum delivery are recorded in ../installer.json and ../release-checksums.json."
+}
