@@ -12,15 +12,37 @@ const known = [
   "workspace-light.png",
   "settings-dark.png",
   "studio.png",
+  "showcase.cjs",
+  "screenshots.json",
+  "showcase-sessions.json",
 ];
 const targets = known.map((n) => "out/qa/" + n);
-await cleanup(targets, "Verified smoke/benchmark temporary outputs", {
+// Only folders recorded by the screenshot runner are eligible. Unknown QA
+// folders remain untouched; safe-clean validates all ancestors and file links.
+try {
+  const sessions = JSON.parse(
+    await fs.readFile("out/qa/showcase-sessions.json", "utf8"),
+  );
+  if (
+    !Array.isArray(sessions) ||
+    !sessions.every(
+      (p) =>
+        typeof p === "string" &&
+        /^out\/qa\/showcase-data-[A-Za-z0-9]{6}$/.test(p),
+    )
+  )
+    throw Error("Invalid showcase cleanup registry");
+  targets.push(...new Set(sessions));
+} catch (e) {
+  if (e.code !== "ENOENT") throw e;
+}
+await cleanup(targets, "Verified smoke/benchmark/showcase temporary outputs", {
   apply: process.argv.includes("--apply"),
   label: "maintenance",
 });
 try {
   const remaining = (await fs.readdir("out/qa")).filter(
-    (name) => !known.includes(name),
+    (name) => !targets.includes("out/qa/" + name),
   );
   if (remaining.length)
     console.log("Retained unknown QA entries: " + remaining.join(", "));

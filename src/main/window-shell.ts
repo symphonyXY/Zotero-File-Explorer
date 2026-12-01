@@ -7,11 +7,17 @@ import { release } from "node:os";
 import type { Settings } from "../shared/models";
 const supportsMaterial =
   process.platform === "win32" && Number(release().split(".")[2]) >= 22621;
+// DWM acrylic cannot be captured reliably by Chromium on Windows. Only explicit,
+// isolated QA sessions use an opaque native backing; CSS glass remains active.
+const captureSession =
+  process.argv.some((a) => a.startsWith("--data-dir=")) &&
+  (process.argv.includes("--smoke") || process.argv.includes("--capture"));
 export function applyMaterial(w: BrowserWindow, enabled: boolean) {
   if (w.isDestroyed()) return;
-  if (supportsMaterial) w.setBackgroundMaterial(enabled ? "acrylic" : "none");
+  if (supportsMaterial)
+    w.setBackgroundMaterial(enabled && !captureSession ? "acrylic" : "none");
   w.setBackgroundColor(
-    enabled
+    enabled && !captureSession
       ? "#00000000"
       : nativeTheme.shouldUseDarkColors
         ? "#0d1018"
@@ -130,7 +136,7 @@ export async function preferences() {
         resolve({
           transparent,
           animated: out.trim().split(",")[1] !== "0",
-          material: supportsMaterial && transparent,
+          material: supportsMaterial && transparent && !captureSession,
         });
       },
     );

@@ -69,13 +69,13 @@
   object-fit: contain;
 }
 .brand strong {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 .brand small {
   display: block;
   color: var(--secondary);
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 5px;
 }
 .side-scroll {
@@ -86,7 +86,7 @@
 }
 .side-label {
   text-transform: uppercase;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.05em;
   font-weight: 500;
   color: var(--muted);
@@ -101,12 +101,12 @@
   align-items: center;
   gap: 9px;
   width: 100%;
-  height: 36px;
+  min-height: 38px;
   padding: 0 10px;
   margin: 3px 0;
   border-radius: 10px;
   color: var(--secondary);
-  font-size: 12px;
+  font-size: 14px;
   text-align: left;
 }
 .side-item.active {
@@ -127,7 +127,7 @@
 }
 .side-item b {
   margin-left: auto;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   background: var(--subtle);
   padding: 2px 6px;
@@ -144,6 +144,8 @@
   border: 0;
   box-shadow: none;
   padding-left: 9px;
+  font-size: 14px;
+  min-height: 38px;
 }
 .side-bottom > .btn > span {
   width: 100%;
@@ -153,14 +155,14 @@
 .side-bottom small {
   margin-left: auto;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
 }
 .side-tools {
   display: flex;
   margin-top: 4px;
 }
 .side-tools .btn {
-  font-size: 10px;
+  font-size: 14px;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -187,8 +189,8 @@
   align-items: center;
   padding: 0 0 0 calc(var(--depth, 0) * 10px);
   border-radius: 8px;
-  min-height: 31px;
-  font-size: 11px;
+  min-height: 34px;
+  font-size: 14px;
 }
 .collection-line:hover {
   background: var(--subtle);
@@ -220,11 +222,12 @@ svg.expanded {
   gap: 7px;
   min-width: 0;
   flex: 1;
-  height: 31px;
+  min-height: 34px;
   padding: 0 4px;
   border-radius: 7px;
   text-align: left;
   color: var(--secondary);
+  font-size: 14px;
 }
 .collection-name span {
   white-space: nowrap;
@@ -232,7 +235,7 @@ svg.expanded {
   text-overflow: ellipsis;
 }
 .unfiled {
-  font-size: 10px;
+  font-size: 14px;
   margin-left: 15px;
   width: calc(100% - 15px);
 }
@@ -712,4 +715,15 @@ mark {
   .clear-filter {
     margin-left: 0;
   }
+}
+
+.sidebar svg {
+  flex-shrink: 0;
+}
+.side-bottom > .btn > span {
+  flex-wrap: wrap;
+}
+.side-tools .btn > span {
+  white-space: normal;
+  text-align: left;
 }

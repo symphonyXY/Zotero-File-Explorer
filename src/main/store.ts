@@ -12,6 +12,7 @@ import {
 } from "../shared/models";
 import { validateApiUrl } from "./local-api";
 import { validateRules } from "../shared/classification";
+import { validateCardTemplates } from "../shared/cards";
 import {
   validateSnapshot,
   validateOverrides,
@@ -30,6 +31,8 @@ export async function atomicJson(filename: string, data: unknown) {
   await fs.rename(tmp, filename);
 }
 export function validateSettings(s: Settings) {
+  if (!s || typeof s !== "object") throw Error("invalid_settings");
+  validateCardTemplates(s.customCardTemplates);
   validateApiUrl(s.apiUrl);
   validateRules(s.rules);
   if (
@@ -58,7 +61,12 @@ export function validateSettings(s: Settings) {
     !s.columns.includes("title") ||
     s.columns.some((c) => !Object.hasOwn(defaults.columnWidths, c)) ||
     s.sidebarWidth < 180 ||
-    s.sidebarWidth > 360
+    !Number.isFinite(s.sidebarWidth) ||
+    s.sidebarWidth > 380 ||
+    typeof s.defaultCardTemplate !== "string" ||
+    !/^(quick|deep|survey|blank|custom-[a-zA-Z0-9-]{1,80})$/.test(
+      s.defaultCardTemplate,
+    )
   )
     throw Error("invalid_settings");
   for (const v of Object.values(s.columnWidths))
@@ -115,11 +123,16 @@ export class Store {
   }
   async load() {
     await fs.mkdir(this.directory, { recursive: true });
-    this.settings = await this.read(
-      "settings",
-      this.settings,
-      validateSettings,
-    );
+    this.settings = await this.read("settings", this.settings, (value) => {
+      if (!value || typeof value !== "object" || Array.isArray(value))
+        throw Error("invalid_settings");
+      // Only missing new fields are migrated; malformed values remain errors.
+      if (!Object.hasOwn(value, "defaultCardTemplate"))
+        value.defaultCardTemplate = defaults.defaultCardTemplate;
+      if (!Object.hasOwn(value, "customCardTemplates"))
+        value.customCardTemplates = [];
+      validateSettings(value);
+    });
     this.snapshot = await this.read("index", this.snapshot, validateSnapshot);
     this.overrides = await this.read("overrides", {}, validateOverrides);
     this.stars = new Set(

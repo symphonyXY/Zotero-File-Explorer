@@ -86,7 +86,7 @@ export function Sidebar({
               className="collection-name"
               onClick={() => choose(library, c.key)}
             >
-              <Folder size={14} />
+              <Folder size={16} />
               <span>{c.name}</span>
             </button>
           </div>
@@ -149,7 +149,7 @@ export function Sidebar({
                   className="side-item unfiled"
                   onClick={() => choose(l.id, "__unfiled__")}
                 >
-                  <Folder size={14} />
+                  <Folder size={16} />
                   <span>{t("unfiled")}</span>
                 </button>
               </div>
@@ -204,7 +204,7 @@ export function Sidebar({
           if (e.currentTarget.hasPointerCapture(e.pointerId))
             ws.setSettings({
               ...settings,
-              sidebarWidth: Math.max(180, Math.min(360, e.clientX)),
+              sidebarWidth: Math.max(180, Math.min(380, e.clientX)),
             });
         }}
         onPointerUp={(e) => {

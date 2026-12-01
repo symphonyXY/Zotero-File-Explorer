@@ -60,7 +60,7 @@ await fs.writeFile(
   "docs/validation/installer.json",
   JSON.stringify(
     {
-      date: "2026-11-28",
+      date: new Date().toISOString().slice(0, 10),
       version: JSON.parse(await fs.readFile("package.json", "utf8")).version,
       filename: "release/ZoteroFileExplorer-Setup.exe",
       bytes: (await fs.stat(final)).size,

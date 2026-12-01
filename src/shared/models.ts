@@ -1,4 +1,5 @@
 // 跨进程只传普通数据；文献身份始终包含实例、库、条目。
+import type { CardTemplate } from "./cards";
 export type State = "original" | "translated" | "review" | "excluded";
 export interface Rule {
   name: string;
@@ -123,6 +124,8 @@ export interface Settings {
   columns: string[];
   columnWidths: { [key: string]: number };
   rules: Rule[];
+  defaultCardTemplate: string;
+  customCardTemplates: CardTemplate[];
   windowBounds?: { width: number; height: number; x?: number; y?: number };
 }
 export const defaults: Settings = {
@@ -140,7 +143,7 @@ export const defaults: Settings = {
   autostart: false,
   inspector: true,
   sidebar: true,
-  sidebarWidth: 230,
+  sidebarWidth: 256,
   sort: "title",
   descending: false,
   columns: ["title", "authors", "year", "status", "cardState"],
@@ -157,6 +160,8 @@ export const defaults: Settings = {
     library: 90,
   },
   rules: [],
+  defaultCardTemplate: "quick",
+  customCardTemplates: [],
 };
 export interface Draft {
   attachment: string;

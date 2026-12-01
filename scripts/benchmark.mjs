@@ -58,6 +58,6 @@ for (const count of [500, 5000, 20000]) {
 }
 await fs.writeFile(
   path.join(output, "performance.json"),
-  JSON.stringify({ date: "2026-11-28", results }, null, 2),
+  JSON.stringify({ date: new Date().toISOString(), results }, null, 2),
 );
 console.log(JSON.stringify(results, null, 2));

@@ -16,7 +16,7 @@ import { LocalApi } from "./local-api";
 import { synchronize } from "./sync";
 import { detectDirectories, validPaths, readBounded } from "./paths";
 import { PaperCards, newDraft } from "./paper-cards";
-import { cardTemplate, PREVIEW_LIMIT } from "../shared/cards";
+import { resolveCardTemplate, PREVIEW_LIMIT } from "../shared/cards";
 const port = parentPort!,
   store = new Store(workerData.directory);
 let papers: Paper[] = [],
@@ -220,7 +220,13 @@ async function run(command: string, p: any) {
           ? await svc.read(p.target, candidates[0].key)
           : candidates.length > 1
             ? null
-            : newDraft(cardTemplate(store.settings.language === "en"));
+            : newDraft(
+                resolveCardTemplate(
+                  store.settings.defaultCardTemplate,
+                  store.settings.customCardTemplates,
+                  store.settings.language === "en",
+                ),
+              );
       if (p.reload) await store.setDraft(identity(p.target), null);
       return { target: p.target, draft, candidates, restored: false };
     }

@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-01",
+  "status": "Unreleased local offline-installer delivery; version unchanged; no tag, push or remote release",
+  "checks": {
+    "typecheck": "passed",
+    "test": "103 passed",
+    "build": "passed; Vite main chunk >500 kB warning",
+    "smoke": "passed",
+    "docs": "passed",
+    "repo": "passed",
+    "buildExe": "passed: typecheck, 103 tests, third-party notices, installer assets, production build, offline NSIS and packaged EXE smoke",
+    "releaseVerify": "passed: release/SHA256SUMS.txt matches installer SHA-256"
+  },
+  "smoke": {
+    "date": "2026-12-01T11:46:30.974Z",
+    "executable": "development",
+    "runtime": {
+      "version": "1.0.0",
+      "packaged": false,
+      "electron": "45.5.0",
+      "chromium": "156.0.8078.109",
+      "node": "24.22.3"
+    },
+    "checks": [
+      "approved app icon hashes, native icon loading and native Tray creation with the taskbar color ICO",
+      "main workspace selected by URL, independent of quick-window loading order",
+      "500 papers virtualized",
+      "sidebar clickable items uniformly 14px",
+      "no atomic island or transparency control on initial workspace",
+      "quoted search and Ctrl+F",
+      "real CF_HDROP written and verified in PowerShell",
+      "Ctrl multi-selection and two-file CF_HDROP",
+      "attachment expansion and row selection",
+      {
+        "transparencyVisualDifference": {
+          "meanRgbDifference": 12.530475186715833,
+          "changedPixelRatio": 0.9935103372603372
+        },
+        "solidColor": "rgb(255, 255, 255)",
+        "clearColor": "rgba(255, 255, 255, 0.16)",
+        "nativeDesktopMaterial": false
+      },
+      "transparency 0/100 visible pixels, saved values, quick window propagation, cancel rollback and system solid fallback",
+      "ordinary status bar copy-error retry",
+      "settings live preview, language, theme, Escape rollback",
+      "block editing/reorder/collapse/delete, modules and metadata, exact mode roundtrip, split toolbar, template confirmation/append, custom template persistence/default/delete, safe reading",
+      "isolated preload and no Markdown script execution",
+      "independent Spotlight search, keyboard copy and Escape",
+      "Electron main process exited",
+      "original attachment SHA-256 unchanged"
+    ],
+    "errors": [],
+    "manual": [
+      "Native mouse drag to Explorer/WeChat and Shift modifiers",
+      "real Zotero authorization/upload",
+      "clean offline PC and DPI 125/150/200%"
+    ]
+  },
+  "benchmark": {
+    "date": "2026-12-01T11:44:26.420Z",
+    "results": [
+      {
+        "papers": 500,
+        "projectionMs": 7.43,
+        "queryMedianMs": 0.41,
+        "queryP95Ms": 0.49,
+        "heapMb": 9.3,
+        "paintDuration": "not measured",
+        "eventLoopLatency": "not measured",
+        "displayFps": "not measured"
+      },
+      {
+        "papers": 5000,
+        "projectionMs": 43.44,
+        "queryMedianMs": 2.93,
+        "queryP95Ms": 5.49,
+        "heapMb": 54.5,
+        "paintDuration": "not measured",
+        "eventLoopLatency": "not measured",
+        "displayFps": "not measured"
+      },
+      {
+        "papers": 20000,
+        "projectionMs": 159.75,
+        "queryMedianMs": 9.12,
+        "queryP95Ms": 24.21,
+        "heapMb": 95.6,
+        "paintDuration": "not measured",
+        "eventLoopLatency": "not measured",
+        "displayFps": "not measured"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "docs/screenshots/workspace-light.png",
+      "width": 3278,
+      "height": 2080,
+      "sha256": "910be3ae4c9ec3add2d8563fb0cda59c244da291332a8eb36a3302f34e546673",
+      "visualReview": "Opened individually; no colored-line corruption, key-text clipping or overlapping controls observed."
+    },
+    {
+      "path": "docs/screenshots/studio-blocks.png",
+      "width": 3278,
+      "height": 2080,
+      "sha256": "11082033057697cf6efff1b57801c6dd494ffaea7bf13d914cd7535d1a196382",
+      "visualReview": "Opened individually; no colored-line corruption, key-text clipping or overlapping controls observed."
+    },
+    {
+      "path": "docs/screenshots/settings-dark.png",
+      "width": 3278,
+      "height": 2080,
+      "sha256": "61a617200de27f5d52be2b4b2a0452f3f3b7c7cf6cf8de8d7cc2435328891300",
+      "visualReview": "Opened individually; no colored-line corruption, key-text clipping or overlapping controls observed."
+    },
+    {
+      "path": "docs/screenshots/quick-search.png",
+      "width": 1758,
+      "height": 1040,
+      "sha256": "93c686527a36c0f397349b958e1afd01a2c3cbf946985b95c3479dd0d0c89485",
+      "visualReview": "Opened individually; no colored-line corruption, key-text clipping or overlapping controls observed."
+    }
+  ],
+  "cleanup": {
+    "status": "completed",
+    "previewManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T11-46-52.488Z-maintenance-3b703c5b.json",
+    "applyManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T11-47-04.936Z-maintenance-31f6f6f5.json",
+    "resultManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T11-47-04.936Z-maintenance-31f6f6f5.json.result.json",
+    "filesDeleted": 399,
+    "bytesDeleted": 53178014,
+    "qaRemaining": [],
+    "retained": [
+      "source, fixtures, scripts and documentation",
+      "four formal showcase PNGs and two updated legacy screenshot links",
+      "development dependencies and production out/ build",
+      "existing installer and release files; unknown files",
+      "real Zotero files and user data untouched"
+    ]
+  },
+  "checkpoint": "refs/checkpoints/before-card-studio-20261201",
+  "packaging": {
+    "date": "2026-12-01",
+    "installer": {
+      "date": "2026-12-01",
+      "version": "1.0.0",
+      "filename": "release/ZoteroFileExplorer-Setup.exe",
+      "bytes": 122995913,
+      "sha256": "89459dd870410e0a4b3e2b5c43a487c451ed2a06f515b291b30bc8f8147eaa45",
+      "checksumFile": "release/SHA256SUMS.txt",
+      "signature": "unsigned",
+      "offlineNsis": true
+    },
+    "installerReport": "docs/validation/installer.json",
+    "smokeReport": "docs/validation/smoke-packaged.json",
+    "smokeConclusion": {
+      "packaged": true,
+      "version": "1.0.0",
+      "errors": [],
+      "checks": 18
+    },
+    "releaseVerify": {
+      "command": "npm.cmd run release:verify",
+      "passed": true,
+      "sha256": "89459dd870410e0a4b3e2b5c43a487c451ed2a06f515b291b30bc8f8147eaa45"
+    },
+    "formalScreenshots": {
+      "allFourUnchanged": true,
+      "verification": "SHA-256 compared with pre-packaging checkpoint"
+    },
+    "validationScreenshots": [
+      {
+        "path": "docs/validation/workspace-light.png",
+        "width": 2160,
+        "height": 1353,
+        "sha256": "999e6f71b9d000487e42ed4df15ac7b2f82562cabec91cc8a914f3eb6d437c32",
+        "visualReview": "Opened after build:exe copied packaged-smoke images; clear, no colored-line corruption observed."
+      },
+      {
+        "path": "docs/validation/studio.png",
+        "width": 2160,
+        "height": 1353,
+        "sha256": "24b28bb5793b94df69eb9432e453e8e3834a3789861619c20743f700d23c8820",
+        "visualReview": "Opened after build:exe copied packaged-smoke images; clear, no colored-line corruption observed."
+      }
+    ],
+    "cleanup": {
+      "status": "completed",
+      "manifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-11-37.426Z-package-0aede5ac.json",
+      "resultManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-11-37.426Z-package-0aede5ac.json.result.json",
+      "filesDeleted": 106,
+      "bytesDeleted": 501527482
+    },
+    "maintenance": {
+      "status": "completed",
+      "previewManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-13-04.986Z-maintenance-46e6eca5.json",
+      "applyManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-13-11.170Z-maintenance-c7caf15e.json",
+      "resultManifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-13-11.170Z-maintenance-c7caf15e.json.result.json",
+      "filesDeleted": 0,
+      "bytesDeleted": 0,
+      "remainingQaFiles": 0,
+      "retained": [
+        "source, tests, scripts, documentation and formal screenshots",
+        "development dependencies",
+        "release installer and SHA256SUMS.txt",
+        "existing source ZIP and its checksum",
+        "real Zotero data and original attachments untouched"
+      ]
+    },
+    "checkpoint": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-09-55.089Z-package-checkpoint",
+    "manualNotExecuted": [
+      "Native mouse drag to Explorer/WeChat and Shift modifiers",
+      "real Zotero authorization/upload",
+      "clean offline PC and DPI 125/150/200%"
+    ]
+  }
+}

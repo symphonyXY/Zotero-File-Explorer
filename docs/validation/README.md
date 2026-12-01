@@ -1,12 +1,14 @@
 # 2026-11-28 · Electron 1.0.0 验证
 
+2026-12-01 已重建包含新版速览卡的 1.0.0 离线安装包，通过封装 EXE 冒烟与 release:verify；最新大小、哈希与清理凭证以 [安装包记录](installer.json)和 [本次机器证据](card-studio.json)为准。侧栏、速览卡及 README 更新见 [2026-12-01 本地交付](../releases/2026-12-01-card-studio.md)与[机器证据](card-studio.json)。以下保留首版阶段的验收事实。
+
 当前版本按用户要求重设为 1.0.0。安装向导的后续优化与逐页验收见[安装界面专题](../development/installer.md)。本页记录本机验收事实；公开仓库的新根历史与 v1.0.0 Release 流程见[开源准备](../development/open-source.md)。历史迁移见[2.0.0 记录](../releases/v2.0.0.md)，Python 恢复点 bcfca9c 仅在原开发仓库或项目外备份可用。
 
 ## 已通过
 
 1.0.0 首版同步已将彩色托盘和宽版安装器纳入同一套源码与附件；本轮本地验证和维护凭证见[首版交付记录](first-release.json)。当前安装器哈希见[安装器记录](installer.json)，各历史验证报告保留其阶段性校验值。
 
-最新本地安装包包含安装界面加宽与图片比例修复；当前 UI、构建和清理证据见[安装向导修复记录](installer-ui/width-fix.json)。此前托盘与发布校验记录保留各自阶段的安装包哈希，当前哈希以[安装器记录](installer.json)为准。
+2026-11-28 的本地安装包包含安装界面加宽与图片比例修复；当时 UI、构建和清理证据见[安装向导修复记录](installer-ui/width-fix.json)。此前托盘与发布校验记录保留各自阶段的安装包哈希，当前哈希以[安装器记录](installer.json)为准。
 
 同日托盘修复已将托盘与任务栏统一为彩色 ICO，并重建本地安装包；本轮检查、校验值和清理清单见[托盘修复记录](tray-color.json)。下文 `release-checksums.json` 保留较早发布阶段的事实，当前本地安装包以[安装器记录](installer.json)为准。
 
@@ -19,7 +21,7 @@
 
 ![设置（合成数据）](settings-dark.png)
 
-当前 release 已补齐 SHA256SUMS.txt，完整重建后自动生成并回读验证；[发布校验与本轮清理记录](release-checksums.json)包含最新安装包哈希及清单路径。发布准备中完整 build:exe 已复跑通过；开发冒烟曾遇一次截图稳定帧超时，保留失败现场后完整复跑通过，未跳过检查。
+当前 release 已补齐 SHA256SUMS.txt，完整重建后自动生成并回读验证；[发布校验与本轮清理记录](release-checksums.json)包含该阶段安装包哈希及清单路径。发布准备中完整 build:exe 已复跑通过；开发冒烟曾遇一次截图稳定帧超时，保留失败现场后完整复跑通过，未跳过检查。
 
 ## 合成库性能
 

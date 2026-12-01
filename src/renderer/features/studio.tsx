@@ -5,11 +5,15 @@ import {
   X,
   Copy,
   Save,
-  Eye,
-  EyeOff,
   Bold,
+  Italic,
+  Code,
+  CodeXml,
+  Quote,
+  Table,
   List,
   Heading1,
+  Heading2,
   Minus,
   CheckSquare,
   NotebookPen,
@@ -17,6 +21,12 @@ import {
 } from "lucide-react";
 import type { Paper, Draft, RecordItem } from "../../shared/models";
 import { identity } from "../../shared/models";
+import {
+  appendCardSection,
+  formatPaperMetadataBlock,
+} from "../../shared/cards";
+import { CardBlocks } from "./card-blocks";
+import { CardTools } from "./card-tools";
 import {
   Button,
   IconButton,
@@ -52,8 +62,8 @@ export function Studio({
 }) {
   const { t } = ws,
     tab = tabs.find((v) => identity(v.paper) === active),
-    [mode, setMode] = useState("split"),
-    [reveal, setReveal] = useState(false),
+    [mode, setMode] = useState("blocks"),
+    [moduleOpen, setModuleOpen] = useState(false),
     [saving, setSaving] = useState(false),
     [conflict, setConflict] = useState<Draft | null>(null),
     [confirmDiscard, setConfirmDiscard] = useState(false),
@@ -62,9 +72,9 @@ export function Studio({
     bodyRef = useRef<HTMLDivElement>(null);
   const text = useDebounced(tab?.draft?.text ?? "", 100);
   useEffect(() => {
-    setReveal(false);
     setConflict(null);
     setConfirmDiscard(false);
+    setModuleOpen(false);
   }, [active, mode]);
   const choose = async (key: string) => {
     if (!tab) return;
@@ -77,6 +87,18 @@ export function Studio({
     } catch (e) {
       ws.fail(e);
     }
+  };
+  const changeText = (value: string) => {
+    if (tab?.draft) update(tab.paper, { ...tab.draft, text: value });
+  };
+  const metadata = () => {
+    if (!tab?.draft) return;
+    const section = formatPaperMetadataBlock(
+      tab.paper,
+      ws.settings.language === "en",
+    );
+    if (mode === "split") format("\n\n" + section);
+    else changeText(appendCardSection(tab.draft.text, section));
   };
   const save = async () => {
     if (!tab?.draft || saving) return;
@@ -279,9 +301,9 @@ export function Studio({
               value={mode}
               onChange={setMode}
               items={[
+                { id: "blocks", label: t("card_blocks") },
                 { id: "split", label: t("card_split") },
                 { id: "read", label: t("card_read") },
-                { id: "recall", label: t("card_flash") },
               ]}
             />
             <span className="draft-status">
@@ -289,6 +311,19 @@ export function Studio({
               {t("draft_protected")}
             </span>
           </div>
+          {mode !== "read" && (
+            <CardTools
+              key={active}
+              ws={ws}
+              text={tab.draft.text}
+              change={changeText}
+              metadata={metadata}
+              disabled={saving}
+              initial={tab.draft.creating && !tab.restored}
+              moduleOpen={moduleOpen}
+              setModuleOpen={setModuleOpen}
+            />
+          )}
           {conflict && (
             <div className="conflict-panel">
               <h3>{t("card_current")}</h3>
@@ -317,15 +352,42 @@ export function Studio({
                 mode === "split" ? `${ratio}% 5px minmax(0,1fr)` : undefined,
             }}
           >
+            {mode === "blocks" && (
+              <CardBlocks
+                key={active}
+                text={tab.draft.text}
+                change={changeText}
+                disabled={saving}
+                t={t}
+                insertModule={() => {
+                  setModuleOpen(true);
+                  bodyRef.current?.scrollTo({ top: 0 });
+                }}
+              />
+            )}
             {mode === "split" && (
               <>
                 <div className="editor-pane">
                   <div className="markdown-toolbar">
                     {[
                       [Heading1, "# ", ""],
+                      [Heading2, "## ", ""],
                       [Bold, "**", "**"],
+                      [Italic, "*", "*"],
+                      [Code, "`", "`"],
+                      [Quote, "\n> ", ""],
+                      [CodeXml, "\n```\n", "\n```\n"],
                       [List, "\n- ", ""],
                       [CheckSquare, "\n- [ ] ", ""],
+                      [
+                        Table,
+                        "\n| " +
+                          t("format_column") +
+                          " 1 | " +
+                          t("format_column") +
+                          " 2 |\n| --- | --- |\n|  |  |\n",
+                        "",
+                      ],
                       [Minus, "\n\n---\n", ""],
                     ].map(([Icon, before, after]: any, i) => (
                       <IconButton
@@ -333,9 +395,15 @@ export function Studio({
                         label={t(
                           [
                             "format_heading",
+                            "format_heading2",
                             "format_bold",
+                            "format_italic",
+                            "format_code",
+                            "format_quote",
+                            "format_codeblock",
                             "format_list",
                             "format_todo",
+                            "format_table",
                             "format_divider",
                           ][i],
                         )}
@@ -344,6 +412,13 @@ export function Studio({
                         <Icon size={15} />
                       </IconButton>
                     ))}
+                    <IconButton
+                      label={t("card_insert_metadata")}
+                      disabled={saving}
+                      onClick={metadata}
+                    >
+                      <NotebookPen size={15} />
+                    </IconButton>
                     <span>Markdown</span>
                   </div>
                   <textarea
@@ -391,27 +466,8 @@ export function Studio({
                 />
               </>
             )}
-            {mode === "recall" && !reveal ? (
-              <div className="recall-cover">
-                <NotebookPen size={44} />
-                <h2>{t("card_recall_question")}</h2>
-                <p>{t("card_prompt")}</p>
-                <Button onClick={() => setReveal(true)}>
-                  <Eye size={16} />
-                  {t("card_reveal")}
-                </Button>
-              </div>
-            ) : (
+            {mode !== "blocks" && (
               <article className="preview-pane">
-                {mode === "recall" && (
-                  <Button
-                    className="recall-hide"
-                    onClick={() => setReveal(false)}
-                  >
-                    <EyeOff size={15} />
-                    {t("card_hide")}
-                  </Button>
-                )}
                 <Markdown text={text} />
               </article>
             )}
