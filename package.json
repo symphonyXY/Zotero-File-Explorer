@@ -1,7 +1,7 @@
 {
   "name": "zotero-file-explorer",
   "productName": "Zotero File Explorer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Offline desktop workspace for Zotero original attachments and Paper Cards",
   "author": "Zotero File Explorer contributors",
   "license": "MIT",

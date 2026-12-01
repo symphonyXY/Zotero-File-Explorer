@@ -1,5 +1,7 @@
 # 2026-11-28 · Electron 1.0.0 验证
 
+当前 1.0.1 的构建、开发/封装冒烟和维护结果见[1.0.1 交付页](../releases/v1.0.1.md)与[机器快照](release-1.0.1.json)。以下 1.0.0 描述保留原阶段事实，installer.json / smoke.json / smoke-packaged.json 为最新版本结果。
+
 2026-12-01 已重建包含新版速览卡的 1.0.0 离线安装包，通过封装 EXE 冒烟与 release:verify；最新大小、哈希与清理凭证以 [安装包记录](installer.json)和 [本次机器证据](card-studio.json)为准。侧栏、速览卡及 README 更新见 [2026-12-01 本地交付](../releases/2026-12-01-card-studio.md)与[机器证据](card-studio.json)。以下保留首版阶段的验收事实。
 
 当前版本按用户要求重设为 1.0.0。安装向导的后续优化与逐页验收见[安装界面专题](../development/installer.md)。本页记录本机验收事实；公开仓库的新根历史与 v1.0.0 Release 流程见[开源准备](../development/open-source.md)。历史迁移见[2.0.0 记录](../releases/v2.0.0.md)，Python 恢复点 bcfca9c 仅在原开发仓库或项目外备份可用。

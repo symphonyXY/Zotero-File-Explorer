@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-12-01T12:40:33.344Z",
   "executable": "development",
   "runtime": {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "packaged": false,
     "electron": "45.5.0",
     "chromium": "156.0.8078.109",
@@ -12,6 +12,7 @@
     "approved app icon hashes, native icon loading and native Tray creation with the taskbar color ICO",
     "main workspace selected by URL, independent of quick-window loading order",
     "500 papers virtualized",
+    "sidebar clickable items uniformly 14px",
     "no atomic island or transparency control on initial workspace",
     "quoted search and Ctrl+F",
     "real CF_HDROP written and verified in PowerShell",
@@ -19,17 +20,17 @@
     "attachment expansion and row selection",
     {
       "transparencyVisualDifference": {
-        "meanRgbDifference": 17.202561748020255,
-        "changedPixelRatio": 0.4898212898212898
+        "meanRgbDifference": 12.530475186715833,
+        "changedPixelRatio": 0.9935103372603372
       },
       "solidColor": "rgb(255, 255, 255)",
       "clearColor": "rgba(255, 255, 255, 0.16)",
-      "nativeDesktopMaterial": true
+      "nativeDesktopMaterial": false
     },
     "transparency 0/100 visible pixels, saved values, quick window propagation, cancel rollback and system solid fallback",
     "ordinary status bar copy-error retry",
     "settings live preview, language, theme, Escape rollback",
-    "draft recovery, editor persistence, recall masking",
+    "block editing/reorder/collapse/delete, modules and metadata, exact mode roundtrip, split toolbar, template confirmation/append, custom template persistence/default/delete, safe reading",
     "isolated preload and no Markdown script execution",
     "independent Spotlight search, keyboard copy and Escape",
     "Electron main process exited",

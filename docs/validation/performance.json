@@ -1,21 +1,21 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-12-01T12:35:26.345Z",
   "results": [
     {
       "papers": 500,
-      "projectionMs": 10.43,
+      "projectionMs": 6.15,
       "queryMedianMs": 0.4,
-      "queryP95Ms": 0.64,
-      "heapMb": 9.2,
+      "queryP95Ms": 0.59,
+      "heapMb": 9.7,
       "paintDuration": "not measured",
       "eventLoopLatency": "not measured",
       "displayFps": "not measured"
     },
     {
       "papers": 5000,
-      "projectionMs": 46.6,
-      "queryMedianMs": 2.3,
-      "queryP95Ms": 5.93,
+      "projectionMs": 41.61,
+      "queryMedianMs": 2.13,
+      "queryP95Ms": 5.48,
       "heapMb": 54.4,
       "paintDuration": "not measured",
       "eventLoopLatency": "not measured",
@@ -23,10 +23,10 @@
     },
     {
       "papers": 20000,
-      "projectionMs": 148.23,
-      "queryMedianMs": 9.09,
-      "queryP95Ms": 24.98,
-      "heapMb": 74.7,
+      "projectionMs": 157.28,
+      "queryMedianMs": 8.6,
+      "queryP95Ms": 23.03,
+      "heapMb": 95.6,
       "paintDuration": "not measured",
       "eventLoopLatency": "not measured",
       "displayFps": "not measured"

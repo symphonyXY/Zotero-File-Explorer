@@ -219,13 +219,21 @@ try {
       100 - value,
     );
   };
+  // The title bar has a fixed screen region. Capturing that region avoids
+  // locator scroll/stability waits on occluded Windows compositor surfaces,
+  // while retaining the same real pixel comparison for both glass endpoints.
+  const titlebarShot = async () => {
+    const clip = await page.locator(".titlebar").boundingBox();
+    assert(clip, "Title bar bounds unavailable");
+    return page.screenshot({ clip, animations: "disabled" });
+  };
   await setTransparency(0);
-  const solidShot = await page.locator(".titlebar").screenshot();
+  const solidShot = await titlebarShot();
   const solidColor = await page
     .locator(".library-main")
     .evaluate((node) => getComputedStyle(node).backgroundColor);
   await setTransparency(100);
-  const clearShot = await page.locator(".titlebar").screenshot();
+  const clearShot = await titlebarShot();
   const clearColor = await page
     .locator(".library-main")
     .evaluate((node) => getComputedStyle(node).backgroundColor);
@@ -435,8 +443,12 @@ try {
     .locator(".module-menu")
     .getByRole("button", { name: "研究问题", exact: true })
     .click();
+  await page.locator(".card-block").nth(1).waitFor();
   assert.equal(await page.locator(".card-block").count(), 2);
   await page.getByRole("button", { name: "插入文献信息", exact: true }).click();
+  // The Markdown-to-block projection runs in a React effect. Wait for the
+  // inserted block rather than racing the next render after the click.
+  await page.locator(".card-block").nth(2).waitFor();
   assert.equal(await page.locator(".card-block").count(), 3);
   await page.getByRole("button", { name: "分屏编辑", exact: true }).click();
   const editor = page.getByRole("textbox", {

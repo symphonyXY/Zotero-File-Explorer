@@ -4,7 +4,7 @@
   <img src="assets/icons/app.png" width="88" height="88" alt="Zotero File Explorer icon">
   <h1>Zotero File Explorer</h1>
   <p>Find your Zotero originals in seconds. Connect paper search, file sharing and reading notes.</p>
-  <p>Windows x64 · 1.0.0 · MIT</p>
+  <p>Windows x64 · 1.0.1 · MIT</p>
 </div>
 
 ## Your papers, within reach

@@ -4,7 +4,7 @@
   <img src="assets/icons/app.png" width="88" height="88" alt="Zotero File Explorer 图标">
   <h1>Zotero File Explorer</h1>
   <p>秒找 Zotero 原件，把文献检索、文件分享和阅读笔记连起来。</p>
-  <p>Windows x64 · 1.0.0 · MIT</p>
+  <p>Windows x64 · 1.0.1 · MIT</p>
 </div>
 
 ## 让文献随手可用

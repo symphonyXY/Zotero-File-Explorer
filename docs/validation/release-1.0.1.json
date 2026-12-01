@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-01",
+  "version": "1.0.1",
+  "installer": {
+    "date": "2026-12-01",
+    "version": "1.0.1",
+    "filename": "release/ZoteroFileExplorer-Setup.exe",
+    "bytes": 122995917,
+    "sha256": "b07bcfe7b4a27ffd1a21acd3d87d1b4003b35e470a9cfe51b5cfa6329fe9f762",
+    "checksumFile": "release/SHA256SUMS.txt",
+    "signature": "unsigned",
+    "offlineNsis": true
+  },
+  "checks": {
+    "typecheck": "passed",
+    "tests": "103 passed",
+    "productionBuild": "passed; main chunk >500 kB warning",
+    "developmentSmoke": "passed after waiting for React block projection",
+    "packagedSmoke": "passed after using a fixed titlebar region for the same pixel comparison",
+    "notices": "passed",
+    "installerAssets": "passed",
+    "offlineNsis": "passed",
+    "releaseVerify": "passed",
+    "docs": "passed",
+    "repo": "passed"
+  },
+  "smokeReport": "docs/validation/smoke.json",
+  "packagedSmokeReport": "docs/validation/smoke-packaged.json",
+  "benchmarkReport": "docs/validation/performance.json",
+  "attempts": [
+    {
+      "check": "development smoke",
+      "initialFailure": "Immediate block-count assertion raced the React projection effect",
+      "resolution": "Wait for the inserted block; full smoke rerun passed"
+    },
+    {
+      "check": "packaged smoke",
+      "initialFailure": "Locator screenshot stability wait timed out on an occluded Windows surface",
+      "resolution": "Capture fixed titlebar bounds; full build:exe rerun passed"
+    }
+  ],
+  "screenshots": {
+    "formalHashesUnchanged": {
+      "quick-search.png": "93c686527a36c0f397349b958e1afd01a2c3cbf946985b95c3479dd0d0c89485",
+      "settings-dark.png": "61a617200de27f5d52be2b4b2a0452f3f3b7c7cf6cf8de8d7cc2435328891300",
+      "studio-blocks.png": "11082033057697cf6efff1b57801c6dd494ffaea7bf13d914cd7535d1a196382",
+      "workspace-light.png": "910be3ae4c9ec3add2d8563fb0cda59c244da291332a8eb36a3302f34e546673"
+    },
+    "validationImages": "Opened and reviewed after packaged capture"
+  },
+  "cleanup": {
+    "package": {
+      "manifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-38-20.105Z-package-ac4d678f.json",
+      "filesDeleted": 109,
+      "bytesDeleted": 501560684
+    },
+    "maintenance": {
+      "status": "completed",
+      "preview": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-40-51.745Z-maintenance-71cc57fa.json",
+      "apply": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-41-03.032Z-maintenance-f02b3d4b.json",
+      "filesDeleted": 5,
+      "bytesDeleted": 770942,
+      "remainingQaFiles": 0
+    },
+    "oldArchivePair": {
+      "preservedExternally": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-32-37.439Z-v1.0.1-release",
+      "files": 2,
+      "bytes": 2987338,
+      "manifest": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-32-53.934Z-v1.0.1-archive-50f9031c.json"
+    }
+  },
+  "github": {
+    "repository": "symphonyXY/Zotero-File-Explorer",
+    "tag": "v1.0.1",
+    "url": "https://github.com/symphonyXY/Zotero-File-Explorer/releases/tag/v1.0.1",
+    "verificationRecord": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/2026-12-01T12-32-37.439Z-v1.0.1-release/github-release-state.json",
+    "workflow": "Draft release; verify uploaded digests; publish after GitHub Actions passes"
+  },
+  "manualNotExecuted": [
+    "Native mouse drag to Explorer/WeChat and Shift modifiers",
+    "real Zotero authorization/upload",
+    "clean offline PC and DPI 125/150/200%"
+  ]
+}

@@ -1,8 +1,8 @@
 # GitHub 开源准备
 
-当前公开源码基线为 Electron 1.0.0。公开仓库为 [symphonyXY/Zotero-File-Explorer](https://github.com/symphonyXY/Zotero-File-Explorer)，安装器和源码由 [v1.0.0 Release](https://github.com/symphonyXY/Zotero-File-Explorer/releases/tag/v1.0.0)分发。本机原开发分支及已有工作区改动保留，公开主分支使用不连接旧历史的新根提交。
+首个公开源码基线为 Electron 1.0.0；当前版本为 1.0.1，交付见[1.0.1 版本记录](../releases/v1.0.1.md)。公开仓库为 [symphonyXY/Zotero-File-Explorer](https://github.com/symphonyXY/Zotero-File-Explorer)，安装器与校验文件由 [v1.0.1 Release](https://github.com/symphonyXY/Zotero-File-Explorer/releases/tag/v1.0.1)分发，源码可从相同标签获取。本机原开发分支及已有工作区改动保留，公开主分支使用不连接旧历史的新根提交。
 
-2026-11-28 首版同步将彩色托盘及宽版等比安装向导并入同一 1.0.0，公开 CHANGELOG 按首版能力组织，开发验证记录保留各阶段事实。main 与 v1.0.0 指向同一无父提交，源码附件从该提交直接导出，安装器及校验附件同步更新。执行前保存本机完整历史、当前文件与原远端镜像、Release 元数据和附件；最终远端提交、附件哈希、CI 及维护清单保存在项目外本轮发布目录。已有 Dependabot PR 和分支保留，不并入此次交付。
+2026-11-28 首版同步将彩色托盘及宽版等比安装向导并入同一 1.0.0，公开 CHANGELOG 按首版能力组织，开发验证记录保留各阶段事实。首版发布时 main 与 v1.0.0 指向同一无父提交，源码附件从该提交直接导出，安装器及校验附件同步更新。执行前保存本机完整历史、当前文件与原远端镜像、Release 元数据和附件；最终远端提交、附件哈希、CI 及维护清单保存在项目外本轮发布目录。已有 Dependabot PR 和分支保留，不并入此次交付。
 
 ## 文件范围
 
@@ -40,7 +40,7 @@ git status --short
 
 ## 公开历史与发布流程
 
-本次发布按用户明确要求，仅保留最新 Electron 1.0.0 的根提交、主分支和 v1.0.0 标签；旧 Python Release、旧标签和旧 Actions 记录不保留在公开入口。执行前在项目外保存原远端镜像、Release 元数据与附件，以及当前本机源码、补丁和完整历史 bundle。
+2026-11-28 首次发布按当时用户要求，仅保留 Electron 1.0.0 的根提交、主分支和 v1.0.0 标签；旧 Python Release、旧标签和旧 Actions 记录不保留在公开入口。执行前在项目外保存原远端镜像、Release 元数据与附件，以及当前本机源码、补丁和完整历史 bundle。
 
 发布前重新执行 `build:exe`（含类型检查、测试、构建、离线 NSIS 和封装冒烟），另运行开发冒烟、合成库基准及公开文件检查。使用带预期 SHA 的原子推送替换公开引用；Release 先保存为草稿，上传并核验附件，确认新提交的 GitHub Actions 成功后公开。
 
