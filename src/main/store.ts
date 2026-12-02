@@ -23,12 +23,17 @@ export async function atomicJson(filename: string, data: unknown) {
   await fs.mkdir(path.dirname(filename), { recursive: true });
   const f = await fs.open(tmp, "wx");
   try {
-    await f.writeFile(JSON.stringify(data));
-    await f.sync();
-  } finally {
-    await f.close();
+    try {
+      await f.writeFile(JSON.stringify(data));
+      await f.sync();
+    } finally {
+      await f.close();
+    }
+    await fs.rename(tmp, filename);
+  } catch (error) {
+    await fs.unlink(tmp).catch(() => {});
+    throw error;
   }
-  await fs.rename(tmp, filename);
 }
 export function validateSettings(s: Settings) {
   if (!s || typeof s !== "object") throw Error("invalid_settings");

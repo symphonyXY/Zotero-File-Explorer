@@ -14,9 +14,25 @@ $stream.Write([byte[]](1,0,0,0),0,4)
 $stream.Position = 0
 $data.SetData('Preferred DropEffect',$stream)
 [Windows.Forms.Clipboard]::SetDataObject($data,$true,10,100)
-$actual = [Windows.Forms.Clipboard]::GetFileDropList()
-if ($actual.Count -ne $files.Count) { throw 'Clipboard verification failed' }
-for ($i=0;$i -lt $files.Count;$i++) { if ($actual[$i] -ne $files[$i]) { throw 'Clipboard mismatch' } }
+# Read both formats from one data object. Other clipboard listeners can briefly
+# hold it after publication. Retry readback only, never overwrite a later copy.
+for ($attempt=0; $attempt -lt 6; $attempt++) {
+  try {
+    $published = [Windows.Forms.Clipboard]::GetDataObject()
+    [string[]]$actual = $published.GetData([Windows.Forms.DataFormats]::FileDrop,$false)
+    $effect = $published.GetData('Preferred DropEffect',$false)
+    $pathsMatch = $actual.Length -eq $files.Count
+    for ($i=0; $pathsMatch -and $i -lt $files.Count; $i++) {
+      $pathsMatch = [string]::Equals($actual[$i],$files[$i],[StringComparison]::OrdinalIgnoreCase)
+    }
+    if ($pathsMatch -and $effect -is [IO.MemoryStream] -and $effect.Length -ge 4 -and
+        [BitConverter]::ToUInt32($effect.ToArray(),0) -eq 1) { exit 0 }
+  } catch {
+    # Clipboard busy. A later read still has to match every path and Copy.
+  }
+  if ($attempt -lt 5) { Start-Sleep -Milliseconds 80 }
+}
+throw 'Clipboard verification failed'
 `;
 export function copyFiles(paths: string[]) {
   if (!paths.length) throw Error("no_available_files");
@@ -33,14 +49,11 @@ export function copyFiles(paths: string[]) {
       ],
       { windowsHide: true, stdio: ["pipe", "ignore", "pipe"] },
     );
-    let error = "";
     const timer = setTimeout(() => {
       child.kill();
       reject(Error("clipboard_timeout"));
     }, 15000);
-    child.stderr.on("data", (c) => {
-      error += c.toString();
-    });
+    child.stderr.resume();
     child.on("error", (e) => {
       clearTimeout(timer);
       reject(e);

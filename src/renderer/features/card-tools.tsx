@@ -28,6 +28,8 @@ export function CardTools({
   initial,
   moduleOpen,
   setModuleOpen,
+  open,
+  setOpen,
 }: {
   ws: Workspace;
   text: string;
@@ -37,13 +39,14 @@ export function CardTools({
   initial: boolean;
   moduleOpen: boolean;
   setModuleOpen: (value: boolean) => void;
+  open: boolean;
+  setOpen: (value: boolean) => void;
 }) {
   const { t, settings } = ws;
   const english = settings.language === "en";
   const builtins = builtinCardTemplates(english);
   const templates = [...builtins, ...settings.customCardTemplates];
-  const [open, setOpen] = useState(false),
-    [selected, setSelected] = useState(settings.defaultCardTemplate),
+  const [selected, setSelected] = useState(settings.defaultCardTemplate),
     [pending, setPending] = useState<CardTemplate | null>(null),
     [name, setName] = useState(""),
     [busy, setBusy] = useState(false),

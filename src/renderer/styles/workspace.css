@@ -387,6 +387,9 @@ svg.expanded {
   min-height: 32px;
   padding: 0 10px;
 }
+.main-actions .btn:first-child {
+  min-inline-size: 7.6em;
+}
 .search-box {
   height: 43px;
   border: 1px solid var(--line);
@@ -690,9 +693,6 @@ mark {
   min-height: 0;
 }
 @media (max-width: 1250px) {
-  .inspector {
-    display: none !important;
-  }
   .wordmark {
     display: none;
   }

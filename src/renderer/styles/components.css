@@ -432,3 +432,57 @@ kbd {
   padding: 12px;
   background: var(--accent-soft);
 }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.copy-report {
+  flex-shrink: 0;
+  background: var(--surface);
+}
+.copy-report .operation-status.partial > svg {
+  color: var(--warning);
+}
+.copy-details {
+  padding: 0 18px 9px;
+  font-size: 11px;
+}
+.copy-details ul {
+  max-height: 23vh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.copy-details li,
+.copy-report-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+.copy-details li {
+  border-top: 1px solid var(--line);
+}
+.copy-details li > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.copy-details small {
+  display: block;
+  color: var(--secondary);
+  margin-top: 2px;
+}
+.copy-report-actions > span[role="status"] {
+  flex: 1;
+}
+.copy-details .btn {
+  font-size: 11px;
+  min-height: 26px;
+}

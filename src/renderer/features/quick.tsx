@@ -3,55 +3,110 @@ import { Search, Pin, ArrowUpRight, FileText, Copy, Star } from "lucide-react";
 import { Button, IconButton, Keycap } from "../components/controls";
 import { TitleBar } from "../components/title-bar";
 import { OperationStatus } from "../components/operation-status";
+import { identity } from "../../shared/models";
+import { fileRef } from "../../shared/file-batch";
 import type { Workspace } from "./use-workspace";
 export function Quick({ ws }: { ws: Workspace }) {
   const { t } = ws,
     search = useRef<HTMLInputElement>(null),
-    [index, setIndex] = useState(0),
+    composing = useRef(false),
+    pending = useRef<{
+      query: Workspace["query"];
+      action: "copy" | "open";
+    } | null>(null),
+    [selection, setSelection] = useState<{
+      query: Workspace["query"];
+      index: number;
+    }>(),
     [pin, setPin] = useState(false);
   useEffect(() => {
     search.current?.focus();
+    const cancel = () => {
+      pending.current = null;
+    };
+    const visibility = () => {
+      if (document.hidden) cancel();
+    };
     const off = window.zfe.onEvent((e) => {
+      if (e.type === "visibility" && !e.data) cancel();
       if (e.type === "focus-search") {
+        cancel();
         search.current?.focus();
         search.current?.select();
       }
     });
-    return off;
+    window.addEventListener("blur", cancel);
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      off();
+      window.removeEventListener("blur", cancel);
+      document.removeEventListener("visibilitychange", visibility);
+    };
   }, []);
-  useEffect(() => setIndex(0), [ws.filters.text, ws.total]);
-  const rows = ws.rows.slice(0, 100),
+  const rows = ws.rows,
+    index = selection?.query === ws.query ? selection.index : 0,
     selected = rows[index];
+  const select = (i: number) => {
+    pending.current = null;
+    setSelection({
+      query: ws.query,
+      index: Math.max(0, Math.min(rows.length - 1, i)),
+    });
+  };
+  const request = (action: "copy" | "open") => {
+    if (ws.searchState === "pending")
+      pending.current ??= { query: ws.query, action };
+    else if (selected) void ws.files(action, [selected]);
+  };
+  useEffect(() => {
+    const intent = pending.current;
+    if (!intent) return;
+    if (intent.query === ws.query && ws.searchState === "pending") return;
+    pending.current = null;
+    if (intent.query === ws.query && selected && !document.hidden)
+      void ws.files(intent.action, [selected]);
+  }, [ws.query, ws.searchState, selected, ws.files]);
   useEffect(() => {
     document
       .querySelector(".quick-row.active")
       ?.scrollIntoView({ block: "nearest" });
-  }, [index]);
+  }, [selected]);
   return (
     <div
       className="quick-shell glass"
       onKeyDown={(e) => {
-        if (e.key === "Escape") void window.zfe.call("window", "hide");
+        if (
+          composing.current ||
+          e.nativeEvent.isComposing ||
+          e.nativeEvent.keyCode === 229
+        )
+          return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          pending.current = null;
+          void window.zfe.call("window", "hide");
+          return;
+        }
+        if (e.target !== search.current) return;
         if (e.key === "ArrowDown") {
           e.preventDefault();
-          setIndex(Math.min(rows.length - 1, index + 1));
+          select(index + 1);
         }
         if (e.key === "ArrowUp") {
           e.preventDefault();
-          setIndex(Math.max(0, index - 1));
+          select(index - 1);
         }
-        if (e.key === "Enter" && selected) void ws.files("open", [selected]);
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (!e.repeat) request("open");
+        }
         if (
           e.ctrlKey &&
           e.key.toLowerCase() === "c" &&
-          selected &&
-          !(
-            e.target instanceof HTMLInputElement &&
-            e.target.selectionStart !== e.target.selectionEnd
-          )
+          search.current?.selectionStart === search.current?.selectionEnd
         ) {
           e.preventDefault();
-          void ws.files("copy", [selected]);
+          if (!e.repeat) request("copy");
         }
       }}
     >
@@ -63,9 +118,21 @@ export function Quick({ ws }: { ws: Workspace }) {
           aria-label={t("search_name")}
           placeholder={t("search")}
           value={ws.filters.text}
-          onChange={(e) =>
-            ws.setFilters({ ...ws.filters, text: e.target.value })
-          }
+          onBlur={() => {
+            pending.current = null;
+            composing.current = false;
+          }}
+          onCompositionStart={() => {
+            pending.current = null;
+            composing.current = true;
+          }}
+          onCompositionEnd={() => {
+            composing.current = false;
+          }}
+          onChange={(e) => {
+            pending.current = null;
+            ws.setFilters({ ...ws.filters, text: e.target.value });
+          }}
         />
         <IconButton
           label={t("top")}
@@ -87,15 +154,15 @@ export function Quick({ ws }: { ws: Workspace }) {
       <div className="quick-results">
         {rows.map((p, i) => (
           <div
-            key={p.library + p.key}
+            key={identity(p)}
             className={`quick-row ${i === index ? "active" : ""}`}
-            onClick={() => setIndex(i)}
+            onClick={() => select(i)}
             onDoubleClick={() => void ws.files("open", [p])}
             draggable
             onDragStart={(e) => {
               e.preventDefault();
               e.dataTransfer.effectAllowed = "copy";
-              window.zfe.drag([p]);
+              window.zfe.drag([fileRef(p)]);
             }}
           >
             <span className="quick-file">
@@ -110,6 +177,7 @@ export function Quick({ ws }: { ws: Workspace }) {
             {p.starred && <Star size={13} />}
             <IconButton
               label={t("copy_files")}
+              onDoubleClick={(e) => e.stopPropagation()}
               onClick={() => void ws.files("copy", [p])}
             >
               <Copy size={15} />
@@ -119,8 +187,18 @@ export function Quick({ ws }: { ws: Workspace }) {
         {!rows.length && (
           <div className="quick-empty">
             <Search size={32} />
-            <p>{t(ws.meta.count ? "empty_search" : "first_run")}</p>
-            {!ws.meta.count && (
+            <p>
+              {t(
+                ws.searchState === "pending"
+                  ? "searching"
+                  : ws.searchState === "error"
+                    ? "quick_search_failed"
+                    : ws.meta.count
+                      ? "empty_search"
+                      : "first_run",
+              )}
+            </p>
+            {ws.searchState === "ready" && !ws.meta.count && (
               <Button onClick={() => void ws.sync()}>{t("refresh")}</Button>
             )}
           </div>
@@ -128,18 +206,38 @@ export function Quick({ ws }: { ws: Workspace }) {
       </div>
       <OperationStatus
         feedback={ws.feedback}
+        receipt={ws.receipt}
+        retryCopy={ws.retryCopy}
         t={t}
         retry={() => {
-          if (ws.feedback.retry === "copy" && selected)
-            void ws.files("copy", [selected]);
-          else if (ws.feedback.retry === "search") ws.refresh();
+          if (ws.feedback.retry === "copy") void ws.retryCopy();
+          else if (ws.feedback.retry === "search") ws.retrySearch();
           else void ws.sync();
         }}
       />
       <footer>
         <span>
           <Keycap>↑</Keycap>
-          <Keycap>↓</Keycap> {t("results_count", { count: ws.total })}
+          <Keycap>↓</Keycap>{" "}
+          {ws.searchState === "ready" &&
+            t(rows.length < ws.total ? "quick_limited" : "results_count", {
+              count: ws.total,
+              shown: rows.length,
+            })}
+          <span
+            className="sr-only"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {selected
+              ? t("quick_selection", {
+                  title: selected.title,
+                  index: index + 1,
+                  count: ws.total,
+                })
+              : ""}
+          </span>
         </span>
         <span>
           <Keycap>Enter</Keycap> {t("open")} <Keycap>Ctrl+C</Keycap>{" "}

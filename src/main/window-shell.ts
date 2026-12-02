@@ -105,8 +105,8 @@ export function createWindow(
   });
   w.on("close", (e) => {
     if (isQuitting()) return;
+    e.preventDefault();
     if (isQuick || getSettings().closeToTray) {
-      e.preventDefault();
       w.hide();
     } else app.quit();
   });

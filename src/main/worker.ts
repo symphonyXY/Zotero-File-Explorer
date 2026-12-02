@@ -1,14 +1,14 @@
 // 所有索引、网络和磁盘工作串行写入；搜索不等待正在联网的同步。
 import { parentPort, workerData } from "node:worker_threads";
 import { Store, validateSettings } from "./store";
+import { validateDraft } from "./storage-schema";
 import { project } from "./library-index";
-import { searchPapers } from "../shared/search";
+import { verifyFileBatch } from "./file-batch";
+import { SearchPages } from "./search-pages";
 import {
-  emptySearch,
   identity,
   type Paper,
   type Identity,
-  type Search,
   type Draft,
   type Settings,
 } from "../shared/models";
@@ -23,6 +23,8 @@ let papers: Paper[] = [],
   chain = Promise.resolve(),
   cards: PaperCards | undefined;
 let paperLookup = new Map<string, Paper>();
+const pages = new SearchPages();
+const openDrafts = new Set<string>();
 const event = (type: string, data: any) =>
   port.postMessage({ event: type, data });
 function paper(target: Identity) {
@@ -49,6 +51,7 @@ function service(target: Identity) {
 async function refresh() {
   papers = await project(store);
   paperLookup = new Map(papers.map((p) => [identity(p), p]));
+  pages.invalidate();
   event("changed", meta());
 }
 function meta() {
@@ -71,10 +74,10 @@ async function run(command: string, p: any) {
       return true;
     case "boot":
       return { settings: store.settings, meta: meta() };
-    case "search": {
-      const f = { ...emptySearch, ...p } as Search;
-      return searchPapers(papers, f);
-    }
+    case "search":
+      return pages.page(p.scope, papers, p.request);
+    case "search-selection":
+      return pages.selection(p.scope, p.request);
     case "settings": {
       const reclassify =
         JSON.stringify(store.settings.rules) !== JSON.stringify(p.rules);
@@ -139,13 +142,19 @@ async function run(command: string, p: any) {
       await store.save("local-stars", [...next]);
       store.stars = next;
       item.starred = !!p.starred;
+      pages.invalidate();
       event("changed", meta());
       return item.starred;
     }
     case "override": {
       const owner = paper(p.paper),
         a = owner.attachments.find((a) => a.key === p.target.key);
-      if (!a && p.target.key !== owner.key) throw Error("selection_changed");
+      if (
+        p.target.instance !== owner.instance ||
+        p.target.library !== owner.library ||
+        (!a && p.target.key !== owner.key)
+      )
+        throw Error("selection_changed");
       const values = p.values;
       if (
         !values ||
@@ -159,7 +168,7 @@ async function run(command: string, p: any) {
         !["original", "translated", "review"].includes(values.state)
       )
         throw Error("invalid_override");
-      if (values.path && !(await validPaths([values.path])).length)
+      if (values.path && (!a || !(await validPaths([values.path])).length))
         throw Error("no_available_files");
       if (
         values.primary &&
@@ -179,16 +188,13 @@ async function run(command: string, p: any) {
       return true;
     }
     case "files": {
-      if (!Array.isArray(p) || p.length > 20000)
-        throw Error("invalid_selection");
-      const paths = p.flatMap((ref: any) => {
-        const owner = paper(ref);
-        const a = owner.attachments.find(
-          (a) => a.key === (ref.attachment || owner.primary),
-        );
-        return a && a.state !== "excluded" ? [a.path] : [];
-      });
-      return validPaths(paths);
+      const lookup = paperLookup,
+        snapshot = store.snapshot;
+      return verifyFileBatch(
+        p,
+        lookup,
+        () => lookup === paperLookup && snapshot === store.snapshot,
+      );
     }
     case "preview": {
       const owner = paper(p);
@@ -205,15 +211,18 @@ async function run(command: string, p: any) {
     }
     case "card-open": {
       paper(p.target);
-      const saved = store.drafts[identity(p.target)],
+      const id = identity(p.target),
+        saved = store.drafts[id],
         svc = service(p.target);
-      if (saved && !p.reload)
+      if (saved && !p.reload) {
+        openDrafts.add(id);
         return {
           target: p.target,
           draft: saved,
           candidates: [],
           restored: true,
         };
+      }
       const candidates = await svc.candidates(p.target);
       const draft =
         candidates.length === 1
@@ -227,9 +236,13 @@ async function run(command: string, p: any) {
                   store.settings.language === "en",
                 ),
               );
-      if (p.reload) await store.setDraft(identity(p.target), null);
+      if (p.reload) await store.setDraft(id, null);
+      openDrafts.add(id);
       return { target: p.target, draft, candidates, restored: false };
     }
+    case "card-close":
+      openDrafts.delete(identity(p.target));
+      return true;
     case "card-read": {
       paper(p.target);
       const svc = service(p.target),
@@ -239,15 +252,12 @@ async function run(command: string, p: any) {
       return draft;
     }
     case "draft": {
-      paper(p.target);
+      // A sync may remove the paper while its tab still has edits to flush.
+      const id = identity(p.target);
+      if (!openDrafts.has(id)) paper(p.target);
       const draft = p.draft as Draft;
-      if (
-        typeof draft.text !== "string" ||
-        Buffer.byteLength(draft.text) > 4 * 1024 * 1024 ||
-        !/^[A-Z0-9]{8}$/.test(draft.attachment)
-      )
-        throw Error("invalid_draft");
-      await store.setDraft(identity(p.target), draft);
+      validateDraft(draft);
+      await store.setDraft(id, draft);
       return true;
     }
     case "card-save": {
@@ -266,6 +276,7 @@ async function run(command: string, p: any) {
 const readOnly = new Set([
   "boot",
   "search",
+  "search-selection",
   "detect",
   "probe",
   "files",
@@ -283,11 +294,11 @@ port.on("message", async ({ id, command, payload }) => {
       const value = await run(command, payload);
       port.postMessage({ id, ok: true, value });
     } catch (e: any) {
-      if (["sync", "rebuild", "card-save"].includes(command))
+      if (["sync", "rebuild"].includes(command))
         event("feedback", {
           kind: "error",
           message: e.message,
-          retry: command === "card-save" ? "save" : "sync",
+          retry: "sync",
         });
       port.postMessage({ id, ok: false, error: e.message || "api_error" });
     }

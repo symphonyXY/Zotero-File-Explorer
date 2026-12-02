@@ -11,12 +11,14 @@ export function TitleBar({
   t,
   toggleSide,
   toggleInspector,
+  inspectorOpen,
   quick = false,
   openSettings,
 }: {
   t: (k: string, v?: any) => string;
   toggleSide?: () => void;
   toggleInspector?: () => void;
+  inspectorOpen?: boolean;
   quick?: boolean;
   openSettings?: () => void;
 }) {
@@ -39,7 +41,13 @@ export function TitleBar({
           </IconButton>
         )}
         {!quick && (
-          <IconButton label={t("inspector_toggle")} onClick={toggleInspector}>
+          <IconButton
+            label={t("inspector_toggle")}
+            aria-controls="paper-inspector"
+            aria-expanded={inspectorOpen}
+            disabled={!toggleInspector}
+            onClick={toggleInspector}
+          >
             <PanelRight size={16} />
           </IconButton>
         )}

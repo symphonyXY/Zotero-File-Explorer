@@ -1,17 +1,19 @@
 // 合并过期查询，所有回执与设置统一流转。
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   defaults,
   emptySearch,
   type Settings,
   type Meta,
-  type Paper,
   type Search,
   type Feedback,
 } from "../../shared/models";
 import { tr } from "../i18n";
-import { useDebounced } from "../components/controls";
+import { useFileActions } from "./use-file-actions";
+import { MAIN_PAGE_SIZE, QUICK_PAGE_SIZE } from "../../shared/search";
+import { usePaperPages } from "./use-paper-pages";
 export function useWorkspace() {
+  const quick = location.hash === "#quick";
   const [settings, setSettings] = useState<Settings>(structuredClone(defaults)),
     [meta, setMeta] = useState<Meta>({
       instance: "",
@@ -21,9 +23,10 @@ export function useWorkspace() {
       lastSync: "",
       warning: "",
     }),
-    [rows, setRows] = useState<Paper[]>([]),
-    [total, setTotal] = useState(0),
-    [filters, setFilters] = useState<Search>({ ...emptySearch, limit: 20000 }),
+    [filters, setFilters] = useState<Search>({
+      ...emptySearch,
+      limit: quick ? QUICK_PAGE_SIZE : MAIN_PAGE_SIZE,
+    }),
     [feedback, setFeedback] = useState<Feedback>({ kind: "idle", message: "" }),
     [system, setSystem] = useState({
       dark: false,
@@ -32,11 +35,9 @@ export function useWorkspace() {
       material: false,
     }),
     [epoch, setEpoch] = useState(0),
-    [loaded, setLoaded] = useState(false),
-    [searching, setSearching] = useState(false);
-  const latest = useRef(0),
-    reset = useRef<ReturnType<typeof setTimeout>>(undefined),
-    debounced = useDebounced(filters, 120);
+    [loaded, setLoaded] = useState(false);
+  const query = useMemo(() => ({ filters, epoch }), [filters, epoch]),
+    reset = useRef<ReturnType<typeof setTimeout>>(undefined);
   const notify = useCallback((f: Feedback) => {
     clearTimeout(reset.current);
     setFeedback(f);
@@ -52,16 +53,21 @@ export function useWorkspace() {
     [notify],
   );
   useEffect(() => {
+    let metaChanged = false,
+      settingsChanged = false;
+    const applySettings = (value: Settings) => {
+      setSettings(value);
+      setFilters((f) =>
+        f.sort === value.sort && f.descending === value.descending
+          ? f
+          : { ...f, sort: value.sort, descending: value.descending },
+      );
+    };
     void window.zfe
       .call("boot")
       .then((data) => {
-        setSettings(data.settings);
-        setFilters((f) => ({
-          ...f,
-          sort: data.settings.sort,
-          descending: data.settings.descending,
-        }));
-        setMeta(data.meta);
+        if (!settingsChanged) applySettings(data.settings);
+        if (!metaChanged) setMeta(data.meta);
         setSystem(data.system);
         setLoaded(true);
         if (data.meta.warning)
@@ -71,10 +77,14 @@ export function useWorkspace() {
     const off = window.zfe.onEvent((e) => {
       if (e.type === "feedback") notify(e.data);
       if (e.type === "changed") {
+        metaChanged = true;
         setMeta(e.data);
         setEpoch((v) => v + 1);
       }
-      if (e.type === "settings") setSettings(e.data);
+      if (e.type === "settings") {
+        settingsChanged = true;
+        applySettings(e.data);
+      }
       if (e.type === "system") setSystem(e.data);
       if (e.type === "visibility")
         document.documentElement.dataset.paused = String(!e.data);
@@ -84,28 +94,27 @@ export function useWorkspace() {
       clearTimeout(reset.current);
     };
   }, [fail, notify]);
-  useEffect(() => {
-    if (!loaded) return;
-    const generation = ++latest.current;
-    setSearching(true);
-    void window.zfe
-      .call<{ rows: Paper[]; total: number }>("search", debounced)
-      .then((r) => {
-        if (generation === latest.current) {
-          setRows(r.rows);
-          setTotal(r.total);
-        }
-      })
-      .catch((e) => {
-        if (generation === latest.current) fail(e, "search");
-      })
-      .finally(() => {
-        if (generation === latest.current) setSearching(false);
-      });
-    return () => {
-      latest.current++;
-    };
-  }, [loaded, debounced, epoch, fail]);
+  const searchFailed = useCallback(
+    (error: unknown) => fail(error, "search"),
+    [fail],
+  );
+  const clearSearchError = useCallback(
+    () =>
+      setFeedback((f) =>
+        f.kind === "error" && f.retry === "search"
+          ? { kind: "idle", message: "" }
+          : f,
+      ),
+    [],
+  );
+  const pages = usePaperPages(
+    query,
+    loaded,
+    quick,
+    searchFailed,
+    clearSearchError,
+  );
+  const refresh = () => setEpoch((v) => v + 1);
   useEffect(() => {
     const root = document.documentElement,
       dark =
@@ -139,29 +148,13 @@ export function useWorkspace() {
       fail(e, "sync");
     }
   };
-  const files = async (action: string, refs: any[]) => {
-    try {
-      const value = await window.zfe.call("file-action", { action, refs });
-      if (action !== "copy")
-        notify({
-          kind: "success",
-          message:
-            action === "open" || action === "reveal" || action === "folder"
-              ? "available"
-              : "card_copied",
-        });
-      return value;
-    } catch (e) {
-      fail(e, action === "copy" ? "copy" : undefined);
-    }
-  };
+  const fileActions = useFileActions(notify, fail);
   return {
     settings,
     setSettings,
     saveSettings,
     meta,
-    rows,
-    total,
+    ...pages,
     filters,
     setFilters,
     feedback,
@@ -169,11 +162,12 @@ export function useWorkspace() {
     fail,
     t,
     loaded,
-    searching,
+    query,
     transparencyReduced: !system.transparent,
     sync,
-    files,
-    refresh: () => setEpoch((v) => v + 1),
+    ...fileActions,
+    refresh,
+    retrySearch: pages.expired ? refresh : pages.retryPage,
   };
 }
 export type Workspace = ReturnType<typeof useWorkspace>;

@@ -1,5 +1,5 @@
 // 多卡挂起：每个标签独立保存草稿、选中的附件及冲突基准。
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   X,
@@ -35,17 +35,22 @@ import {
 } from "../components/controls";
 import { Markdown } from "../components/markdown";
 import type { Workspace } from "./use-workspace";
+import type { LocalStatus } from "./local-drafts";
 export interface StudioTab {
   paper: Paper;
   draft: Draft | null;
   candidates: RecordItem[];
   restored: boolean;
+  localStatus?: LocalStatus;
+  conflict?: Draft;
+  saveError?: string;
 }
 export function Studio({
   ws,
   tabs,
   setTabs,
   active,
+  visible,
   setActive,
   back,
   update,
@@ -55,6 +60,7 @@ export function Studio({
   tabs: StudioTab[];
   setTabs: React.Dispatch<React.SetStateAction<StudioTab[]>>;
   active: string;
+  visible: boolean;
   setActive: (id: string) => void;
   back: () => void;
   update: (paper: Paper, draft: Draft) => void;
@@ -65,19 +71,46 @@ export function Studio({
     [mode, setMode] = useState("blocks"),
     [moduleOpen, setModuleOpen] = useState(false),
     [saving, setSaving] = useState(false),
-    [conflict, setConflict] = useState<Draft | null>(null),
+    [templateOpen, setTemplateOpen] = useState(false),
     [confirmDiscard, setConfirmDiscard] = useState(false),
     [ratio, setRatio] = useState(50),
+    editableCard = useRef(""),
     textRef = useRef<HTMLTextAreaElement>(null),
     bodyRef = useRef<HTMLDivElement>(null);
   const text = useDebounced(tab?.draft?.text ?? "", 100);
   useEffect(() => {
-    setConflict(null);
     setConfirmDiscard(false);
     setModuleOpen(false);
+    setTemplateOpen(false);
   }, [active, mode]);
+  const patchTab = (id: string, patch: Partial<StudioTab>) =>
+    setTabs((all) =>
+      all.map((v) => (identity(v.paper) === id ? { ...v, ...patch } : v)),
+    );
+  const editable = !!(
+    visible &&
+    tab?.draft &&
+    mode !== "read" &&
+    !confirmDiscard &&
+    !templateOpen &&
+    !moduleOpen &&
+    !tab.conflict &&
+    tab.paper.library === "user:0" &&
+    tab.paper.instance === ws.meta.instance
+  );
+  const canSave = editable && !saving;
+  useLayoutEffect(() => {
+    editableCard.current = editable ? active : "";
+  }, [editable, active]);
+  const copyMarkdown = (draft: Draft) => {
+    void window.zfe
+      .call("text-copy", draft.text)
+      .then(() => ws.notify({ kind: "success", message: "card_copied" }))
+      .catch(ws.fail);
+  };
   const choose = async (key: string) => {
     if (!tab) return;
+    setSaving(true);
     try {
       const draft = await window.zfe.call<Draft>("card-read", {
         target: tab.paper,
@@ -86,6 +119,8 @@ export function Studio({
       update(tab.paper, draft);
     } catch (e) {
       ws.fail(e);
+    } finally {
+      setSaving(false);
     }
   };
   const changeText = (value: string) => {
@@ -101,31 +136,49 @@ export function Studio({
     else changeText(appendCardSection(tab.draft.text, section));
   };
   const save = async () => {
-    if (!tab?.draft || saving) return;
+    if (
+      !tab?.draft ||
+      !canSave ||
+      document.hidden ||
+      document.getElementById("root")?.inert
+    )
+      return;
     setSaving(true);
+    patchTab(active, { saveError: undefined });
     try {
-      await flushDraft(tab.paper);
+      try {
+        await flushDraft(tab.paper);
+      } catch {
+        // The local writer retains the text and exposes retry on this tab.
+        return;
+      }
+      if (
+        editableCard.current !== active ||
+        document.hidden ||
+        document.getElementById("root")?.inert
+      )
+        return;
       const saved = await window.zfe.call<Draft>("card-save", {
         target: tab.paper,
         draft: tab.draft,
       });
-      setTabs((all) =>
-        all.map((v) =>
-          identity(v.paper) === active ? { ...v, draft: saved } : v,
-        ),
-      );
+      patchTab(active, {
+        draft: saved,
+        localStatus: undefined,
+        restored: false,
+      });
       ws.notify({ kind: "success", message: "card_saved" });
       ws.refresh();
     } catch (e: any) {
-      ws.fail(e, "save");
+      patchTab(active, { saveError: e.message });
       if (e.message === "card_conflict") {
         try {
-          setConflict(
-            await window.zfe.call("card-read", {
+          patchTab(active, {
+            conflict: await window.zfe.call("card-read", {
               target: tab.paper,
               key: tab.draft.attachment,
             }),
-          );
+          });
         } catch (error) {
           ws.fail(error);
         }
@@ -151,11 +204,13 @@ export function Studio({
                 draft: session.draft,
                 candidates: session.candidates,
                 restored: false,
+                localStatus: undefined,
+                conflict: undefined,
+                saveError: undefined,
               }
             : v,
         ),
       );
-      setConflict(null);
       setConfirmDiscard(false);
     } catch (e) {
       ws.fail(e);
@@ -163,22 +218,29 @@ export function Studio({
       setSaving(false);
     }
   };
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!canSave) return;
     const key = (e: KeyboardEvent) => {
-      if (e.ctrlKey && e.key.toLowerCase() === "s") {
+      if (
+        !e.defaultPrevented &&
+        !e.isComposing &&
+        !e.altKey &&
+        !e.shiftKey &&
+        e.ctrlKey &&
+        e.key.toLowerCase() === "s"
+      ) {
         e.preventDefault();
         void save();
       }
     };
     window.addEventListener("keydown", key);
-    const off = window.zfe.onEvent((e) => {
-      if (e.type === "retry-save") void save();
-    });
-    return () => {
-      window.removeEventListener("keydown", key);
-      off();
-    };
+    return () => window.removeEventListener("keydown", key);
   });
+  useEffect(() => {
+    if (tab || !visible) return;
+    if (tabs.length) setActive(identity(tabs[0].paper));
+    else back();
+  }, [tab, tabs, visible, back, setActive]);
   const format = (before: string, after = "") => {
     const area = textRef.current;
     if (!area || !tab?.draft) return;
@@ -212,19 +274,31 @@ export function Studio({
             key={identity(v.paper)}
             className={`workbench-tab ${identity(v.paper) === active ? "active" : ""}`}
           >
-            <button onClick={() => setActive(identity(v.paper))}>
+            <button
+              onClick={() => setActive(identity(v.paper))}
+              title={v.localStatus && t("draft_" + v.localStatus)}
+            >
               <NotebookPen size={14} />
               <span>{v.paper.title}</span>
-              <i />
+              {v.localStatus && (
+                <small data-status={v.localStatus}>
+                  {t("draft_" + v.localStatus)}
+                </small>
+              )}
             </button>
             <button
               aria-label={t("close_tab")}
-              onClick={() => {
-                const rest = tabs.filter((a) => a !== v);
-                setTabs(rest);
-                if (identity(v.paper) === active) {
-                  if (rest.length) setActive(identity(rest[0].paper));
-                  else back();
+              disabled={saving}
+              onClick={async () => {
+                const id = identity(v.paper);
+                try {
+                  await flushDraft(v.paper);
+                  setTabs((all) => all.filter((a) => identity(a.paper) !== id));
+                  void window.zfe
+                    .call("card-close", { target: v.paper })
+                    .catch(ws.fail);
+                } catch {
+                  setActive(id);
                 }
               }}
             >
@@ -250,21 +324,14 @@ export function Studio({
           <IconButton
             label={t("card_copy_markdown")}
             disabled={!tab.draft}
-            onClick={() => {
-              void window.zfe
-                .call("text-copy", tab.draft?.text ?? "")
-                .then(() =>
-                  ws.notify({ kind: "success", message: "card_copied" }),
-                )
-                .catch(ws.fail);
-            }}
+            onClick={() => tab.draft && copyMarkdown(tab.draft)}
           >
             <Copy size={16} />
           </IconButton>
           <Button
             primary
             busy={saving}
-            disabled={!tab.draft}
+            disabled={!canSave}
             onClick={() => void save()}
           >
             <Save size={15} />
@@ -289,7 +356,11 @@ export function Studio({
         <div className="card-picker">
           <h3>{t("card_choice")}</h3>
           {tab.candidates.map((c) => (
-            <Button key={c.key} onClick={() => void choose(c.key)}>
+            <Button
+              key={c.key}
+              disabled={saving}
+              onClick={() => void choose(c.key)}
+            >
               {c.title} · {c.filename} · {c.key}
             </Button>
           ))}
@@ -306,11 +377,43 @@ export function Studio({
                 { id: "read", label: t("card_read") },
               ]}
             />
-            <span className="draft-status">
-              <span />
-              {t("draft_protected")}
+            <span
+              className="draft-status"
+              role="status"
+              data-status={tab.localStatus}
+            >
+              {tab.localStatus && <span />}
+              {t(
+                tab.localStatus
+                  ? "draft_" + tab.localStatus
+                  : tab.draft.creating
+                    ? "draft_unedited"
+                    : "draft_source",
+              )}
             </span>
           </div>
+          {tab.localStatus === "failed" && (
+            <div className="conflict-panel">
+              <p>{t("card_draft_error")}</p>
+              <div className="inline-actions">
+                <Button
+                  onClick={() => {
+                    void flushDraft(tab.paper).catch(() => {});
+                  }}
+                >
+                  {t("draft_retry")}
+                </Button>
+                <Button onClick={() => copyMarkdown(tab.draft!)}>
+                  {t("draft_copy")}
+                </Button>
+              </div>
+            </div>
+          )}
+          {tab.saveError && tab.localStatus !== "failed" && (
+            <p className="conflict-panel" role="alert">
+              {t(tab.saveError)}
+            </p>
+          )}
           {mode !== "read" && (
             <CardTools
               key={active}
@@ -322,22 +425,27 @@ export function Studio({
               initial={tab.draft.creating && !tab.restored}
               moduleOpen={moduleOpen}
               setModuleOpen={setModuleOpen}
+              open={templateOpen}
+              setOpen={setTemplateOpen}
             />
           )}
-          {conflict && (
+          {tab.conflict && (
             <div className="conflict-panel">
               <h3>{t("card_current")}</h3>
               <p>{t("card_merge_hint")}</p>
-              <pre>{conflict.text}</pre>
+              <pre>{tab.conflict.text}</pre>
               <Button
                 onClick={() => {
                   update(tab.paper, {
                     ...tab.draft!,
-                    baseMd5: conflict.baseMd5,
-                    confirmedKeys: conflict.confirmedKeys,
+                    baseMd5: tab.conflict!.baseMd5,
+                    confirmedKeys: tab.conflict!.confirmedKeys,
                     creating: false,
                   });
-                  setConflict(null);
+                  patchTab(active, {
+                    conflict: undefined,
+                    saveError: undefined,
+                  });
                 }}
               >
                 {t("use_current_base")}
@@ -392,6 +500,7 @@ export function Studio({
                     ].map(([Icon, before, after]: any, i) => (
                       <IconButton
                         key={i}
+                        disabled={saving}
                         label={t(
                           [
                             "format_heading",

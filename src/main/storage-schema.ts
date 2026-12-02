@@ -83,18 +83,20 @@ export function validateOverrides(v: any) {
 export function validateDrafts(v: any) {
   if (!v || Array.isArray(v) || typeof v !== "object")
     throw Error("invalid_drafts");
-  for (const d of Object.values(v) as any[])
-    if (
-      !d ||
-      typeof d.text !== "string" ||
-      Buffer.byteLength(d.text) > 4 * 1024 * 1024 ||
-      typeof d.baseMd5 !== "string" ||
-      !/^[A-Z0-9]{8}$/.test(d.attachment) ||
-      typeof d.creating !== "boolean" ||
-      !Array.isArray(d.confirmedKeys) ||
-      !d.confirmedKeys.every(
-        (k: any) => typeof k === "string" && /^[A-Z0-9]{8}$/.test(k),
-      )
+  for (const draft of Object.values(v)) validateDraft(draft);
+}
+export function validateDraft(d: any) {
+  if (
+    !d ||
+    typeof d.text !== "string" ||
+    Buffer.byteLength(d.text) > 4 * 1024 * 1024 ||
+    typeof d.baseMd5 !== "string" ||
+    !/^[A-Z0-9]{8}$/.test(d.attachment) ||
+    typeof d.creating !== "boolean" ||
+    !Array.isArray(d.confirmedKeys) ||
+    !d.confirmedKeys.every(
+      (k: any) => typeof k === "string" && /^[A-Z0-9]{8}$/.test(k),
     )
-      throw Error("invalid_drafts");
+  )
+    throw Error("invalid_draft");
 }

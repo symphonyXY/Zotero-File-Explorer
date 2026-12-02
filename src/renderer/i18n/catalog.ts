@@ -3,6 +3,7 @@ export const catalog: Record<string, [string, string]> = {
   inspector: ["文献速览", "Paper inspector"],
   inspector_toggle: ["展开 / 收起文献速览", "Toggle paper inspector"],
   inspector_hide: ["收起速览", "Hide inspector"],
+  inspect_attachments: ["查看附件", "View files"],
   inspector_narrow: [
     "窗口较窄，速览已自动收起；加宽后恢复。",
     "Inspector is folded in this narrow window; widen to restore.",
@@ -73,6 +74,12 @@ export const catalog: Record<string, [string, string]> = {
   tools: ["工具", "Tools"],
   any_tag: ["不限", "Any tag"],
   search_name: ["搜索文献", "Search papers"],
+  quick_search_failed: ["查询失败，请重试。", "Search failed. Please retry."],
+  quick_limited: ["显示前 {shown} 条，共 {count} 条", "Showing the first {shown} of {count} results"],
+  quick_selection: [
+    "{title}，第 {index} 篇，共 {count} 篇",
+    "{title}, result {index} of {count}",
+  ],
   navigation: ["文献库与分类", "Libraries and categories"],
   results: ["文献与附件列表", "Papers and attachments"],
   searching: ["正在查询…", "Searching…"],

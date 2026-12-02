@@ -18,12 +18,14 @@ export function Toolbar({
   card,
   searchRef,
   selected,
+  fileAction,
 }: {
   ws: Workspace;
   copy: () => void;
   card: () => void;
   searchRef: React.RefObject<HTMLInputElement | null>;
   selected: boolean;
+  fileAction: "copy" | "inspect" | "verify";
 }) {
   const { t, filters: f, setFilters: set, settings } = ws,
     [advanced, showAdvanced] = useState(false),
@@ -65,16 +67,20 @@ export function Toolbar({
           <p>{t("results_count", { count: ws.total.toLocaleString() })}</p>
         </div>
         <div className="main-actions">
-          <Button onClick={copy} disabled={!selected}>
+          <Button
+            primary={fileAction === "copy" || fileAction === "inspect"}
+            onClick={copy}
+            disabled={!selected}
+          >
             <Copy size={15} />
-            {t("copy_files")}
+            {t(fileAction === "inspect" ? "inspect_attachments" : "copy_files")}
           </Button>
           <Button onClick={card} disabled={!selected}>
             <NotebookPen size={15} />
             {t("card_state")}
           </Button>
           <Button
-            primary
+            primary={ws.loaded && !ws.meta.count}
             busy={
               ws.feedback.kind === "busy" && ws.feedback.message === "syncing"
             }
@@ -124,7 +130,7 @@ export function Toolbar({
               ...emptySearch,
               sort: f.sort,
               descending: f.descending,
-              limit: 20000,
+              limit: f.limit,
             })
           }
         >

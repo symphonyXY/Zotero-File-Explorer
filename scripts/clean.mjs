@@ -17,6 +17,22 @@ const known = [
   "showcase-sessions.json",
 ];
 const targets = known.map((n) => "out/qa/" + n);
+// Fixture creators register only directories they obtained from mkdtemp.
+// A similarly named directory on its own never authorizes its removal.
+for (const name of await fs.readdir("out/qa").catch((e) => {
+  if (e.code === "ENOENT") return [];
+  throw e;
+})) {
+  const match =
+    /^((?:draft|workspace|benchmark)-session-[A-Za-z0-9]{6})\.session\.json$/.exec(
+      name,
+    );
+  if (!match) continue;
+  const entry = JSON.parse(await fs.readFile("out/qa/" + name, "utf8"));
+  if (entry.directory !== match[1])
+    throw Error("Invalid QA session registry: " + name);
+  targets.push("out/qa/" + match[1], "out/qa/" + name);
+}
 // Only folders recorded by the screenshot runner are eligible. Unknown QA
 // folders remain untouched; safe-clean validates all ancestors and file links.
 try {

@@ -13,11 +13,13 @@ import {
   nativeTheme,
 } from "electron";
 import { Worker } from "node:worker_threads";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { createWindow, icon, preferences, applyMaterial } from "./window-shell";
 import { commands, type Command } from "../shared/bridge";
 import { defaults, type Settings } from "../shared/models";
 import { copyFiles } from "./windows-files";
+import type { VerifiedBatch } from "./file-batch";
 const smoke = process.argv.includes("--smoke"),
   dataArg = process.argv.find((a) => a.startsWith("--data-dir="));
 app.setName("Zotero File Explorer");
@@ -32,6 +34,8 @@ let worker: Worker,
   quick: BrowserWindow,
   tray: Tray,
   quitting = false,
+  draining = false,
+  studioUsed = false,
   settings: Settings = structuredClone(defaults),
   timer: NodeJS.Timeout | undefined,
   syncing = false,
@@ -40,6 +44,43 @@ const pending = new Map<
   number,
   { resolve: (v: any) => void; reject: (e: Error) => void }
 >();
+let clipboardWrites = Promise.resolve();
+function copySelection(refs: unknown) {
+  // Keep overlapping clicks in order through both verification and readback.
+  const operation = clipboardWrites.then(async () => {
+    const { paths, issues } = await rpc<VerifiedBatch>("files", refs);
+    const count = paths.length ? await copyFiles(paths) : 0;
+    return { count, issues };
+  });
+  clipboardWrites = operation.then(
+    () => {},
+    () => {},
+  );
+  return operation;
+}
+let draftReceipt:
+  { requestId: string; finish: (ok: boolean) => void } | undefined;
+function drainStudio(): Promise<void> {
+  if (
+    !studioUsed ||
+    !main ||
+    main.isDestroyed() ||
+    main.webContents.isCrashed()
+  )
+    return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const requestId = randomUUID();
+    // A stalled renderer cancels shutdown; a timeout must never discard a draft.
+    const timeout = setTimeout(() => finish(false), 30000);
+    function finish(ok: boolean) {
+      clearTimeout(timeout);
+      draftReceipt = undefined;
+      ok ? resolve() : reject(Error("draft_flush_error"));
+    }
+    draftReceipt = { requestId, finish };
+    main.webContents.send("zfe:event", { type: "flush", data: { requestId } });
+  });
+}
 function rpc<T = any>(command: string, payload?: any): Promise<T> {
   return new Promise((resolve, reject) => {
     const id = ++sequence;
@@ -107,6 +148,32 @@ async function call(
     throw Error("invalid_command");
   const w = BrowserWindow.fromWebContents(event.sender)!;
   switch (command) {
+    case "search":
+    case "search-selection":
+      if (command === "search-selection" && w !== main)
+        throw Error("invalid_command");
+      return rpc(command, {
+        scope: w === main ? "main" : "quick",
+        request: p ?? {},
+      });
+    case "draft-flushed":
+      if (
+        w !== main ||
+        !draftReceipt ||
+        p?.requestId !== draftReceipt.requestId ||
+        typeof p.ok !== "boolean"
+      )
+        throw Error("invalid_command");
+      draftReceipt.finish(p.ok);
+      return true;
+    case "card-open":
+    case "card-close":
+    case "card-read":
+    case "draft":
+    case "card-save":
+      if (w !== main) throw Error("invalid_command");
+      studioUsed = true;
+      return rpc(command, p);
     case "boot":
       return {
         ...(await rpc("boot")),
@@ -147,17 +214,9 @@ async function call(
       clipboard.writeText(p);
       return true;
     case "file-action": {
-      const paths = await rpc<string[]>("files", p.refs);
+      if (p.action === "copy") return copySelection(p.refs);
+      const { paths } = await rpc<VerifiedBatch>("files", p.refs);
       if (!paths.length) throw Error("no_available_files");
-      if (p.action === "copy") {
-        const count = await copyFiles(paths);
-        broadcast("feedback", {
-          kind: "success",
-          message: "copied",
-          detail: String(count),
-        });
-        return count;
-      }
       if (p.action === "paths" || p.action === "names") {
         clipboard.writeText(
           paths
@@ -183,6 +242,8 @@ async function call(
       });
       return r.canceled ? "" : r.filePaths[0];
     }
+    case "files":
+      return (await rpc<VerifiedBatch>("files", p)).paths;
     case "pick-file": {
       const r = await dialog.showOpenDialog(w, {
         properties: ["openFile"],
@@ -258,7 +319,7 @@ if (!app.requestSingleInstanceLock()) {
       ipcMain.on("zfe:drag", async (e, refs) => {
         if (!allowed(e)) return;
         try {
-          const files = await rpc<string[]>("files", refs);
+          const { paths: files } = await rpc<VerifiedBatch>("files", refs);
           if (files.length && !e.sender.isDestroyed())
             e.sender.startDrag({
               file: files[0],
@@ -321,29 +382,32 @@ if (!app.requestSingleInstanceLock()) {
     });
 }
 app.on("before-quit", (e) => {
-  if (quitting) return;
+  if (quitting || !worker) return;
   e.preventDefault();
-  quitting = true;
-  clearInterval(timer);
-  globalShortcut.unregisterAll();
-  tray?.destroy();
-  broadcast("flush", true);
-  const bounds = main?.getNormalBounds();
-  setTimeout(() => {
-    void (async () => {
-      try {
-        if (bounds) {
-          const latest = (await rpc("boot")).settings;
-          await rpc("settings", { ...latest, windowBounds: bounds });
-        }
-        await rpc("flush");
-      } finally {
-        await worker?.terminate();
-        app.exit(0);
+  if (draining) return;
+  draining = true;
+  void (async () => {
+    try {
+      await drainStudio();
+      await rpc("flush");
+      const bounds = main && !main.isDestroyed() && main.getNormalBounds();
+      if (bounds) {
+        const latest = (await rpc("boot")).settings;
+        await rpc("settings", { ...latest, windowBounds: bounds });
       }
-    })();
-  }, 250);
-  setTimeout(() => app.exit(0), 5000).unref();
+      quitting = true;
+      clearInterval(timer);
+      globalShortcut.unregisterAll();
+      tray?.destroy();
+      await worker.terminate();
+      app.quit();
+    } catch {
+      draining = false;
+      broadcast("quit-cancelled", true);
+      broadcast("feedback", { kind: "error", message: "draft_flush_error" });
+      if (main && !main.isDestroyed()) showMain();
+    }
+  })();
 });
 app.on("window-all-closed", () => {
   if (!quitting) app.quit();

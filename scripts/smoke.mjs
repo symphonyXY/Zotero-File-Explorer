@@ -8,6 +8,8 @@ import os from "node:os";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
+import { clipboardSession } from "../tests/electron/clipboard-session.mjs";
+import { verifyQuickSearch } from "../tests/electron/quick-smoke.mjs";
 const root = process.cwd(),
   qa = path.resolve("out/qa");
 await fs.mkdir(qa, { recursive: true });
@@ -40,7 +42,7 @@ const launch = () =>
     timeout: 30000,
   });
 let app,
-  initialText = "",
+  clipboardCheck,
   runtime = {},
   appPid,
   checks = [],
@@ -57,7 +59,7 @@ try {
     for (const window of BrowserWindow.getAllWindows())
       window.webContents.setBackgroundThrottling(false);
   });
-  initialText = await app.evaluate(({ clipboard }) => clipboard.readText());
+  clipboardCheck = await clipboardSession(data);
   runtime = await app.evaluate(({ app }) => ({
     version: app.getVersion(),
     packaged: app.isPackaged,
@@ -194,6 +196,14 @@ try {
   );
   checks.push("attachment expansion and row selection");
   const boot = await page.evaluate(() => window.zfe.call("boot"));
+  await verifyQuickSearch(app, page.url(), boot);
+  checks.push(
+    "quick search identity, deferred actions, IME, native control focus and selected input text",
+  );
+  checks.push(
+    "100-row quick window with hit count, 200-paper IPC pages, retry of the failed offset and late previous page discarded",
+  );
+  await page.bringToFront();
   const sendSystem = async (system) =>
     app.evaluate(({ BrowserWindow }, data) => {
       for (const win of BrowserWindow.getAllWindows())
@@ -596,35 +606,8 @@ if (appPid) {
     checks.push("Electron main process exited");
   }
 }
-// 仅当剪贴板仍指向本次合成文件时恢复之前的纯文本；用户期间复制的新内容不受影响。
-await new Promise((resolve, reject) => {
-  const script = `$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Windows.Forms; $v=ConvertFrom-Json ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd()))); $list=[Windows.Forms.Clipboard]::GetFileDropList(); if($list.Count -gt 0){$ours=$true;foreach($p in $list){if(-not $p.StartsWith($v.root,[StringComparison]::OrdinalIgnoreCase)){$ours=$false}};if($ours){if($v.text){[Windows.Forms.Clipboard]::SetText($v.text)}else{[Windows.Forms.Clipboard]::Clear()}}}`;
-  const child = spawn(
-    "powershell.exe",
-    [
-      "-NoProfile",
-      "-NonInteractive",
-      "-STA",
-      "-EncodedCommand",
-      Buffer.from(script, "utf16le").toString("base64"),
-    ],
-    { windowsHide: true, stdio: ["pipe", "ignore", "ignore"] },
-  );
-  const timeout = setTimeout(() => {
-    child.kill();
-    reject(Error("Clipboard cleanup timed out"));
-  }, 10000);
-  child.on("error", reject);
-  child.on("exit", (code) => {
-    clearTimeout(timeout);
-    code === 0 ? resolve() : reject(Error("Clipboard cleanup failed"));
-  });
-  child.stdin.end(
-    Buffer.from(
-      JSON.stringify({ root: data + path.sep, text: initialText }),
-    ).toString("base64"),
-  );
-}).catch((e) => errors.push(e.message));
+if (clipboardCheck)
+  await clipboardCheck.restore().catch((e) => errors.push(e.message));
 // 关闭后验证草稿独立文件，且原始文件内容未变。
 const drafts = JSON.parse(
   await fs.readFile(path.join(data, "drafts.json"), "utf8").catch(() => "{}"),
@@ -638,6 +621,36 @@ assert.equal(
   originalHash,
 );
 checks.push("original attachment SHA-256 unchanged");
+// Each scenario owns its Electron processes and synthetic profile. Run the
+// desktop scenarios sequentially because they share keyboard focus/clipboard.
+if (!executable) {
+  for (const script of [
+    "check-draft-session",
+    "check-workspace-session",
+    "check-page-session",
+  ]) {
+    const child = spawn(
+      process.execPath,
+      [path.join(root, "scripts", script + ".mjs")],
+      {
+        cwd: root,
+        windowsHide: true,
+        stdio: "inherit",
+      },
+    );
+    try {
+      await new Promise((resolve, reject) => {
+        child.once("error", reject);
+        child.once("exit", (code) =>
+          code === 0 ? resolve() : reject(Error(script + " exited " + code)),
+        );
+      });
+      checks.push(script);
+    } catch (e) {
+      errors.push(e.message);
+    }
+  }
+}
 const report = {
   date: new Date().toISOString(),
   executable: executable ? "packaged" : "development",

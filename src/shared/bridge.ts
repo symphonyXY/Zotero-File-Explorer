@@ -2,6 +2,7 @@ import type { Feedback } from "./models";
 export const commands = [
   "boot",
   "search",
+  "search-selection",
   "sync",
   "rebuild",
   "settings",
@@ -12,8 +13,10 @@ export const commands = [
   "files",
   "preview",
   "card-open",
+  "card-close",
   "card-read",
   "draft",
+  "draft-flushed",
   "card-save",
   "text-copy",
   "file-action",

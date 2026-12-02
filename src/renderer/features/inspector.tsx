@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Copy,
   ExternalLink,
@@ -17,14 +17,29 @@ export function Inspector({
   paper,
   ws,
   onCard,
+  onClose,
+  drawer,
 }: {
   paper: Paper | null;
   ws: Workspace;
   onCard: (p: Paper) => void;
+  onClose: () => void;
+  drawer: boolean;
 }) {
   const { t } = ws,
     [preview, setPreview] = useState(""),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    dialog = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    if (!drawer || !element) return;
+    const opener = document.activeElement as HTMLElement | null;
+    element.showModal();
+    return () => {
+      element.close();
+      opener?.focus({ preventScroll: true });
+    };
+  }, [drawer]);
   useEffect(() => {
     let current = true;
     setPreview("");
@@ -42,18 +57,11 @@ export function Inspector({
       current = false;
     };
   }, [paper ? identity(paper) : "", paper?.cardState, ws.meta.lastSync]);
-  return (
-    <aside className="inspector">
+  const content = (
+    <aside className="inspector" id="paper-inspector">
       <div className="inspector-head">
-        <span>{t("inspector")}</span>
-        <IconButton
-          label={t("inspector_hide")}
-          onClick={() =>
-            void ws
-              .saveSettings({ ...ws.settings, inspector: false })
-              .catch(ws.fail)
-          }
-        >
+        <span id="inspector-label">{t("inspector")}</span>
+        <IconButton label={t("inspector_hide")} onClick={onClose}>
           <X size={15} />
         </IconButton>
       </div>
@@ -81,7 +89,7 @@ export function Inspector({
               <Star size={16} fill={paper.starred ? "currentColor" : "none"} />
             </IconButton>
           </div>
-          <h2>{paper.title}</h2>
+          <h2 id="inspector-title">{paper.title}</h2>
           <p className="paper-authors">{paper.authors || "—"}</p>
           <Button
             className="doi-button"
@@ -103,7 +111,10 @@ export function Inspector({
               <button
                 key={tag}
                 className="tag"
-                onClick={() => ws.setFilters({ ...ws.filters, tag })}
+                onClick={() => {
+                  ws.setFilters({ ...ws.filters, tag });
+                  if (drawer) onClose();
+                }}
               >
                 {tag}
               </button>
@@ -121,6 +132,8 @@ export function Inspector({
               <article
                 className="attachment-card glow"
                 key={a.key}
+                data-available={a.status === "available"}
+                aria-label={a.filename}
                 onPointerMove={glow}
               >
                 <div className="attachment-title">
@@ -199,5 +212,24 @@ export function Inspector({
         </div>
       )}
     </aside>
+  );
+  if (!drawer) return content;
+  return (
+    <dialog
+      ref={dialog}
+      className="inspector-drawer"
+      aria-labelledby={
+        paper ? "inspector-label inspector-title" : "inspector-label"
+      }
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      {content}
+    </dialog>
   );
 }

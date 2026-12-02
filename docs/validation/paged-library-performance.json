@@ -1,0 +1,374 @@
+{
+  "date": "2026-12-02T04:51:34.996Z",
+  "machine": {
+    "os": "Windows_NT",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 7945HX with Radeon Graphics        ",
+    "logicalProcessors": 32,
+    "ramGiB": 15.69,
+    "node": "v26.13.1",
+    "electron": "45.5.0"
+  },
+  "protocol": {
+    "projection": "In-memory snapshot to paper index including original file stat/open/close, milliseconds. Shared three paths except where labeled. Filesystem cache not flushed.",
+    "query": "25 fresh worker search orders, alternating learning and quoted Attention Is All You Need, first 200 papers. Median/P95 by nearest rank.",
+    "payload": "Real worker responses to the all-matching query synthetic in the main/quick panes. Report payload encoded as UTF-8 JSON or V8 serialization; transport framing/wire bytes not measured.",
+    "input": "Foreground main renderer, reduced motion, six alternating full-title text input events. Includes debounce. Measured DOM replacement then a second requestAnimationFrame callback (frame opportunity).",
+    "paint": "Sum of Chromium renderer-main-thread Paint event durations between input and the following frame opportunity per sample. GPU presentation not measured.",
+    "eventLoop": "Lateness beyond an 8 ms renderer timer during the six input samples; OS scheduling/timer precision included.",
+    "baseline": "Stage 2 application, same machine and exact same seeded directory, before paged browsing."
+  },
+  "results": [
+    {
+      "papers": 500,
+      "projectionMs": 5.55,
+      "queryMedianMs": 0.43,
+      "queryP95Ms": 0.55,
+      "heapMb": 35.71,
+      "before": {
+        "main": {
+          "rows": 500,
+          "total": 500,
+          "jsonUtf8Bytes": 469900,
+          "v8SerializedBytes": 578145
+        },
+        "quick": {
+          "rows": 500,
+          "total": 500,
+          "jsonUtf8Bytes": 469900,
+          "v8SerializedBytes": 578145
+        },
+        "inputToFirstResultDom": {
+          "samples": 6,
+          "medianMs": 133.1,
+          "p95Ms": 134.3,
+          "maxMs": 134.3
+        },
+        "inputToFollowingFrameOpportunity": {
+          "samples": 6,
+          "medianMs": 137.7,
+          "p95Ms": 139.3,
+          "maxMs": 139.3
+        },
+        "rendererPaintCpu": {
+          "samples": 6,
+          "medianMs": 2.22,
+          "p95Ms": 2.26,
+          "maxMs": 2.26
+        },
+        "rendererEventLoopLateness": {
+          "samples": 96,
+          "medianMs": 0.1,
+          "p95Ms": 1.2,
+          "maxMs": 1.7
+        },
+        "displayFps": "not measured (physical display scanout not instrumented)"
+      },
+      "after": {
+        "main": {
+          "rows": 200,
+          "total": 500,
+          "jsonUtf8Bytes": 186236,
+          "v8SerializedBytes": 228603
+        },
+        "quick": {
+          "rows": 100,
+          "total": 500,
+          "jsonUtf8Bytes": 94217,
+          "v8SerializedBytes": 115717
+        },
+        "inputToFirstResultDom": {
+          "samples": 6,
+          "medianMs": 132.6,
+          "p95Ms": 134.4,
+          "maxMs": 134.4
+        },
+        "inputToFollowingFrameOpportunity": {
+          "samples": 6,
+          "medianMs": 137,
+          "p95Ms": 140.1,
+          "maxMs": 140.1
+        },
+        "rendererPaintCpu": {
+          "samples": 6,
+          "medianMs": 1.67,
+          "p95Ms": 1.84,
+          "maxMs": 1.84
+        },
+        "rendererEventLoopLateness": {
+          "samples": 96,
+          "medianMs": 0.2,
+          "p95Ms": 0.9,
+          "maxMs": 1.9
+        },
+        "displayFps": "not measured (physical display scanout not instrumented)"
+      },
+      "distinctOriginalPaths": {
+        "count": 500,
+        "projectionMs": 38.14
+      }
+    },
+    {
+      "papers": 5000,
+      "projectionMs": 52.5,
+      "queryMedianMs": 2.67,
+      "queryP95Ms": 5.82,
+      "heapMb": 61.71,
+      "before": {
+        "main": {
+          "rows": 5000,
+          "total": 5000,
+          "jsonUtf8Bytes": 4712903,
+          "v8SerializedBytes": 5807147
+        },
+        "quick": {
+          "rows": 5000,
+          "total": 5000,
+          "jsonUtf8Bytes": 4712903,
+          "v8SerializedBytes": 5807147
+        },
+        "inputToFirstResultDom": {
+          "samples": 6,
+          "medianMs": 143.2,
+          "p95Ms": 145.2,
+          "maxMs": 145.2
+        },
+        "inputToFollowingFrameOpportunity": {
+          "samples": 6,
+          "medianMs": 147.6,
+          "p95Ms": 150.1,
+          "maxMs": 150.1
+        },
+        "rendererPaintCpu": {
+          "samples": 6,
+          "medianMs": 1.95,
+          "p95Ms": 2.16,
+          "maxMs": 2.16
+        },
+        "rendererEventLoopLateness": {
+          "samples": 104,
+          "medianMs": 0.1,
+          "p95Ms": 3.5,
+          "maxMs": 10
+        },
+        "displayFps": "not measured (physical display scanout not instrumented)"
+      },
+      "after": {
+        "main": {
+          "rows": 200,
+          "total": 5000,
+          "jsonUtf8Bytes": 187879,
+          "v8SerializedBytes": 231583
+        },
+        "quick": {
+          "rows": 100,
+          "total": 5000,
+          "jsonUtf8Bytes": 93848,
+          "v8SerializedBytes": 115581
+        },
+        "inputToFirstResultDom": {
+          "samples": 6,
+          "medianMs": 135.7,
+          "p95Ms": 137.2,
+          "maxMs": 137.2
+        },
+        "inputToFollowingFrameOpportunity": {
+          "samples": 6,
+          "medianMs": 140.7,
+          "p95Ms": 146.4,
+          "maxMs": 146.4
+        },
+        "rendererPaintCpu": {
+          "samples": 6,
+          "medianMs": 1.83,
+          "p95Ms": 2.04,
+          "maxMs": 2.04
+        },
+        "rendererEventLoopLateness": {
+          "samples": 100,
+          "medianMs": 0.2,
+          "p95Ms": 1,
+          "maxMs": 4.9
+        },
+        "displayFps": "not measured (physical display scanout not instrumented)"
+      }
+    },
+    {
+      "papers": 20000,
+      "projectionMs": 138.1,
+      "queryMedianMs": 9.98,
+      "queryP95Ms": 23.54,
+      "heapMb": 172.35,
+      "before": {
+        "main": {
+          "rows": 20000,
+          "total": 20000,
+          "jsonUtf8Bytes": 18902906,
+          "v8SerializedBytes": 23320490
+        },
+        "quick": {
+          "rows": 20000,
+          "total": 20000,
+          "jsonUtf8Bytes": 18902906,
+          "v8SerializedBytes": 23320490
+        },
+        "inputToFirstResultDom": {
+          "samples": 6,
+          "medianMs": 172.2,
+          "p95Ms": 181.7,
+          "maxMs": 181.7
+        },
+        "inputToFollowingFrameOpportunity": {
+          "samples": 6,
+          "medianMs": 176.9,
+          "p95Ms": 187.4,
+          "maxMs": 187.4
+        },
+        "rendererPaintCpu": {
+          "samples": 6,
+          "medianMs": 2.16,
+          "p95Ms": 2.72,
+          "maxMs": 2.72
+        },
+        "rendererEventLoopLateness": {
+          "samples": 115,
+          "medianMs": 0.1,
+          "p95Ms": 21.6,
+          "maxMs": 29.7
+        },
+        "displayFps": "not measured (physical display scanout not instrumented)"
+      },
+      "after": {
+        "main": {
+          "rows": 200,
+          "total": 20000,
+          "jsonUtf8Bytes": 187880,
+          "v8SerializedBytes": 231583
+        },
+        "quick": {
+          "rows": 100,
+          "total": 20000,
+          "jsonUtf8Bytes": 93849,
+          "v8SerializedBytes": 115583
+        },
+        "inputToFirstResultDom": {
+          "samples": 6,
+          "medianMs": 137.1,
+          "p95Ms": 139.7,
+          "maxMs": 139.7
+        },
+        "inputToFollowingFrameOpportunity": {
+          "samples": 6,
+          "medianMs": 141.8,
+          "p95Ms": 145.1,
+          "maxMs": 145.1
+        },
+        "rendererPaintCpu": {
+          "samples": 6,
+          "medianMs": 1.66,
+          "p95Ms": 1.97,
+          "maxMs": 1.97
+        },
+        "rendererEventLoopLateness": {
+          "samples": 101,
+          "medianMs": 0.1,
+          "p95Ms": 3.3,
+          "maxMs": 8.4
+        },
+        "displayFps": "not measured (physical display scanout not instrumented)"
+      }
+    },
+    {
+      "papers": 20001,
+      "projectionMs": 195.36,
+      "queryMedianMs": 8.26,
+      "queryP95Ms": 27.26,
+      "heapMb": 147.3,
+      "before": {
+        "main": {
+          "rows": 20000,
+          "total": 20001,
+          "jsonUtf8Bytes": 18902906,
+          "v8SerializedBytes": 23320492
+        },
+        "quick": {
+          "rows": 20000,
+          "total": 20001,
+          "jsonUtf8Bytes": 18902906,
+          "v8SerializedBytes": 23320492
+        },
+        "inputToFirstResultDom": {
+          "samples": 6,
+          "medianMs": 174,
+          "p95Ms": 177.4,
+          "maxMs": 177.4
+        },
+        "inputToFollowingFrameOpportunity": {
+          "samples": 6,
+          "medianMs": 179.6,
+          "p95Ms": 183.2,
+          "maxMs": 183.2
+        },
+        "rendererPaintCpu": {
+          "samples": 6,
+          "medianMs": 1.99,
+          "p95Ms": 2.13,
+          "maxMs": 2.13
+        },
+        "rendererEventLoopLateness": {
+          "samples": 115,
+          "medianMs": 0.1,
+          "p95Ms": 17.1,
+          "maxMs": 29.2
+        },
+        "displayFps": "not measured (physical display scanout not instrumented)"
+      },
+      "after": {
+        "main": {
+          "rows": 200,
+          "total": 20001,
+          "jsonUtf8Bytes": 187880,
+          "v8SerializedBytes": 231583
+        },
+        "quick": {
+          "rows": 100,
+          "total": 20001,
+          "jsonUtf8Bytes": 93849,
+          "v8SerializedBytes": 115583
+        },
+        "boundary": {
+          "pages": 101,
+          "papers": 20001,
+          "lastPageSize": 1,
+          "last": "[\"synthetic-instance\",\"user:0\",\"P0019997\"]"
+        },
+        "inputToFirstResultDom": {
+          "samples": 6,
+          "medianMs": 136.6,
+          "p95Ms": 138.9,
+          "maxMs": 138.9
+        },
+        "inputToFollowingFrameOpportunity": {
+          "samples": 6,
+          "medianMs": 141.3,
+          "p95Ms": 143.8,
+          "maxMs": 143.8
+        },
+        "rendererPaintCpu": {
+          "samples": 6,
+          "medianMs": 1.71,
+          "p95Ms": 2.07,
+          "maxMs": 2.07
+        },
+        "rendererEventLoopLateness": {
+          "samples": 101,
+          "medianMs": 0.1,
+          "p95Ms": 3.5,
+          "maxMs": 6.9
+        },
+        "displayFps": "not measured (physical display scanout not instrumented)"
+      }
+    }
+  ]
+}

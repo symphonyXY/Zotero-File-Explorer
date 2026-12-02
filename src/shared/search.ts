@@ -1,5 +1,8 @@
 // NFKD 去音标、多词 AND、引号短语。精确标签与分类独立过滤。
 import type { Paper, Search } from "./models";
+export const MAIN_PAGE_SIZE = 200;
+export const QUICK_PAGE_SIZE = 100;
+export const SELECTION_PAGE_SIZE = 2000;
 const collator = new Intl.Collator(undefined, {
   sensitivity: "base",
   numeric: true,
@@ -34,10 +37,7 @@ export function tokens(text: string): string[] {
   if (current) out.push(current);
   return out.slice(0, 20).map(normalize);
 }
-export function searchPapers(
-  papers: Paper[],
-  f: Search,
-): { rows: Paper[]; total: number } {
+export function orderedPapers(papers: Paper[], f: Search): Paper[] {
   const terms = tokens(f.text),
     states = ["card_exists", "card_multiple", "card_unavailable"];
   const rows = papers.filter((p) => {
@@ -101,6 +101,10 @@ export function searchPapers(
   ].includes(f.sort)
     ? f.sort
     : "title";
+  // Numeric/case-insensitive collation can compare distinct identity strings
+  // as equal. The final code-unit comparison is independent of index order.
+  const compareId = (a: string, b: string) =>
+    collator.compare(a, b) || (a < b ? -1 : a > b ? 1 : 0);
   rows.sort((a, b) => {
     const av = a[field as keyof Paper],
       bv = b[field as keyof Paper];
@@ -110,10 +114,15 @@ export function searchPapers(
         : collator.compare(String(av), String(bv));
     return (
       (f.descending ? -delta : delta) ||
-      collator.compare(a.library, b.library) ||
-      collator.compare(a.key, b.key)
+      compareId(a.library, b.library) ||
+      compareId(a.key, b.key)
     );
   });
+  return rows;
+}
+
+export function searchPapers(papers: Paper[], f: Search) {
+  const rows = orderedPapers(papers, f);
   return {
     rows: rows.slice(
       Math.max(0, f.offset),

@@ -1,12 +1,18 @@
-# 2026-11-28 · Electron 1.0.0 验证
+# 验证记录
+
+## 2026-12-02 · 快捷搜索、速览卡与大库分页
+
+本轮在 1.0.1 源码上使用隔离数据验证，包含快捷搜索键盘行为、两篇草稿退出重开、Windows 文件剪贴板和四种窗口宽度。分页对照使用四档合成库，20,001 篇分 101 页取回，末页 1 篇。各项实测数值、现场复核方法和设备验收状态见[本地交付记录](../releases/2026-12-02-workspace-optimization.md)及[分页性能机器记录](paged-library-performance.json)。
+
+## 历史版本证据
 
 当前 1.0.1 的构建、开发/封装冒烟和维护结果见[1.0.1 交付页](../releases/v1.0.1.md)与[机器快照](release-1.0.1.json)。以下 1.0.0 描述保留原阶段事实，installer.json / smoke.json / smoke-packaged.json 为最新版本结果。
 
 2026-12-01 已重建包含新版速览卡的 1.0.0 离线安装包，通过封装 EXE 冒烟与 release:verify；最新大小、哈希与清理凭证以 [安装包记录](installer.json)和 [本次机器证据](card-studio.json)为准。侧栏、速览卡及 README 更新见 [2026-12-01 本地交付](../releases/2026-12-01-card-studio.md)与[机器证据](card-studio.json)。以下保留首版阶段的验收事实。
 
-当前版本按用户要求重设为 1.0.0。安装向导的后续优化与逐页验收见[安装界面专题](../development/installer.md)。本页记录本机验收事实；公开仓库的新根历史与 v1.0.0 Release 流程见[开源准备](../development/open-source.md)。历史迁移见[2.0.0 记录](../releases/v2.0.0.md)，Python 恢复点 bcfca9c 仅在原开发仓库或项目外备份可用。
+当时版本按用户要求重设为 1.0.0。安装向导的后续优化与逐页验收见[安装界面专题](../development/installer.md)。本页记录本机验收事实；公开仓库的新根历史与 v1.0.0 Release 流程见[开源准备](../development/open-source.md)。历史迁移见[2.0.0 记录](../releases/v2.0.0.md)，Python 恢复点 bcfca9c 仅在原开发仓库或项目外备份可用。
 
-## 已通过
+### 1.0.0 已通过
 
 1.0.0 首版同步已将彩色托盘和宽版安装器纳入同一套源码与附件；本轮本地验证和维护凭证见[首版交付记录](first-release.json)。当前安装器哈希见[安装器记录](installer.json)，各历史验证报告保留其阶段性校验值。
 
@@ -25,17 +31,17 @@
 
 当前 release 已补齐 SHA256SUMS.txt，完整重建后自动生成并回读验证；[发布校验与本轮清理记录](release-checksums.json)包含该阶段安装包哈希及清单路径。发布准备中完整 build:exe 已复跑通过；开发冒烟曾遇一次截图稳定帧超时，保留失败现场后完整复跑通过，未跳过检查。
 
-## 合成库性能
+### 1.0.0 合成库性能
 
 [机器结果](performance.json)分别记录 500、5,000、20,000 篇的投影、查询与内存。合成记录共享少量附件，不能把投影时间解释为 2 万个真实文件的冷盘读取。CPU paint、事件循环延迟和显示 FPS 未测量，不据此宣传帧率。
 
-## 未执行的手动验收
+### 1.0.0 未执行的手动验收
 
 真实 Zotero 同步/授权写入与云同步；鼠标拖到 Explorer/微信及中文/空格/多文件/Shift/Alt/取消；全新断网电脑安装、多 DPI、高对比度真实桌面、系统图标缓存刷新、热键冲突、自启、卸载和旧 2.0.0 降版本覆盖。模拟系统事件回退通过不等于所有系统组合均已实测。
 
 Electron startDrag 的接收端与修饰键仍需实测；文件剪贴板已验证 Preferred DropEffect=Copy，原始合成附件 SHA-256 保持不变。
 
-## 清理与保留
+### 1.0.0 清理与保留
 
 本轮前置检查点保存在 `%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/20261128-112454-v1.0.0-checkpoint`，含已有工作区补丁、HEAD 与未跟踪正式资产。构建中间产物通过 scripts/safe-clean.mjs 保存绝对路径、大小、mtime 和 SHA-256 后删除；任务末尾 clean.ps1 预览与 Apply 均完成（剩余 0 个已知 QA 临时文件）；打包已按清单删除 107 个构建中间文件，501,413,908 字节。清单路径和保留项见[本轮维护摘要](maintenance-1.0.0.json)。
 

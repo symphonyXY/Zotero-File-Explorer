@@ -2,34 +2,23 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { SearchX, Library } from "lucide-react";
-import { identity, type Paper, type Attachment } from "../../shared/models";
+import { identity, type Paper } from "../../shared/models";
+import type { TableRow, TableSelection } from "./table-selection";
+export type { TableRow } from "./table-selection";
 import type { Workspace } from "./use-workspace";
 import { Button } from "../components/controls";
 import { renderCell } from "./paper-table-cells";
 import { FileMenu, FileDetails } from "./paper-table-menu";
-export interface TableRow {
-  id: string;
-  paper: Paper;
-  attachment?: Attachment;
-}
-export const rowRef = (r: TableRow) => ({
-  ...r.paper,
-  attachment: r.attachment?.key,
-});
 export function PaperTable({
   ws,
   selection,
-  setSelection,
   onInspect,
   onCard,
-  onRows,
 }: {
   ws: Workspace;
-  selection: Set<string>;
-  setSelection: (s: Set<string>) => void;
+  selection: TableSelection;
   onInspect: (p: Paper) => void;
   onCard: (p: Paper) => void;
-  onRows: (r: TableRow[]) => void;
 }) {
   const { t, settings, filters } = ws,
     [expanded, setExpanded] = useState<Set<string>>(new Set()),
@@ -38,19 +27,21 @@ export function PaperTable({
     ),
     [detail, setDetail] = useState<TableRow | null>(null),
     scroll = useRef<HTMLDivElement>(null),
-    anchor = useRef(0);
+    anchor = useRef(""),
+    cursor = useRef("");
   const flat = useMemo<TableRow[]>(
     () =>
-      ws.rows.flatMap((p) => {
+      ws.rows.flatMap((p, paperIndex) => {
         const id = identity(p);
         return [
-          { id, paper: p },
+          { id, paper: p, paperIndex },
           ...(expanded.has(id)
             ? p.attachments
                 .filter((a) => a.state !== "excluded")
                 .map((a) => ({
                   id: id + "::" + a.key,
                   paper: p,
+                  paperIndex,
                   attachment: a,
                 }))
             : []),
@@ -65,12 +56,17 @@ export function PaperTable({
     overscan: 8,
     getItemKey: (i) => flat[i].id,
   });
+  const visibleItems = virtual.getVirtualItems();
+  const lastPaper = flat[visibleItems.at(-1)?.index ?? -1]?.paperIndex ?? -1;
   useEffect(() => {
-    onRows(flat);
-    const ids = new Set(flat.map((r) => r.id));
-    const next = new Set([...selection].filter((id) => ids.has(id)));
-    if (next.size !== selection.size) setSelection(next);
-  }, [flat]);
+    if (ws.hasMore && lastPaper >= ws.rows.length - 20) ws.loadMore();
+  }, [lastPaper, ws.rows.length, ws.hasMore, ws.loadMore]);
+  useEffect(() => {
+    anchor.current = cursor.current = "";
+    if (scroll.current) scroll.current.scrollTop = 0;
+    setMenu(null);
+    setDetail(null);
+  }, [ws.filters, ws.meta.instance]);
   useEffect(() => {
     const close = () => setMenu(null),
       esc = (e: KeyboardEvent) => {
@@ -86,33 +82,28 @@ export function PaperTable({
       window.removeEventListener("keydown", esc);
     };
   }, []);
-  const select = (r: TableRow, index: number, e: React.MouseEvent) => {
-    let next: Set<string>;
-    if (e.shiftKey)
-      next = new Set(
-        flat
-          .slice(
-            Math.min(anchor.current, index),
-            Math.max(anchor.current, index) + 1,
-          )
-          .map((r) => r.id),
+  const select = (
+    r: TableRow,
+    index: number,
+    e: { shiftKey: boolean; ctrlKey: boolean },
+  ) => {
+    if (e.shiftKey) {
+      const start = flat.findIndex((item) => item.id === anchor.current);
+      const from = start < 0 ? index : start;
+      selection.replace(
+        flat.slice(Math.min(from, index), Math.max(from, index) + 1),
       );
-    else if (e.ctrlKey) {
-      next = new Set(selection);
-      next.has(r.id) ? next.delete(r.id) : next.add(r.id);
-      anchor.current = index;
+      if (start < 0) anchor.current = r.id;
     } else {
-      next = new Set([r.id]);
-      anchor.current = index;
+      if (e.ctrlKey) selection.toggle(r);
+      else selection.replace([r]);
+      anchor.current = r.id;
     }
-    setSelection(next);
+    cursor.current = r.id;
     onInspect(r.paper);
   };
   const action = (act: string, r: TableRow) => {
-    const selected = selection.has(r.id)
-      ? flat.filter((row) => selection.has(row.id))
-      : [r];
-    void ws.files(act, selected.map(rowRef));
+    void selection.act(act, r);
   };
   const override = async (r: TableRow, values: any) => {
     try {
@@ -146,27 +137,26 @@ export function PaperTable({
         onKeyDown={(e) => {
           if (e.ctrlKey && e.key.toLowerCase() === "a") {
             e.preventDefault();
-            setSelection(new Set(flat.map((r) => r.id)));
+            selection.selectAll(flat);
           }
           if (["ArrowDown", "ArrowUp"].includes(e.key)) {
             e.preventDefault();
-            anchor.current = Math.max(
+            const position = flat.findIndex((r) => r.id === cursor.current);
+            const index = Math.max(
               0,
               Math.min(
                 flat.length - 1,
-                anchor.current + (e.key === "ArrowDown" ? 1 : -1),
+                position + (e.key === "ArrowDown" ? 1 : -1),
               ),
             );
-            const r = flat[anchor.current];
+            const r = flat[index];
             if (r) {
-              setSelection(new Set([r.id]));
-              onInspect(r.paper);
-              virtual.scrollToIndex(anchor.current);
+              select(r, index, e);
+              virtual.scrollToIndex(index);
             }
           }
           if (e.key === "Enter") {
-            const r = flat.find((r) => selection.has(r.id));
-            if (r) action("open", r);
+            if (selection.count) void selection.act("open");
           }
         }}
       >
@@ -244,14 +234,14 @@ export function PaperTable({
             className="virtual-space"
             style={{ height: virtual.getTotalSize(), minWidth: totalWidth }}
           >
-            {virtual.getVirtualItems().map((v) => {
+            {visibleItems.map((v) => {
               const r = flat[v.index];
               return (
                 <div
                   key={r.id}
-                  className={`paper-row ${selection.has(r.id) ? "selected" : ""} ${r.attachment ? "attachment-row" : ""}`}
+                  className={`paper-row ${selection.has(r) ? "selected" : ""} ${r.attachment ? "attachment-row" : ""}`}
                   role="row"
-                  aria-selected={selection.has(r.id)}
+                  aria-selected={selection.has(r)}
                   data-row-id={r.id}
                   style={{
                     gridTemplateColumns: grid,
@@ -264,17 +254,12 @@ export function PaperTable({
                   onDragStart={(e) => {
                     e.preventDefault();
                     e.dataTransfer.effectAllowed = "copy";
-                    const targets = selection.has(r.id)
-                      ? flat.filter((row) => selection.has(row.id))
-                      : [r];
-                    window.zfe.drag(targets.map(rowRef));
+                    void selection.act("drag", r);
                   }}
                   onContextMenu={(e) => {
                     e.preventDefault();
-                    if (!selection.has(r.id)) {
-                      setSelection(new Set([r.id]));
-                      onInspect(r.paper);
-                    }
+                    if (!selection.has(r))
+                      select(r, v.index, { shiftKey: false, ctrlKey: false });
                     setMenu({
                       x: Math.min(e.clientX, window.innerWidth - 250),
                       y: Math.min(e.clientY, window.innerHeight - 380),
@@ -332,8 +317,8 @@ export function PaperTable({
             : t("results_count", { count: ws.total.toLocaleString() })}
         </span>
         <span>
-          {selection.size
-            ? t("selected_count", { count: selection.size })
+          {selection.count
+            ? t("selected_count", { count: selection.count })
             : t("drag_hint")}
         </span>
       </footer>
