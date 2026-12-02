@@ -1,6 +1,6 @@
 # Windows 安装向导
 
-本页是 NSIS 安装界面、素材和交互验收的唯一专题入口。当前应用为 1.0.1，保留 electron-builder 标准安装、升级、卸载和离线运行时封装；只通过官方自定义宏调整视图和文案。
+项目使用 electron-builder 的 NSIS 离线向导。安装、升级和卸载沿用标准模板，界面与文案由自定义宏提供。
 
 ## 页面与视觉
 
@@ -30,31 +30,32 @@ preview 命令复用锁定的 electron-builder NSIS 编译器，编译 scripts/i
 
 ## 分发文件与校验
 
-`release` 保留以下两个分发文件：
+从 1.0.2 起，每个版本的本地成品都有自己的目录。例如 `release/v1.0.2/` 包含以下文件。
 
-- `ZoteroFileExplorer-Setup.exe`：完整离线安装包。
-- `SHA256SUMS.txt`：标准 sha256sum 文本格式，校验当前安装包的下载完整性。
+| 文件 | 用途 |
+|---|---|
+| `ZoteroFileExplorer-v1.0.2-Setup.exe` | Windows x64 离线安装向导，内置 Electron 运行时、字体、图标和许可。 |
+| `SHA256.txt` | 一行安装包指纹，含 64 位十六进制 SHA-256、两个空格及完整文件名。 |
+| `RELEASE_NOTES.md` | 该版中文说明，包括变化、安装方法与已知限制。版本库中的原文位于 `docs/releases/v1.0.2.md`。 |
 
-`build:exe` 在封装 EXE 冒烟通过后替换成品，流式计算 SHA-256、原子更新校验文件，再回读核验。验收 JSON 的 sha256 与校验文件共用同一次生成结果。未知 release 文件仍保留并报错，不自动删除。
+构建时使用独立临时目录。脚本先检查安装包内的运行文件，再启动封装程序做冒烟测试，最后核对整套交付物并放入新的版本目录。如果同版本目录已经存在，命令会报告已有目录，并给出新候选包的位置 `out/package-…/vX.Y.Z/`，方便比对两份成品。1.0.1 的安装器和校验文件沿用原名。[旧版交付记录](../releases/v1.0.1.md)
 
 ```powershell
-# 为已有安装包重算并验证校验文件
+# 在项目根目录为当前版本的安装包生成校验文件
 npm.cmd run release:checksums
-# 只验证，文件被改动或清单格式不正确时失败
+# 对当前版本只读核验
 npm.cmd run release:verify
 ```
 
-用户下载后，把两个文件放在同一目录，可在 PowerShell 执行：
+安装前，在含有 EXE 和 `SHA256.txt` 的目录打开 PowerShell，运行下面三行。
 
 ```powershell
-$expectedHash = ((Get-Content -LiteralPath .\SHA256SUMS.txt -Raw).Trim() -split '\s+')[0]
-$actualHash = (Get-FileHash -LiteralPath .\ZoteroFileExplorer-Setup.exe -Algorithm SHA256).Hash
+$expectedHash = ((Get-Content -LiteralPath .\SHA256.txt -Raw).Trim() -split '\s+')[0]
+$actualHash = (Get-FileHash -LiteralPath .\ZoteroFileExplorer-v1.0.2-Setup.exe -Algorithm SHA256).Hash
 $actualHash -eq $expectedHash
 ```
 
-本轮已通过 83 项测试（含标准向量、篡改和错误文件名的 3 项发布回归）、完整打包和当前发布校验；最终成品及清理清单路径见[发布校验记录](../validation/release-checksums.json)。
-
-结果应为 True；支持 sha256sum 的环境也可运行 `sha256sum -c SHA256SUMS.txt`。校验和用于完整性核对，不等同于发行者数字签名。版本说明放在版本记录及后续 GitHub Release 正文，项目和第三方许可随源码与安装包提供。当前未实现应用自动更新，因此没有分发 latest.yml/blockmap；未来接入自动更新时再配套提供。
+结果应为 `True`。也可在支持 sha256sum 的终端执行 `sha256sum -c SHA256.txt`。校验可以确认文件完整性。此安装包未签名，Windows SmartScreen 可能显示“已保护你的电脑”。遇到提示时，先确认文件来自这次本地交付或项目的正式发行页，并核对指纹。来源不明或结果为 `False` 时停止安装。
 
 ## 本地验证（2026-11-28）
 

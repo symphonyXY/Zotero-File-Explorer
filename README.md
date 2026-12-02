@@ -4,7 +4,7 @@
   <img src="assets/icons/app.png" width="88" height="88" alt="Zotero File Explorer 图标">
   <h1>Zotero File Explorer</h1>
   <p>秒找 Zotero 原件，把文献检索、文件分享和阅读笔记连起来。</p>
-  <p>Windows x64 · 1.0.1 · MIT</p>
+  <p>Windows x64 · 1.0.2 · MIT</p>
 </div>
 
 ## 让文献随手可用
@@ -38,7 +38,7 @@
 
 ## 三步上手
 
-1. **下载安装**：从 [Releases](https://github.com/symphonyXY/Zotero-File-Explorer/releases/latest) 下载 `ZoteroFileExplorer-Setup.exe`，按向导安装。完整运行时、字体和图标已内置，无需另装 Node.js 或 Python。可按[安装包校验说明](docs/development/installer.md#分发文件与校验)核对下载文件。
+1. **安装应用**。本机交付的 1.0.2 在 `release/v1.0.2/`。核对同目录的 `SHA256.txt` 后，双击 `ZoteroFileExplorer-v1.0.2-Setup.exe`，按向导安装。安装包内置运行环境、字体和图标。公开发行的 1.0.1 仍可在 GitHub 获取。[安装包校验方法](docs/development/installer.md#分发文件与校验) · [GitHub v1.0.1](https://github.com/symphonyXY/Zotero-File-Explorer/releases/tag/v1.0.1)
 2. **连接 Zotero**：启动 Zotero，在设置中开启本机应用通信，然后点击「立即同步」。默认地址为 `http://127.0.0.1:23119/api/`；连接和附件目录可在本软件设置中调整。
 3. **找文件、写笔记**：检索并选择文献，复制或拖出原件；点击「速览卡片」，选模板开始记录。
 
@@ -59,8 +59,12 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-常用检查为 `typecheck`、`test`、`build`、`smoke`、`check:docs` 和 `check:repo`；`benchmark` 检查检索性能，`build:exe` 构建安装包。展示配图可在构建后运行 `node scripts/capture-readme-screenshots.mjs` 重现。
+常用检查为 `typecheck`、`test`、`build`、`smoke`、`check:docs` 和 `check:repo`。`benchmark` 测量合成库的检索性能。在项目目录运行 `npm.cmd run build:exe` 可重新打包，运行 `npm.cmd run release:verify` 可核对安装包。展示配图可在构建后运行 `node scripts/capture-readme-screenshots.mjs` 重现。
 
 项目分为 `src/shared/` 领域逻辑、`src/main/` 系统集成与后台服务、`src/preload/` 白名单桥接和 `src/renderer/` React 界面。详细流程见[开发手册](docs/development/README.md)与[架构](docs/ARCHITECTURE.md)。反馈请提 Issue，贡献前阅读[贡献指南](CONTRIBUTING.md)和[行为准则](CODE_OF_CONDUCT.md)。
+
+## 零基础 Vibe Coding 协作约定
+
+维护者可以用日常语言描述要解决的问题、选择方案，并亲手验收。接手开发时先读本页。需要用户选择时，讲清推荐哪种做法以及原因。新项目先给中文方案，获准后动手。已有项目直接执行已确认的方案，大改前先检查旧改动并留好可以找回的版本。遇到错误先排查，说明影响和处理办法。交付时写清从哪里打开、点哪里能看到变化，以及哪些体验还需要实机验证。
 
 [更新日志](CHANGELOG.md) · [MIT 许可证](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)

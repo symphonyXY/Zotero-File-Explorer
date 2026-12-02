@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-01T12:40:33.344Z",
+  "date": "2026-12-02T05:18:45.685Z",
   "executable": "development",
   "runtime": {
-    "version": "1.0.1",
+    "version": "1.0.2",
     "packaged": false,
     "electron": "45.5.0",
     "chromium": "156.0.8078.109",
@@ -18,6 +18,8 @@
     "real CF_HDROP written and verified in PowerShell",
     "Ctrl multi-selection and two-file CF_HDROP",
     "attachment expansion and row selection",
+    "quick search identity, deferred actions, IME, native control focus and selected input text",
+    "100-row quick window with hit count, 200-paper IPC pages, retry of the failed offset and late previous page discarded",
     {
       "transparencyVisualDifference": {
         "meanRgbDifference": 12.530475186715833,
@@ -34,7 +36,10 @@
     "isolated preload and no Markdown script execution",
     "independent Spotlight search, keyboard copy and Escape",
     "Electron main process exited",
-    "original attachment SHA-256 unchanged"
+    "original attachment SHA-256 unchanged",
+    "check-draft-session",
+    "check-workspace-session",
+    "check-page-session"
   ],
   "errors": [],
   "manual": [

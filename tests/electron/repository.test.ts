@@ -3,6 +3,23 @@ import { describe, expect, it } from "vitest";
 import { inspectEntry } from "../../scripts/check-repo.mjs";
 
 describe("公开源码检查", () => {
+  it("区分根目录杂项、备份和正式分区文件", () => {
+    for (const name of [
+      "try.ts",
+      "debug.ps1",
+      "1.png",
+      "src/app_old.ts",
+      "README.md.bak",
+    ])
+      expect(inspectEntry(name, Buffer.alloc(0))).not.toEqual([]);
+    for (const name of [
+      "vite.config.ts",
+      "scripts/clean.ps1",
+      "docs/screenshots/1.png",
+      "src/older-items.ts",
+    ])
+      expect(inspectEntry(name, Buffer.alloc(0))).toEqual([]);
+  });
   it("阻止本地数据、密钥文件和安装器进入提交", () => {
     for (const name of [
       ".env",

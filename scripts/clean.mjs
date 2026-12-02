@@ -17,6 +17,11 @@ const known = [
   "showcase-sessions.json",
 ];
 const targets = known.map((n) => "out/qa/" + n);
+// NSIS 宽版模板由 installer:assets 生成，只清理这两个确切的文件。
+targets.push(
+  "out/installer-ui/modern.exe",
+  "out/installer-ui/modern_headerbmpr.exe",
+);
 // Fixture creators register only directories they obtained from mkdtemp.
 // A similarly named directory on its own never authorizes its removal.
 for (const name of await fs.readdir("out/qa").catch((e) => {

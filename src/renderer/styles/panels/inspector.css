@@ -1,0 +1,205 @@
+/* 附件速览与临时抽屉。 */
+.inspector {
+  width: 320px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.inspector-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(370px, 100vw);
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: inspector-enter var(--motion-time) var(--spring) both;
+}
+.inspector-drawer::backdrop {
+  background: var(--hover);
+}
+[data-motion="reduced"] .inspector-drawer {
+  animation: none;
+}
+.inspector-drawer .inspector {
+  width: 100%;
+  height: 100%;
+}
+@keyframes inspector-enter {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.inspector-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 8px 23px 25px;
+}
+.paper-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+.inspector h2 {
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-top: 12px;
+}
+.paper-authors {
+  font-size: 11px;
+  color: var(--secondary);
+  line-height: 1.8;
+  margin-top: 13px;
+}
+.doi-button {
+  background: var(--subtle);
+  border: 0;
+  box-shadow: none;
+  font-size: 10px;
+  margin-top: 15px;
+  max-width: 100%;
+}
+.doi-button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 16px;
+}
+.tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 20px;
+  font-size: 10px;
+  padding: 5px 8px;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  margin: 27px 0 12px;
+  font-size: 10px;
+}
+.section-heading h3 {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+.attachment-card {
+  position: relative;
+  background: var(--solid);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px;
+  margin-top: 9px;
+  overflow: hidden;
+}
+.attachment-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.attachment-title > svg {
+  color: var(--muted);
+}
+.attachment-title strong {
+  font-size: 11px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.attachment-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+}
+.attachment-meta small {
+  font-size: 9px;
+  color: var(--muted);
+}
+.attachment-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 8px;
+}
+.primary-link {
+  font-size: 9px;
+  color: var(--accent);
+  margin-left: auto;
+  padding: 0;
+  line-height: 1.5;
+  max-width: 95px;
+}
+.attachment-actions .icon-btn {
+  width: 25px;
+}
+.inline-preview {
+  max-height: 290px;
+  overflow: auto;
+  padding: 13px;
+  background: var(--subtle);
+  border-radius: 12px;
+  font-size: 11px;
+  color: var(--secondary);
+  line-height: 1.8;
+}
+.inline-preview .markdown {
+  font-size: 11px;
+}
+.inline-preview .markdown h1 {
+  font-size: 15px;
+}
+.inline-preview .markdown h2 {
+  font-size: 13px;
+}
+.studio-open {
+  width: 100%;
+  margin-top: 12px;
+}
+.inspector-empty {
+  padding: 90px 26px;
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.inspector-empty h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secondary);
+  margin-top: 17px;
+}
+.inspector-empty p {
+  font-size: 11px;
+  margin-top: 9px;
+}

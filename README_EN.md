@@ -4,7 +4,7 @@
   <img src="assets/icons/app.png" width="88" height="88" alt="Zotero File Explorer icon">
   <h1>Zotero File Explorer</h1>
   <p>Find your Zotero originals in seconds. Connect paper search, file sharing and reading notes.</p>
-  <p>Windows x64 · 1.0.1 · MIT</p>
+  <p>Windows x64 · 1.0.2 · MIT</p>
 </div>
 
 ## Your papers, within reach
@@ -38,7 +38,7 @@ Choose system, light, dark or eye care themes, with Chinese and English interfac
 
 ## Get started in three steps
 
-1. **Download and install**: Get `ZoteroFileExplorer-Setup.exe` from [Releases](https://github.com/symphonyXY/Zotero-File-Explorer/releases/latest) and follow the installer. The runtime, fonts and icons are included; no separate Node.js or Python installation is needed. See [download verification](docs/development/installer.md#分发文件与校验) to check the file.
+1. **Install the app.** For the local 1.0.2 build, open `release/v1.0.2/`, compare the installer hash with `SHA256.txt`, then run `ZoteroFileExplorer-v1.0.2-Setup.exe`. The installer includes the runtime, fonts and icons. The public 1.0.1 release is available on GitHub. [Verification instructions](docs/development/installer.md#分发文件与校验) · [GitHub v1.0.1](https://github.com/symphonyXY/Zotero-File-Explorer/releases/tag/v1.0.1)
 2. **Connect Zotero**: Start Zotero, enable local application communication in its settings and click Sync. The default endpoint is `http://127.0.0.1:23119/api/`. Connection and attachment directories can be adjusted in the app settings.
 3. **Find files and take notes**: Select a paper to copy or drag its original attachment. Open Paper Cards and choose a template to start writing.
 
@@ -59,8 +59,12 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Common checks are `typecheck`, `test`, `build`, `smoke`, `check:docs` and `check:repo`. Use `benchmark` for search performance and `build:exe` to build the installer. After building, reproduce the showcase images with `node scripts/capture-readme-screenshots.mjs`.
+Common checks are `typecheck`, `test`, `build`, `smoke`, `check:docs` and `check:repo`. Use `benchmark` to measure search performance on synthetic libraries. From the project directory, run `npm.cmd run build:exe` to build the installer and `npm.cmd run release:verify` to check its hash. After building, reproduce the showcase images with `node scripts/capture-readme-screenshots.mjs`.
 
 The project separates domain logic in `src/shared/`, system integration and background services in `src/main/`, the allow-listed bridge in `src/preload/` and React views in `src/renderer/`. Read the [development handbook](docs/development/README.md) and [architecture](docs/ARCHITECTURE.md) for details. File an Issue for feedback; review [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) before making changes.
+
+## Working with a non-developer maintainer
+
+Start with this README. Explain choices in plain language and give the reason for a recommendation. Propose a plan in Chinese for new projects. Implement an agreed plan directly and preserve a recovery point before restructuring existing work. Investigate errors and explain their impact and remedy. For each delivery, tell the maintainer where to open the result, how to try it and which checks still require a real device.
 
 [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

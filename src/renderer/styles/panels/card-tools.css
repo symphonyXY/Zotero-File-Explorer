@@ -1,0 +1,217 @@
+/* 卡片工具、模板及分块编辑。 */
+/* Structured notes use opaque reading surfaces; no nested backdrop filters. */
+.card-tools-wrap {
+  margin: 0 28px 16px;
+}
+.card-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.card-tools .btn {
+  font-size: 12px;
+}
+.card-tools-hint {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+.module-anchor {
+  position: relative;
+}
+.module-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 240px;
+  max-height: min(460px, 55vh);
+  overflow: auto;
+  z-index: 30;
+  padding: 6px;
+  background: var(--solid);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.module-menu button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+.module-menu button:hover,
+.module-menu button:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.template-panel {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 2fr;
+  gap: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 12px;
+  max-height: 300px;
+  overflow: auto;
+}
+.template-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.template-option {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+}
+.template-option.selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.template-option > button:first-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  font-size: 13px;
+  text-align: left;
+}
+.template-option span {
+  overflow-wrap: anywhere;
+}
+.template-option small {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.template-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.template-save {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.template-save input {
+  flex: 1;
+  min-width: 120px;
+}
+.template-confirm {
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+.template-confirm .inline-actions {
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.mode-blocks {
+  display: block;
+  overflow: auto;
+  background: var(--subtle);
+}
+.blocks-editor {
+  max-width: 940px;
+  margin: auto;
+  padding: 20px 28px 28px;
+}
+.blocks-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.blocks-actions > span {
+  flex: 1;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.blocks-actions .btn {
+  font-size: 12px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.card-block {
+  background: var(--solid);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 14px #17294305;
+  overflow: hidden;
+}
+.block-heading {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.block-heading input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 4px;
+}
+.block-heading .icon-btn {
+  width: 29px;
+  height: 29px;
+  min-height: 29px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.card-block textarea {
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  resize: none;
+  min-height: 100px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.85;
+  padding: 10px 28px 18px;
+}
+.blocks-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px;
+}
+.blocks-footer .btn {
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .card-tools-wrap {
+    margin: 0 20px 12px;
+  }
+  .card-tools-hint {
+    display: none;
+  }
+  .blocks-editor {
+    padding: 16px;
+  }
+  .template-panel {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 12px;
+  }
+}

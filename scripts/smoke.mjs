@@ -10,9 +10,44 @@ import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { clipboardSession } from "../tests/electron/clipboard-session.mjs";
 import { verifyQuickSearch } from "../tests/electron/quick-smoke.mjs";
-const root = process.cwd(),
-  qa = path.resolve("out/qa");
-await fs.mkdir(qa, { recursive: true });
+const root = path.resolve(import.meta.dirname, "..");
+const out = path.join(root, "out");
+const executable = process.argv
+  .find((arg) => arg.startsWith("--executable="))
+  ?.slice(13);
+const qaArg = process.argv.find((arg) => arg.startsWith("--qa-dir="))?.slice(9);
+const qa = qaArg === undefined ? path.join(out, "qa") : path.resolve(qaArg);
+if (qaArg !== undefined) {
+  const relative = path.relative(out, qa).split(path.sep).join("/");
+  assert.match(
+    relative,
+    /^package-[A-Za-z0-9]{6}\/work\/qa$/,
+    "Expected the current NSIS session's QA directory",
+  );
+  const expectedExe = path.join(
+    path.dirname(qa),
+    "builder",
+    "win-unpacked",
+    "Zotero File Explorer.exe",
+  );
+  assert.ok(
+    executable && path.relative(expectedExe, executable) === "",
+    "QA directory must belong to the tested executable",
+  );
+} else {
+  await fs.mkdir(out, { recursive: true });
+  assert.equal(
+    path.relative(out, await fs.realpath(out)),
+    "",
+    "Linked output directory",
+  );
+  await fs.mkdir(qa, { recursive: true });
+}
+assert.equal(
+  path.relative(qa, await fs.realpath(qa)),
+  "",
+  "Linked QA directory",
+);
 await build({
   entryPoints: ["tests/electron/fixtures.ts"],
   outfile: path.join(qa, "fixtures.cjs"),
@@ -28,9 +63,6 @@ const originalHash = createHash("sha256")
   .digest("hex");
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
-const executable = process.argv
-  .find((a) => a.startsWith("--executable="))
-  ?.slice(13);
 const electronPath = executable
   ? undefined
   : (await import("electron")).default;
@@ -71,6 +103,7 @@ try {
     runtime.version,
     JSON.parse(await fs.readFile("package.json", "utf8")).version,
   );
+  assert.equal(runtime.packaged, Boolean(executable));
   const iconCheck = await app.evaluate(({ app, nativeImage, Tray }) => {
     const root = app.isPackaged
       ? process.resourcesPath

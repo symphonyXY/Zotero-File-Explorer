@@ -10,7 +10,7 @@ npm.cmd run check:docs
 npm.cmd run check:repo
 ```
 
-制作安装包时另运行 `npm.cmd run build:exe` 与 `npm.cmd run release:verify`。发布校验测试使用独立合成 EXE，覆盖标准 SHA-256 向量、过期或被改动的文件和不允许的清单文件名。`release:verify` 回读当前发布清单。
+制作安装包时运行 `npm.cmd run build:exe` 与 `npm.cmd run release:verify`。前者解开生成的 NSIS，核验内部归档、主程序和应用清单版本，检查字体、图标、运行时和许可，再启动封装程序做桌面冒烟。后者回读当前版本目录的 SHA-256 清单。发布回归用合成数据覆盖哈希不符、清单文件名错误、交付不完整、保留旧版和同版本重复打包。
 
 单元测试覆盖保守后缀、规则优先级、归一化/短语/精确筛选、回环 URL、防重定向/实例漂移/分页版本、路径边界、预览上限、独立星标、损坏文件保留及卡片授权/冲突/多卡/远程上传拒绝。
 

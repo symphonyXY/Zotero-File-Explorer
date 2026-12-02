@@ -1,14 +1,14 @@
 # GitHub 开源准备
 
-首个公开源码基线为 Electron 1.0.0；当前版本为 1.0.1，交付见[1.0.1 版本记录](../releases/v1.0.1.md)。公开仓库为 [symphonyXY/Zotero-File-Explorer](https://github.com/symphonyXY/Zotero-File-Explorer)，安装器与校验文件由 [v1.0.1 Release](https://github.com/symphonyXY/Zotero-File-Explorer/releases/tag/v1.0.1)分发，源码可从相同标签获取。本机原开发分支及已有工作区改动保留，公开主分支使用不连接旧历史的新根提交。
+首个公开源码基线为 Electron 1.0.0。1.0.1 的安装器、校验文件及对应源码可从同一 GitHub 版本获取。1.0.2 为本地交付。公开主分支使用不连接旧历史的新根提交，原开发仓库保留原有历史。[GitHub v1.0.1](https://github.com/symphonyXY/Zotero-File-Explorer/releases/tag/v1.0.1) · [版本记录](../releases/README.md)
 
 2026-11-28 首版同步将彩色托盘及宽版等比安装向导并入同一 1.0.0，公开 CHANGELOG 按首版能力组织，开发验证记录保留各阶段事实。首版发布时 main 与 v1.0.0 指向同一无父提交，源码附件从该提交直接导出，安装器及校验附件同步更新。执行前保存本机完整历史、当前文件与原远端镜像、Release 元数据和附件；最终远端提交、附件哈希、CI 及维护清单保存在项目外本轮发布目录。已有 Dependabot PR 和分支保留，不并入此次交付。
 
 ## 文件范围
 
-提交 `src/`、`tests/`、`scripts/`、正式 `assets/`、`licenses/`、文档、安装定义、项目配置和锁文件。根目录保留 README、贡献指南、安全说明、行为准则、MIT 和第三方许可。安装包通过后续 Release 附件分发，配套提供 SHA256SUMS.txt。
+源码、正式素材、合成夹具、安装定义、文档、许可及锁文件进入版本库。各目录用途见[项目分区](README.md#文件放在哪里)。
 
-开发依赖 `node_modules/` 与唯一成品 `release/` 留在本机并由 Git 忽略。索引、草稿、授权信息等运行数据仍在 userData，不能复制进仓库。数据库及 WAL/SHM、转储、日志、私钥、个人 `.env` 和本地 `data/` 均排除；`.env.example` 只允许放无密钥的模板。
+开发依赖 `node_modules/`、构建输出 `out/` 和各版成品 `release/` 由 Git 忽略。索引与草稿保存在 userData，卡片授权密钥仅在工作线程的内存中使用。数据库及 WAL/SHM、转储、日志、私钥、个人 `.env` 和本地 `data/` 均排除。`.env.example` 只允许放无密钥的模板。
 
 ## 本次整理
 
@@ -42,7 +42,7 @@ git status --short
 
 2026-11-28 首次发布按当时用户要求，仅保留 Electron 1.0.0 的根提交、主分支和 v1.0.0 标签；旧 Python Release、旧标签和旧 Actions 记录不保留在公开入口。执行前在项目外保存原远端镜像、Release 元数据与附件，以及当前本机源码、补丁和完整历史 bundle。
 
-发布前重新执行 `build:exe`（含类型检查、测试、构建、离线 NSIS 和封装冒烟），另运行开发冒烟、合成库基准及公开文件检查。使用带预期 SHA 的原子推送替换公开引用；Release 先保存为草稿，上传并核验附件，确认新提交的 GitHub Actions 成功后公开。
+上述历史迁移使用了带预期 SHA 的原子推送。日常开发使用本地提交保存工作，按用户授权决定是否同步和发布，保护主分支历史。准备正式发布时，先运行 `build:exe`、开发冒烟、合成库基准、`check:repo` 和 `release:verify`。在 Release 草稿中上传已核验的同版安装包、`RELEASE_NOTES.md` 和 `SHA256.txt`，复用中文说明作发行正文，并检查对应提交的 CI。发布后核实可下载附件的哈希，再按[保留与回收规则](maintenance.md#安装包保留与回收)处理本地历史版本。
 
 旧提交从分支和标签移除后，GitHub 可能仍保留按 SHA 访问的缓存对象。普通仓库操作不能承诺立即从服务器物理擦除，相关机制见 [GitHub 历史数据移除说明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)。原开发仓库不要再执行 `push --all`、`push --mirror` 或合并旧历史到公开主分支。
 

@@ -1,0 +1,47 @@
+/* 窄窗口布局与设置面板的材质回退。 */
+@media (max-width: 1180px) {
+  .settings-tabs {
+    display: block;
+  }
+  .settings-zones {
+    display: block;
+  }
+  .settings-zone {
+    display: none;
+  }
+  .settings-zone.focused {
+    display: block;
+  }
+  .settings-panel {
+    max-width: 710px;
+  }
+  .settings-zone.focused .rules-list {
+    max-height: 200px;
+  }
+  .settings-zones {
+    padding-bottom: 20px;
+  }
+}
+@media (max-width: 1000px) {
+  .studio-header {
+    padding: 20px;
+  }
+  .studio-mode {
+    padding: 0 20px 15px;
+  }
+  .studio-body {
+    margin: 0 20px 20px;
+  }
+  .studio-actions .btn {
+    font-size: 11px;
+  }
+  .settings-tabs .segmented button {
+    font-size: 10px;
+    padding: 0 8px;
+  }
+}
+
+/* 设置外壳不再次模糊，内部仅玻璃样本展示材质。 */
+.settings-panel {
+  backdrop-filter: none;
+}

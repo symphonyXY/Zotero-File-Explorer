@@ -1,0 +1,230 @@
+/* 速览卡工作室、编辑器与冲突提示。 */
+.studio {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 18px 0 0 0;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  animation: sheet-in var(--motion-time) var(--atomic);
+}
+.workbench-tabs {
+  height: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 18px;
+  overflow: auto;
+  border-bottom: 1px solid var(--line);
+  background: var(--subtle);
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--secondary);
+  white-space: nowrap;
+  margin-right: 10px;
+}
+.workbench-tab {
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  max-width: 200px;
+}
+.workbench-tab.active {
+  background: var(--solid);
+  border-color: var(--line);
+  box-shadow: 0 3px 7px #00000005;
+}
+.workbench-tab button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 5px;
+  color: var(--secondary);
+}
+.workbench-tab button:first-child {
+  flex: 1;
+  font-size: 10px;
+}
+.workbench-tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workbench-tab small {
+  font-size: 9px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.workbench-tab small[data-status="failed"] {
+  color: var(--danger);
+}
+.studio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 23px 28px 19px;
+}
+.studio-header > div:first-child {
+  min-width: 0;
+}
+.studio-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.45;
+  margin: 8px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-header p {
+  font-size: 11px;
+  color: var(--secondary);
+}
+.studio-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.studio-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px 19px;
+  gap: 15px;
+}
+.draft-status {
+  font-size: 10px;
+  color: var(--secondary);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.draft-status > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 10px;
+  background: var(--success);
+}
+.draft-status[data-status="pending"] > span {
+  background: var(--accent);
+}
+.draft-status[data-status="failed"] > span {
+  background: var(--danger);
+}
+.studio-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  margin: 0 28px 24px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--solid);
+}
+.editor-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.markdown-toolbar {
+  min-height: 42px;
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 3px;
+  border-bottom: 1px solid var(--line);
+  background: var(--subtle);
+}
+.markdown-toolbar > span {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 9px;
+  color: var(--muted);
+  padding-right: 8px;
+}
+.markdown-toolbar .icon-btn {
+  width: 27px;
+}
+.editor-pane textarea {
+  flex: 1;
+  resize: none;
+  border: 0;
+  border-radius: 0;
+  outline: none !important;
+  line-height: 1.85;
+  padding: 22px;
+  font-family: Inter, "Microsoft YaHei UI", sans-serif;
+  font-size: 12px;
+  background: transparent;
+  min-height: 0;
+}
+.split-handle {
+  cursor: col-resize;
+  background: var(--line);
+}
+.split-handle:hover {
+  background: var(--accent);
+}
+.preview-pane {
+  overflow: auto;
+  padding: 26px 28px;
+  min-width: 0;
+  position: relative;
+}
+.mode-read {
+  display: block;
+}
+.mode-read .preview-pane {
+  height: 100%;
+  padding: 36px max(30px, calc((100% - 720px) / 2));
+  font-size: 14px;
+}
+.mode-read .markdown {
+  font-size: 14px;
+}
+.card-picker {
+  padding: 40px;
+  display: flex;
+  gap: 15px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.card-picker h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.conflict-panel {
+  margin: 0 28px 15px;
+  padding: 15px;
+  background: var(--accent-soft);
+  border-radius: 12px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.conflict-panel pre {
+  max-height: 140px;
+  overflow: auto;
+  white-space: pre-wrap;
+  padding: 10px;
+  background: var(--solid);
+  border-radius: 8px;
+}
+.conflict-panel h3 {
+  font-size: 13px;
+}

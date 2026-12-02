@@ -1,7 +1,7 @@
 {
   "name": "zotero-file-explorer",
   "productName": "Zotero File Explorer",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Offline desktop workspace for Zotero original attachments and Paper Cards",
   "author": "Zotero File Explorer contributors",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "asar": true,
     "npmRebuild": false,
     "directories": {
-      "output": "release",
+      "output": "out/package",
       "buildResources": "assets/icons"
     },
     "files": [
@@ -88,7 +88,7 @@
       ],
       "icon": "assets/icons/app.ico",
       "signExecutable": false,
-      "artifactName": "ZoteroFileExplorer-Setup.exe"
+      "artifactName": "ZoteroFileExplorer-v${version}-Setup.exe"
     },
     "nsis": {
       "include": "assets/installer/wizard.nsh",

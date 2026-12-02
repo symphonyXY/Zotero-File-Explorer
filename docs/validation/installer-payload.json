@@ -1,0 +1,42 @@
+{
+  "installer": "ZoteroFileExplorer-v1.0.2-Setup.exe",
+  "sha256": "24a1eec18fb331e58e15dc773a8626e6955e9e114b9004652e4c5375dd86c153",
+  "peVersions": {
+    "installer": "1.0.2",
+    "installerProduct": "1.0.2",
+    "applicationProduct": "1.0.2.0",
+    "application": "1.0.2"
+  },
+  "asarVersion": "1.0.2",
+  "container": "NSIS",
+  "payload": "app-64.7z",
+  "archiveIntegrity": "passed",
+  "requiredFiles": [
+    "Zotero File Explorer.exe",
+    "resources/app.asar",
+    "resources/app.ico",
+    "resources/app.png",
+    "locales/zh-CN.pak",
+    "locales/en-US.pak",
+    "chrome_100_percent.pak",
+    "chrome_200_percent.pak",
+    "resources.pak",
+    "icudtl.dat",
+    "v8_context_snapshot.bin",
+    "LICENSE.electron.txt",
+    "LICENSES.chromium.html"
+  ],
+  "rendererAssets": [
+    "out/renderer/assets/index-qU1XzG_i.js",
+    "out/renderer/assets/index-D7a7QVgo.css"
+  ],
+  "referencedFonts": [
+    "out/renderer/assets/inter-latin-400-normal-C38fXH4l.woff2",
+    "out/renderer/assets/inter-latin-400-normal-CyCys3Eg.woff",
+    "out/renderer/assets/inter-latin-500-normal-Cerq10X2.woff2",
+    "out/renderer/assets/inter-latin-500-normal-BL9OpVg8.woff",
+    "out/renderer/assets/inter-latin-600-normal-LgqL8muc.woff2",
+    "out/renderer/assets/inter-latin-600-normal-CiBQ2DWP.woff"
+  ],
+  "installationExecuted": false
+}

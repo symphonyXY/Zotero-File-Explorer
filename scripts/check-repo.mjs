@@ -7,6 +7,16 @@ import { pathToFileURL } from "node:url";
 export function inspectEntry(name, data) {
   const issues = [];
   const basename = path.posix.basename(name);
+  // 临时脚本和图片有各自分区，配置入口仍可留在根目录。
+  if (
+    name === basename &&
+    (/\.(png|jpe?g|webp|bmp|ico|svg|gif|ps1|bat|cmd|py)$/i.test(name) ||
+      (/\.(?:[cm]?[jt]s|tsx|jsx)$/i.test(name) &&
+        !/\.config\.[cm]?[jt]s$/i.test(name)))
+  )
+    issues.push("place scripts, tests and images in their project directories");
+  if (/(?:\.(?:bak|old|orig)|~)$|[_-](?:old|bak)\.[^.]+$/i.test(basename))
+    issues.push("local backup copy");
   if (
     /(^|\/)(node_modules|out|release|coverage|\.venv|__pycache__|\.cache|data)\//i.test(
       name,

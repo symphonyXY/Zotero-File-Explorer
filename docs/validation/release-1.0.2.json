@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-02",
+  "version": "1.0.2",
+  "sourceCheckpoint": "4bb9d60",
+  "delivery": "local Windows x64 offline NSIS",
+  "remotePublication": false,
+  "installer": {
+    "date": "2026-12-02",
+    "version": "1.0.2",
+    "filename": "release/v1.0.2/ZoteroFileExplorer-v1.0.2-Setup.exe",
+    "bytes": 123002252,
+    "sha256": "24a1eec18fb331e58e15dc773a8626e6955e9e114b9004652e4c5375dd86c153",
+    "checksumFile": "release/v1.0.2/SHA256.txt",
+    "releaseNotes": "release/v1.0.2/RELEASE_NOTES.md",
+    "signature": "unsigned",
+    "offlineNsis": true
+  },
+  "packagedContent": "installer-payload.json",
+  "developmentSmoke": "smoke.json",
+  "packagedSmoke": "smoke-packaged.json",
+  "benchmark": "performance.json",
+  "tests": {
+    "passed": 125,
+    "files": 13
+  },
+  "bundledCssBeforeAndAfter": "47a2dad18b008b0c6af3d1c6217f7433bdc7d9ef42dd00ed7519e8fac50d59a8",
+  "resolvedDuringDevelopment": [
+    "Three checksum tests still used the flat installer naming convention during migration. The new versioned fixtures passed. The final suite includes an additional regression for misplaced packaged smoke output."
+  ],
+  "warnings": [
+    "Vite reports renderer JS above its default 500 kB chunk limit (540.55 kB, 170.17 kB gzip)."
+  ],
+  "untested": [
+    "Fresh offline Windows x64 install, first launch, in-place upgrade and uninstall",
+    "Real Zotero authorization and write/readback",
+    "External mouse drag to Explorer or WeChat",
+    "Windows 125/150/200 percent DPI",
+    "Physical display FPS and IPC transport wire bytes"
+  ],
+  "maintenance": {
+    "manifestRoot": "%LOCALAPPDATA%/ZoteroFileExplorer-Maintenance/",
+    "retainedManifest": "20261202-v1.0.2-retained.json",
+    "deleted": [
+      {
+        "group": "NSIS 打包目录",
+        "files": 94,
+        "bytes": 751312534,
+        "preview": null,
+        "apply": "2026-12-02T05-12-22.099Z-package-8d1e085d.json",
+        "result": "2026-12-02T05-12-22.099Z-package-8d1e085d.json.result.json"
+      },
+      {
+        "group": "开发冒烟、性能基准和两个向导模板",
+        "files": 1115,
+        "bytes": 126229816,
+        "preview": "2026-12-02T05-12-52.165Z-maintenance-2fcb8366.json",
+        "apply": "2026-12-02T05-13-09.895Z-maintenance-8c5a8eac.json",
+        "result": "2026-12-02T05-13-09.895Z-maintenance-8c5a8eac.json.result.json"
+      },
+      {
+        "group": "旧包只读抽验副本",
+        "files": 7,
+        "bytes": 747709178,
+        "preview": "2026-12-02T05-12-51.355Z-payload-calibration-eb849106.json",
+        "apply": "2026-12-02T05-13-11.004Z-payload-calibration-e09f6aaf.json",
+        "result": "2026-12-02T05-13-11.004Z-payload-calibration-e09f6aaf.json.result.json"
+      },
+      {
+        "group": "同版重建中间文件",
+        "files": 94,
+        "bytes": 751312512,
+        "preview": null,
+        "apply": "2026-12-02T05-18-00.518Z-package-2681be77.json",
+        "result": "2026-12-02T05-18-00.518Z-package-2681be77.json.result.json"
+      },
+      {
+        "group": "同版重建与开发冒烟复测",
+        "files": 281,
+        "bytes": 48416963,
+        "preview": "2026-12-02T05-19-06.112Z-maintenance-de682903.json",
+        "apply": "2026-12-02T05-19-15.678Z-maintenance-8a4b5891.json",
+        "result": "2026-12-02T05-19-15.678Z-maintenance-8a4b5891.json.result.json"
+      },
+      {
+        "group": "复验用候选三件套",
+        "files": 3,
+        "bytes": 123005629,
+        "preview": "2026-12-02T05-19-05.965Z-rebuild-test-9f131615.json",
+        "apply": "2026-12-02T05-19-16.173Z-rebuild-test-085a4487.json",
+        "result": "2026-12-02T05-19-16.173Z-rebuild-test-085a4487.json.result.json"
+      }
+    ],
+    "retained": [
+      {
+        "file": "release/ZoteroFileExplorer-Setup.exe",
+        "bytes": 122995917,
+        "sha256": "b07bcfe7b4a27ffd1a21acd3d87d1b4003b35e470a9cfe51b5cfa6329fe9f762"
+      },
+      {
+        "file": "release/SHA256SUMS.txt",
+        "bytes": 95,
+        "sha256": "650b7e9896fead21805b4f89b0320d5a223d64d65f8ff971754faf5c438dc64d"
+      },
+      {
+        "file": "release/v1.0.2/ZoteroFileExplorer-v1.0.2-Setup.exe",
+        "bytes": 123002252,
+        "sha256": "24a1eec18fb331e58e15dc773a8626e6955e9e114b9004652e4c5375dd86c153"
+      },
+      {
+        "file": "release/v1.0.2/SHA256.txt",
+        "bytes": 102,
+        "sha256": "428865c6492196923a45416433caf60a2e2ce24fd535abde25839c5b5387c1db"
+      },
+      {
+        "file": "release/v1.0.2/RELEASE_NOTES.md",
+        "bytes": 3273,
+        "sha256": "95771284011dceaf0dbee09c1962722bfb26420a62ccb15679453cf207d2c176"
+      }
+    ],
+    "retainedGroups": [
+      "源码、离线素材、测试、使用说明与验收证据",
+      "node_modules 及可运行的开发构建（out/main.cjs、preload.cjs、worker.cjs、renderer/）",
+      "原用户数据、Zotero 数据库和原始附件不在清理范围内"
+    ],
+    "applyFiles": 1594,
+    "applyBytes": 2547986632
+  },
+  "checksPassed": [
+    "typecheck",
+    "test",
+    "build",
+    "smoke",
+    "benchmark (500, 5000, 20000 and 20001)",
+    "build:exe (initial delivery and protected same-version rebuild)",
+    "release:verify",
+    "check:docs",
+    "check:repo",
+    "git diff --check"
+  ],
+  "sameVersionRebuild": {
+    "existingInstallerSha256": "24a1eec18fb331e58e15dc773a8626e6955e9e114b9004652e4c5375dd86c153",
+    "candidateSha256": "e374867740bb830592c35713bfed022951f7cd6a245a8042873c91a55ca12056",
+    "candidateBytes": 123002254,
+    "packagedSmokePassed": true,
+    "existingEvidenceFilesHashMatched": 6,
+    "candidateRemovedAfterAcceptance": true
+  }
+}

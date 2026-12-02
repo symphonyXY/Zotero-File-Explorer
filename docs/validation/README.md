@@ -1,12 +1,18 @@
 # 验证记录
 
+## 1.0.2 本地安装包 · 2026-12-02
+
+Windows x64 安装器为 123,002,252 字节。已从该 EXE 解出内置应用，核对安装器、主程序和应用清单中的版本，验证归档完整性、6 份字体及运行时、图标、许可文件。开发版和封装版均已启动并通过桌面冒烟。125 项测试全部通过。手动升级和功能复核步骤见[中文版本说明](../releases/v1.0.2.md)。
+
+4 档合成库基准再次通过，20,001 篇分 101 页取完。已核对本版的安装包指纹和旧版存档，清理清单随本地验收归档。真实 Zotero 授权、外部鼠标拖放、多 DPI 和全新断网系统安装仍待实机验证。[安装器与指纹](installer.json) · [安装包内容](installer-payload.json) · [封装冒烟](smoke-packaged.json) · [基准测量](performance.json) · [本版验收与清单位置](release-1.0.2.json)
+
 ## 2026-12-02 · 快捷搜索、速览卡与大库分页
 
 本轮在 1.0.1 源码上使用隔离数据验证，包含快捷搜索键盘行为、两篇草稿退出重开、Windows 文件剪贴板和四种窗口宽度。分页对照使用四档合成库，20,001 篇分 101 页取回，末页 1 篇。各项实测数值、现场复核方法和设备验收状态见[本地交付记录](../releases/2026-12-02-workspace-optimization.md)及[分页性能机器记录](paged-library-performance.json)。
 
 ## 历史版本证据
 
-当前 1.0.1 的构建、开发/封装冒烟和维护结果见[1.0.1 交付页](../releases/v1.0.1.md)与[机器快照](release-1.0.1.json)。以下 1.0.0 描述保留原阶段事实，installer.json / smoke.json / smoke-packaged.json 为最新版本结果。
+1.0.1 的构建、开发/封装冒烟和维护结果见[1.0.1 交付页](../releases/v1.0.1.md)与[机器快照](release-1.0.1.json)。以下 1.0.0 描述保留原阶段事实，installer.json / smoke.json / smoke-packaged.json 为最新版本结果。
 
 2026-12-01 已重建包含新版速览卡的 1.0.0 离线安装包，通过封装 EXE 冒烟与 release:verify；最新大小、哈希与清理凭证以 [安装包记录](installer.json)和 [本次机器证据](card-studio.json)为准。侧栏、速览卡及 README 更新见 [2026-12-01 本地交付](../releases/2026-12-01-card-studio.md)与[机器证据](card-studio.json)。以下保留首版阶段的验收事实。
 

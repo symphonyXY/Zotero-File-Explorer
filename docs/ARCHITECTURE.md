@@ -41,7 +41,7 @@ Python/Qt 已在 bcfca9c 完整存档。新版采用 Electron + React + TypeScri
 
 ## 打包和原生边界
 
-NSIS 使用独立 AppId，包含 Electron/Chromium/Node.js、字体、图标和许可。build:exe 验证封装程序后才替换唯一安装包。开发依赖首次需要下载，安装器不下载运行组件。
+NSIS 使用独立 AppId，内置 Electron、Chromium、Node.js、字体、图标和许可。开发工具首次准备时需要下载依赖。运行 `build:exe` 会验证封装程序并生成对应版本的离线安装包。目录和校验规则见[安装包说明](development/installer.md#分发文件与校验)。
 
 原生拖放使用 Electron startDrag。[Electron 45.5.0 的源码](https://github.com/electron/electron/blob/v45.5.0/shell/browser/ui/drag_util_views.cc)声明 COPY | LINK，不暴露 Qt CopyAction-only 参数，页面 effectAllowed 不能作为原生接收端验收；跨应用、Shift/Alt 修饰键和取消行为需实测。本软件从不实现原件移动或删除。
 

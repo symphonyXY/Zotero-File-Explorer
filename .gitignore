@@ -1,7 +1,7 @@
 .venv/
 node_modules/
 out/
-release/
+/release/
 coverage/
 *.tsbuildinfo
 __pycache__/
@@ -37,13 +37,8 @@ Desktop.ini
 .vscode/
 docs/evidence/*private*
 
-# Local release archives: only reviewed notes/checksums enter Git.
-/releases/*
-!/releases/README.md
-!/releases/v*/
-/releases/v*/**
-!/releases/v*/README.md
-!/releases/v*/SHA256SUMS.txt
+# Legacy local archives; tracked release records belong in docs/releases/.
+/releases/
 
 # Local secrets and credentials
 .env
