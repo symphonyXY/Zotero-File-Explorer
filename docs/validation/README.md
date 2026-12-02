@@ -1,10 +1,16 @@
 # 验证记录
 
+## 最近一次归档的原始报告
+
+安装包、冒烟和性能的通用文件名随验收更新。核对某次发行时，请使用下面对应版本的记录。[安装器与指纹](installer.json) · [安装包内容](installer-payload.json) · [开发冒烟](smoke.json) · [封装冒烟](smoke-packaged.json) · [基准测量](performance.json)
+
 ## 1.0.2 本地安装包 · 2026-12-02
 
 Windows x64 安装器为 123,002,252 字节。已从该 EXE 解出内置应用，核对安装器、主程序和应用清单中的版本，验证归档完整性、6 份字体及运行时、图标、许可文件。开发版和封装版均已启动并通过桌面冒烟。125 项测试全部通过。手动升级和功能复核步骤见[中文版本说明](../releases/v1.0.2.md)。
 
-4 档合成库基准再次通过，20,001 篇分 101 页取完。已核对本版的安装包指纹和旧版存档，清理清单随本地验收归档。真实 Zotero 授权、外部鼠标拖放、多 DPI 和全新断网系统安装仍待实机验证。[安装器与指纹](installer.json) · [安装包内容](installer-payload.json) · [封装冒烟](smoke-packaged.json) · [基准测量](performance.json) · [本版验收与清单位置](release-1.0.2.json)
+4 档合成库基准再次通过，20,001 篇分 101 页取完。已核对本版的安装包指纹和旧版存档，清理清单随本地验收归档。真实 Zotero 授权、外部鼠标拖放、多 DPI 和全新断网系统安装仍待实机验证。[1.0.2 验收快照与清单位置](release-1.0.2.json)
+
+1.0.2 快照所列原始报告归档在提交 `4a9ca1b` 的 `docs/validation/` 下。例如，可用 `git show 4a9ca1b:docs/validation/performance.json` 查阅本版各档测量值。
 
 ## 2026-12-02 · 快捷搜索、速览卡与大库分页
 
@@ -12,34 +18,34 @@ Windows x64 安装器为 123,002,252 字节。已从该 EXE 解出内置应用�
 
 ## 历史版本证据
 
-1.0.1 的构建、开发/封装冒烟和维护结果见[1.0.1 交付页](../releases/v1.0.1.md)与[机器快照](release-1.0.1.json)。以下 1.0.0 描述保留原阶段事实，installer.json / smoke.json / smoke-packaged.json 为最新版本结果。
+1.0.1 的构建、开发及封装冒烟和维护结果见[1.0.1 交付页](../releases/v1.0.1.md)与[1.0.1 验收快照](release-1.0.1.json)。快照所列原始报告的路径对应提交 `e6959f0`。
 
-2026-12-01 已重建包含新版速览卡的 1.0.0 离线安装包，通过封装 EXE 冒烟与 release:verify；最新大小、哈希与清理凭证以 [安装包记录](installer.json)和 [本次机器证据](card-studio.json)为准。侧栏、速览卡及 README 更新见 [2026-12-01 本地交付](../releases/2026-12-01-card-studio.md)与[机器证据](card-studio.json)。以下保留首版阶段的验收事实。
+2026-12-01 重建的 1.0.0 本地安装包包含新版速览卡，通过封装 EXE 冒烟和 `release:verify`。安装器大小、SHA-256、冒烟结果与清理凭证均保存在此次快照内，其原始报告路径对应提交 `316a517`。[本次交付说明](../releases/2026-12-01-card-studio.md) · [验收快照](card-studio.json)
 
 当时版本按用户要求重设为 1.0.0。安装向导的后续优化与逐页验收见[安装界面专题](../development/installer.md)。本页记录本机验收事实；公开仓库的新根历史与 v1.0.0 Release 流程见[开源准备](../development/open-source.md)。历史迁移见[2.0.0 记录](../releases/v2.0.0.md)，Python 恢复点 bcfca9c 仅在原开发仓库或项目外备份可用。
 
 ### 1.0.0 已通过
 
-1.0.0 首版同步已将彩色托盘和宽版安装器纳入同一套源码与附件；本轮本地验证和维护凭证见[首版交付记录](first-release.json)。当前安装器哈希见[安装器记录](installer.json)，各历史验证报告保留其阶段性校验值。
+1.0.0 首次公开发布时，彩色托盘、宽版安装器与对应源码一起交付。首版安装器 SHA-256、86 项测试、封装验证与维护结果见[首版交付记录](first-release.json)。
 
-2026-11-28 的本地安装包包含安装界面加宽与图片比例修复；当时 UI、构建和清理证据见[安装向导修复记录](installer-ui/width-fix.json)。此前托盘与发布校验记录保留各自阶段的安装包哈希，当前哈希以[安装器记录](installer.json)为准。
+2026-11-28 的本地安装包包含安装界面加宽与图片比例修复。当时的截图、安装包指纹及清理证据见[安装向导修复记录](installer-ui/width-fix.json)。
 
-同日托盘修复已将托盘与任务栏统一为彩色 ICO，并重建本地安装包；本轮检查、校验值和清理清单见[托盘修复记录](tray-color.json)。下文 `release-checksums.json` 保留较早发布阶段的事实，当前本地安装包以[安装器记录](installer.json)为准。
+同日托盘修复已将托盘与任务栏统一为彩色 ICO，并重建本地安装包。当次构建的校验值和清理清单见[托盘修复记录](tray-color.json)。
 
 - TypeScript 类型检查、86 项业务、安全及发布校验测试、生产构建、check:docs 与 git diff --check。
-- 开发 Electron 冒烟：[机器报告](smoke.json)。检查首页无原子岛/通透度滑杆、真实 CF_HDROP、虚拟列表、草稿、闪卡、受限 preload 和独立快捷窗。
-- 通透度两端检查实际渲染像素及背景 alpha；覆盖保存、取消回滚、快捷窗同步和系统透明禁用回退。不同机器数值以机器报告为准。
+- 开发 Electron 冒烟检查了首页无原子岛和通透度滑杆、真实 CF_HDROP、虚拟列表、草稿、闪卡、受限 preload 和独立快捷窗。[首版开发冒烟报告](v1.0.0/smoke.json)
+- 通透度两端检查实际渲染像素及背景 alpha，覆盖保存、取消回滚、快捷窗同步和系统透明禁用回退。首版开发和封装报告分别保留对应进程的测量值。
 - 图标导出及本机原生 32px 对照：Edge、Chrome 与本应用主体外接框均为 32×32；[所有 ICO 帧、裁切参数与哈希](icon-sizing.json)。正式源图不变，旧图标采用过程另见[历史记录](icons.md)。
 
-离线 NSIS 打包与封装 EXE 冒烟已通过，[封装报告](smoke-packaged.json)确认 packaged=true、version=1.0.0 且 errors 为空。成品为本地 release/ZoteroFileExplorer-Setup.exe，PE FileVersion/ProductVersion 均为 1.0.0，校验见[安装包记录](installer.json)。安装器原生 32px 图标与正式 ICO 逐像素一致。
+首版通过离线 NSIS 打包与封装 EXE 冒烟。封装报告记录了 `packaged=true`、`version=1.0.0` 和空错误列表。本地安装器的版本字段与 32px 原生图标也曾逐项检查。[首版封装冒烟报告](v1.0.0/smoke-packaged.json) · [版本字段与图标像素记录](maintenance-1.0.0.json)
 
-![设置（合成数据）](settings-dark.png)
+首版开发冒烟、封装冒烟及性能 JSON 均逐字节取自提交 `d4b2f28` 的 `docs/validation/`。同次设置截图也保存在该提交的 `docs/validation/settings-dark.png`。
 
-当前 release 已补齐 SHA256SUMS.txt，完整重建后自动生成并回读验证；[发布校验与本轮清理记录](release-checksums.json)包含该阶段安装包哈希及清单路径。发布准备中完整 build:exe 已复跑通过；开发冒烟曾遇一次截图稳定帧超时，保留失败现场后完整复跑通过，未跳过检查。
+早期本地交付补齐了 `SHA256SUMS.txt`，完整重建后自动生成并回读验证。开发冒烟曾遇一次截图稳定帧超时，保留现场后完整复跑通过。[当次发布校验与清理记录](release-checksums.json)
 
 ### 1.0.0 合成库性能
 
-[机器结果](performance.json)分别记录 500、5,000、20,000 篇的投影、查询与内存。合成记录共享少量附件，不能把投影时间解释为 2 万个真实文件的冷盘读取。CPU paint、事件循环延迟和显示 FPS 未测量，不据此宣传帧率。
+[首版性能报告](v1.0.0/performance.json)分别记录 500、5,000、20,000 篇的投影、查询与内存。合成记录共享少量附件，不能把投影时间解释为 2 万个真实文件的冷盘读取。CPU paint、事件循环延迟和显示 FPS 未测量。
 
 ### 1.0.0 未执行的手动验收
 

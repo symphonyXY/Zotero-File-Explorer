@@ -196,3 +196,23 @@ export async function verifyQuickSearch(app, url, boot) {
     );
   }
 }
+
+export async function verifyQuickClipboard(app, page, checks) {
+  await page.evaluate(() => window.zfe.call("quick"));
+  const quickPage = app.windows().find((p) => p.url().endsWith("#quick"));
+  assert(quickPage);
+  await quickPage
+    .getByRole("textbox", { name: "搜索文献", exact: true })
+    .waitFor();
+  await quickPage
+    .getByRole("textbox", { name: "搜索文献", exact: true })
+    .fill("residual");
+  await quickPage.waitForTimeout(250);
+  await quickPage.keyboard.press("ArrowDown");
+  await quickPage.keyboard.press("Control+c");
+  await quickPage.waitForFunction(() =>
+    document.querySelector(".operation-status")?.textContent.includes("已复制"),
+  );
+  await quickPage.keyboard.press("Escape");
+  checks.push("independent Spotlight search, keyboard copy and Escape");
+}

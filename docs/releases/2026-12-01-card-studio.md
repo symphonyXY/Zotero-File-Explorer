@@ -23,17 +23,17 @@
 - 路径：`release/ZoteroFileExplorer-Setup.exe`，版本保持 **1.0.0**。
 - 文件大小：**122,995,913 字节**（约 117.30 MiB）。
 - SHA-256：`89459dd870410e0a4b3e2b5c43a487c451ed2a06f515b291b30bc8f8147eaa45`。
-- [安装包记录](../validation/installer.json)日期为 2026-12-01，由打包脚本自动生成，`offlineNsis=true`；[封装冒烟报告](../validation/smoke-packaged.json)确认 `packaged=true`、`version=1.0.0`、`errors=[]`。
+- 2026-12-01 的安装记录保留了 `offlineNsis=true`。封装冒烟确认 `packaged=true`、`version=1.0.0` 且错误列表为空。对应字段见[当次机器快照](../validation/card-studio.json)的 `packaging.installer` 和 `packaging.smokeConclusion`。
 - `npm.cmd run release:verify` 已通过，`release/SHA256SUMS.txt` 与成品哈希一致。构建时需要的工具不影响成品内置离线运行时；全新断网机器实际安装仍属未执行的手工项目。
 
 ## 正式配图
 
-- [浅色主窗](../screenshots/workspace-light.png)：3278 × 2080，完整导航、多样化文献与速览卡预览。
-- [分块工作室](../screenshots/studio-blocks.png)：3278 × 2080，模板入口、模块工具、结构化笔记与折叠状态。
-- [深色设置](../screenshots/settings-dark.png)：3278 × 2080，外观、通透度及分类规则。
-- [独立快捷窗](../screenshots/quick-search.png)：1758 × 1040，搜索与三条结果。
+- 浅色主窗（`workspace-light.png`，3278 × 2080）展示完整导航、多样化文献与速览卡预览。
+- 分块工作室（`studio-blocks.png`，3278 × 2080）展示模板入口、模块工具、结构化笔记与折叠状态。
+- 深色设置（`settings-dark.png`，3278 × 2080）展示外观、通透度及分类规则。
+- 独立快捷窗（`quick-search.png`，1758 × 1040）展示搜索与三条结果。
 
-四张均使用工具逐张打开核验，未见彩色线条花屏、关键文案截断或控件重叠。打包前后核对上述四张正式配图的 SHA-256，全部保持原样。旧 docs/validation/workspace-light.png / studio.png 路径本次由封装冒烟截图更新，已逐张查看并确认清晰无花屏，原有文档链接继续有效。
+四张原图归档在提交 `316a517` 的 `docs/screenshots/`，逐图检查无花屏、关键文案截断或控件重叠。打包前后核对 SHA-256，正式配图保持原样。封装冒烟另行生成主窗和工作室验收图，当次人工复核清晰度，并记录各图的指纹。[截图尺寸与 SHA-256](../validation/card-studio.json)
 
 ## 清理与保留
 

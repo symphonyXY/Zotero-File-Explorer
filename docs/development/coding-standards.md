@@ -6,6 +6,8 @@ TypeScript strict。领域纯函数放 shared；网络、文件检查、索引�
 
 `src/renderer/styles/panels/` 按界面存放文献速览、设置、工作室、快捷窗和卡片工具样式。其入口 `panels.css` 明确载入顺序，跨面板的宽度适配放在 `panels/responsive.css`。
 
+主窗样式从 `workspace.css` 载入。侧栏、标题栏、搜索工具栏、论文表格和背景动效分别放在 `workspace/` 内，跨区域布局与窄窗适配在最后载入的 `workspace/layout.css`。
+
 所有文献身份包含实例、库、条目。原件只读，不向页面提供任意路径操作。自定义规则按顺序匹配，手动确认优先，内置保守识别不可被删除。同步在完整版本围栏后提交，星标/覆盖/草稿独立保存。
 
 禁止在线字体、远程脚本、未清洗 Markdown HTML、页面 Node 集成、跟随 API 重定向或系统代理。异常转为可重试状态，不能吞掉保存失败。

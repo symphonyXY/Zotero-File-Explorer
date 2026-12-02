@@ -1,0 +1,128 @@
+.library-layout {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+.library-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
+  backdrop-filter: none;
+  border-radius: 18px 0 0 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.toolbar-area {
+  padding: 26px 26px 0;
+  flex-shrink: 0;
+}
+.workspace-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 21px;
+}
+.workspace-heading h1 {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  margin-top: 9px;
+}
+.workspace-heading p {
+  font-size: 11px;
+  color: var(--secondary);
+  margin-top: 7px;
+}
+.main-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.main-actions .btn {
+  font-size: 11px;
+  min-height: 32px;
+  padding: 0 10px;
+}
+.main-actions .btn:first-child {
+  min-inline-size: 7.6em;
+}
+.search-box {
+  height: 43px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--solid);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  box-shadow: 0 2px 4px #00000002;
+}
+.search-box > svg {
+  color: var(--muted);
+}
+.search-box input {
+  flex: 1;
+  width: 0;
+  background: none;
+  border: 0;
+  outline: none !important;
+  font-size: 12px;
+  padding: 10px 0;
+}
+.search-box:focus-within {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 58px;
+  flex-wrap: wrap;
+  padding: 10px 0 14px;
+}
+.clear-filter {
+  font-size: 10px;
+  color: var(--muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.clear-filter:hover {
+  color: var(--accent);
+}
+.columns-wrap {
+  position: relative;
+}
+.columns-wrap > .chip {
+  padding: 5px 7px;
+}
+.columns-menu {
+  position: absolute;
+  right: 0;
+  top: 32px;
+  width: 185px;
+}
+.columns-menu label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 7px 9px;
+  font-size: 12px;
+}
+.advanced-bar {
+  display: flex;
+  gap: 7px;
+  padding-bottom: 14px;
+}
+.advanced-bar input {
+  width: 105px;
+  font-size: 11px;
+}
+.advanced-bar select {
+  font-size: 11px;
+}

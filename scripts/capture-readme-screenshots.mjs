@@ -1,4 +1,4 @@
-// Capture real Electron views without DWM transparency, never real library data.
+// 从独立示例库拍摄 README 展示图，封装验收截图由打包流程归档。
 import { _electron as electron } from "playwright-core";
 import { build } from "esbuild";
 import { createRequire } from "node:module";
@@ -155,14 +155,6 @@ try {
   );
   await capture(quick, "quick-search.png");
   assert.equal(errors.length, 0, errors.join("\n"));
-  await fs.copyFile(
-    path.join(images, "workspace-light.png"),
-    "docs/validation/workspace-light.png",
-  );
-  await fs.copyFile(
-    path.join(images, "studio-blocks.png"),
-    "docs/validation/studio.png",
-  );
 } finally {
   if (app) await app.close();
 }

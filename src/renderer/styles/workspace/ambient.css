@@ -1,0 +1,46 @@
+.app-shell {
+  height: 100%;
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  background: rgba(var(--glass-rgb), var(--shell-alpha));
+}
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: calc(1 - (var(--glass-alpha) - 0.16) / 0.84);
+}
+.ambient i {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  filter: blur(86px);
+  border-radius: 50%;
+  background: var(--orb-one);
+  top: -220px;
+  left: -120px;
+  animation: drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.ambient i:nth-child(2) {
+  background: var(--orb-two);
+  left: auto;
+  right: -180px;
+  top: 120px;
+  animation-delay: -6s;
+}
+.ambient i:nth-child(3) {
+  background: var(--orb-three);
+  left: 32%;
+  top: auto;
+  bottom: -300px;
+  animation-delay: -10s;
+}
+@keyframes drift {
+  to {
+    transform: translate3d(24px, 18px, 0) scale(1.06);
+  }
+}

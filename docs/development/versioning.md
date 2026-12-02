@@ -12,4 +12,6 @@ package.json 是唯一版本源，采用 MAJOR.MINOR.PATCH。破坏性架构或�
 
 新改动先记入 `CHANGELOG.md` 的 Unreleased 小节。确定版本时，将对应条目归入该版，在 `docs/releases/vX.Y.Z.md` 编写中文说明，记录日期、用户可见的变化、安装方式与验收边界。打包流程把这份说明复制到版本目录。安装包及本机校验清单由 Git 忽略。[安装包说明](installer.md#分发文件与校验)
 
+归档验收结果时，版本说明链接到该版的固定快照。复用同名原始报告时，记下保存该报告的 Git 提交和文件路径，供以后核对。最近一次打包、冒烟和基准报告统一从[验证记录](../validation/README.md)进入。
+
 [版本记录](../releases/README.md) · [返回开发手册](README.md) · [返回文档导航](../README.md)

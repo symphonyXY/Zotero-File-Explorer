@@ -1,0 +1,52 @@
+.resume-strip {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 22px 10px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.resume-strip .btn {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.studio-container {
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 1250px) {
+  .wordmark {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .toolbar-area {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .workspace-heading {
+    align-items: flex-start;
+  }
+  .main-actions .btn {
+    font-size: 10px;
+    padding: 0 8px;
+  }
+  .main-actions {
+    max-width: 230px;
+  }
+  .clear-filter {
+    margin-left: 0;
+  }
+}
+
+.sidebar svg {
+  flex-shrink: 0;
+}
+.side-bottom > .btn > span {
+  flex-wrap: wrap;
+}
+.side-tools .btn > span {
+  white-space: normal;
+  text-align: left;
+}
