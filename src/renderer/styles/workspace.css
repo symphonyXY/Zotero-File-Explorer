@@ -1,0 +1,7 @@
+/* 按层叠顺序加载主窗样式，跨区域的布局适配放在最后。 */
+@import "./workspace/ambient.css";
+@import "./workspace/sidebar.css";
+@import "./workspace/title-bar.css";
+@import "./workspace/toolbar.css";
+@import "./workspace/paper-table.css";
+@import "./workspace/layout.css";

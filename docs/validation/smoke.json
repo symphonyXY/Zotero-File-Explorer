@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-09T03:49:06.249Z",
+  "executable": "development",
+  "runtime": {
+    "version": "1.0.0",
+    "packaged": false,
+    "electron": "45.5.0",
+    "chromium": "156.0.8078.109",
+    "node": "24.22.3"
+  },
+  "checks": [
+    "approved app icon hashes, native icon loading and native Tray creation with the taskbar color ICO",
+    "main workspace selected by URL, independent of quick-window loading order",
+    "500 papers virtualized",
+    "sidebar clickable items uniformly 14px",
+    "no atomic island or transparency control on initial workspace",
+    "compact 3-column table, 1:1 column resize, exact-fit status/cardState min widths",
+    "quoted search and Ctrl+F",
+    "real CF_HDROP written and verified in PowerShell",
+    "Ctrl multi-selection and two-file CF_HDROP",
+    "attachment expansion and row selection",
+    "quick search identity, deferred actions, IME, native control focus and selected input text",
+    "100-row quick window with hit count, 200-paper IPC pages, retry of the failed offset and late previous page discarded",
+    {
+      "transparencyVisualDifference": {
+        "meanRgbDifference": 6.750485033350137,
+        "changedPixelRatio": 0.24732461813254497
+      },
+      "solidColor": "rgba(255, 255, 255, 0.9)",
+      "clearColor": "rgba(255, 255, 255, 0.34)",
+      "nativeDesktopMaterial": false
+    },
+    "transparency 0/100 visible pixels, saved values, quick window propagation, cancel rollback and system solid fallback",
+    "ordinary status bar copy-error retry",
+    "settings live preview, language, theme cards, palette, Escape rollback",
+    "block editing/reorder/collapse/delete, modules and metadata, exact mode roundtrip, split toolbar, template confirmation/append, custom template persistence/default/delete, safe reading",
+    "closing last studio tab via X returns cleanly to library",
+    "isolated preload and no Markdown script execution",
+    "independent Spotlight search, keyboard copy and Escape",
+    "Electron main process exited",
+    "original attachment SHA-256 unchanged",
+    "check-draft-session",
+    "check-workspace-session",
+    "check-page-session"
+  ],
+  "errors": [],
+  "manual": [
+    "Native mouse drag to Explorer/WeChat and Shift modifiers",
+    "real Zotero authorization/upload",
+    "clean offline PC and DPI 125/150/200%"
+  ]
+}

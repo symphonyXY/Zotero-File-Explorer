@@ -1,0 +1,431 @@
+/* Apple OS 27 全生态液态玻璃设计令牌：纯净中性画布 + 四款系统强调色 + 1px 光标折光亮边。 */
+:root {
+  font-family:
+    "SF Pro Display", "Inter", "Segoe UI Variable", "Microsoft YaHei UI",
+    sans-serif;
+  font-size: 14px;
+  color: var(--text);
+
+  /* 纯净中性画布（浅色基准） */
+  --window-bg: #f5f5f7;
+  --surface-solid: #ffffff;
+  --surface-subtle: #f5f5f7;
+  --bg: var(--window-bg);
+  --surface: var(--surface-solid);
+  --solid: var(--surface-solid);
+  --subtle: rgba(29, 29, 31, 0.045);
+  --hover: rgba(29, 29, 31, 0.075);
+  --line: rgba(29, 29, 31, 0.09);
+  --line-strong: rgba(29, 29, 31, 0.14);
+  --text: #1d1d1f;
+  --secondary: #5e5e63;
+  --muted: #6e6e73;
+  --highlight: #ffffff;
+  --highlight-rgb: 255, 255, 255;
+
+  /* Apple 官方语义宝石状态色 */
+  --sem-green: #34c759;
+  --sem-green-text: #1f7a36;
+  --sem-orange: #ff9500;
+  --sem-orange-text: #a85400;
+  --sem-red: #ff3b30;
+  --sem-red-text: #d70015;
+  --success: var(--sem-green-text);
+  --warning: var(--sem-orange-text);
+  --danger: var(--sem-red);
+
+  /* 默认系统强调色：苹果经典蓝（浅色） */
+  --accent: #006ce0;
+  --on-accent: #ffffff;
+  --button-accent: var(--accent);
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+  --ambient: #bde0ff;
+  --ambient-2: #d8ecff;
+
+  /* Apple OS 27 液态玻璃材质与 1px 镜面折射参数 */
+  --glass-rgb: 255, 255, 255;
+  --glass-alpha: 0.62;
+  --shell-alpha: 0.62;
+  --glass-blur: 22.5px;
+  --glass-sat: 178%;
+  --rim-alpha: 0.56;
+  --specular:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+  --shadow:
+    0 18px 46px -14px rgba(15, 20, 30, 0.14),
+    0 2px 10px rgba(15, 20, 30, 0.045);
+  --shadow-sm: 0 2px 8px rgba(15, 20, 30, 0.055);
+
+  /* 同心几何圆角基准（外圆角 = 内圆角 + 间距） */
+  --r-window: 22px;
+  --r-card: 16px;
+  --r-control: 10px;
+  --r-badge: 7px;
+  --r-pill: 999px;
+
+  /* Apple 精准阻尼过渡时间 */
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed: 1;
+  --motion-time: calc(260ms * var(--speed));
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  color-scheme: light;
+}
+
+/* 纯粹深空炭黑 */
+[data-theme="dark"] {
+  --window-bg: #121214;
+  --surface-solid: #1d1d20;
+  --surface-subtle: #252529;
+  --subtle: rgba(255, 255, 255, 0.055);
+  --hover: rgba(255, 255, 255, 0.095);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #f5f5f7;
+  --secondary: #a1a1a6;
+  --muted: #8e8e93;
+  --highlight: #ffffff;
+  --highlight-rgb: 255, 255, 255;
+
+  --sem-green: #30d158;
+  --sem-green-text: #30d158;
+  --sem-orange: #ff9f0a;
+  --sem-orange-text: #ff9f0a;
+  --sem-red: #ff453a;
+  --sem-red-text: #ff5e57;
+
+  --glass-rgb: 29, 29, 32;
+  --specular:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.65);
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.32);
+  color-scheme: dark;
+}
+
+/* 夜间护眼 4.0（低蓝光柔和暖暗底） */
+[data-theme="eyecare"] {
+  --window-bg: #161618;
+  --surface-solid: #212124;
+  --surface-subtle: #29292d;
+  --subtle: rgba(230, 228, 223, 0.055);
+  --hover: rgba(230, 228, 223, 0.095);
+  --line: rgba(230, 228, 223, 0.105);
+  --line-strong: rgba(230, 228, 223, 0.16);
+  --text: #e6e4df;
+  --secondary: #a8a6a1;
+  --muted: #95938e;
+  --highlight: #dcd9d2;
+  --highlight-rgb: 220, 217, 210;
+
+  --sem-green: #47c266;
+  --sem-green-text: #47c266;
+  --sem-orange: #e09624;
+  --sem-orange-text: #e09624;
+  --sem-red: #e0524a;
+  --sem-red-text: #e66962;
+
+  --glass-rgb: 33, 33, 36;
+  --specular:
+    inset 0 1px 0 rgba(220, 217, 210, 0.13),
+    inset 0 0 0 1px rgba(220, 217, 210, 0.07);
+  --shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.62);
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+/* === 四款 Apple 系统强调色 × 三档外观（WCAG 2.2 全组合 ≥ 4.5:1） === */
+[data-palette="blue"][data-theme="light"] {
+  --accent: #006ce0;
+  --on-accent: #ffffff;
+  --ambient: #bde0ff;
+  --ambient-2: #d8ecff;
+}
+[data-palette="blue"][data-theme="dark"] {
+  --accent: #2997ff;
+  --on-accent: #081524;
+  --ambient: #1a4d8f;
+  --ambient-2: #0f2e5c;
+}
+[data-palette="blue"][data-theme="eyecare"] {
+  --accent: #64aeff;
+  --on-accent: #0c1826;
+  --ambient: #1d3f6b;
+  --ambient-2: #152d4d;
+}
+
+[data-palette="indigo"][data-theme="light"] {
+  --accent: #5856d6;
+  --on-accent: #ffffff;
+  --ambient: #d6d5ff;
+  --ambient-2: #e6e5ff;
+}
+[data-palette="indigo"][data-theme="dark"] {
+  --accent: #8380ff;
+  --on-accent: #12112b;
+  --ambient: #34328a;
+  --ambient-2: #22205c;
+}
+[data-palette="indigo"][data-theme="eyecare"] {
+  --accent: #9492f2;
+  --on-accent: #141329;
+  --ambient: #2f2e6b;
+  --ambient-2: #21204d;
+}
+
+[data-palette="teal"][data-theme="light"] {
+  --accent: #007a87;
+  --on-accent: #ffffff;
+  --ambient: #bceef5;
+  --ambient-2: #d9f6fa;
+}
+[data-palette="teal"][data-theme="dark"] {
+  --accent: #40c8e0;
+  --on-accent: #081d24;
+  --ambient: #125061;
+  --ambient-2: #0c3642;
+}
+[data-palette="teal"][data-theme="eyecare"] {
+  --accent: #63c4d4;
+  --on-accent: #0b1d22;
+  --ambient: #19434f;
+  --ambient-2: #123038;
+}
+
+[data-palette="graphite"][data-theme="light"] {
+  --accent: #1d1d1f;
+  --on-accent: #ffffff;
+  --ambient: #dfdfe6;
+  --ambient-2: #eaeaef;
+}
+[data-palette="graphite"][data-theme="dark"] {
+  --accent: #e5e5ea;
+  --on-accent: #141416;
+  --ambient: #3a3a40;
+  --ambient-2: #28282c;
+}
+[data-palette="graphite"][data-theme="eyecare"] {
+  --accent: #d4d2cd;
+  --on-accent: #18181a;
+  --ambient: #333336;
+  --ambient-2: #252528;
+}
+
+/* 基础重置 */
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  background: var(--window-bg);
+}
+[data-material="true"] body {
+  background: transparent;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+button,
+input,
+select,
+textarea {
+  outline: none;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+svg {
+  flex-shrink: 0;
+  stroke-width: 1.75;
+}
+input,
+textarea {
+  border: 1px solid var(--line);
+  background: var(--surface-solid);
+  border-radius: var(--r-control);
+  padding: 8px 12px;
+  min-width: 0;
+  font-size: 13.5px;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+input:focus,
+textarea:focus {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+small {
+  font-size: 12px;
+}
+a {
+  color: var(--accent);
+}
+.muted {
+  color: var(--muted);
+}
+
+/* 液态玻璃表面：仅用于导航、浮层和快捷窗壳层（严禁玻璃叠玻璃） */
+.glass {
+  background: rgba(var(--glass-rgb), var(--glass-alpha));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow: var(--specular), var(--shadow-sm);
+  border: 1px solid var(--line);
+}
+
+/* 随鼠标方位流转的 1px 磨边水晶折射亮边（Angular Specular Rim） */
+.glass-rim {
+  position: relative;
+}
+.glass-rim::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(var(--highlight-rgb), var(--rim-alpha)),
+    color-mix(in srgb, var(--accent) 26%, transparent) 42%,
+    transparent 74%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+}
+.glass-rim[data-rim-active="true"]::after {
+  opacity: 1;
+}
+
+/* 细腻自适应滚动条 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 28%, transparent);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted) 48%, transparent);
+}
+
+/* 系统透明关闭 / 减少动效无障碍兜底 */
+[data-transparent="false"] .glass,
+[data-transparent="false"] .popover {
+  background: var(--surface-solid);
+  backdrop-filter: none;
+}
+[data-transparent="false"] .glass-rim::after {
+  display: none;
+}
+[data-transparent="false"] .ambient {
+  display: none;
+}
+[data-transparent="false"] .app-shell {
+  background: var(--window-bg);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .popover,
+  .app-shell {
+    background: var(--surface-solid);
+    backdrop-filter: none;
+  }
+  .ambient,
+  .glass-rim::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  button:active {
+    transform: none !important;
+  }
+}
+
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+[data-motion="off"] button:active {
+  transform: none !important;
+}
+[data-motion="reduced"] {
+  --motion-time: 90ms;
+}
+[data-motion="reduced"] .btn:active {
+  transform: none;
+}
+[data-paused="true"] *,
+[data-paused="true"] *::before,
+[data-paused="true"] *::after {
+  animation-play-state: paused !important;
+}

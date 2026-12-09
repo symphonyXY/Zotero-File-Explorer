@@ -1,0 +1,7 @@
+/* 按原层叠顺序载入各界面，主题令牌集中在 tokens.css。 */
+@import "./panels/inspector.css";
+@import "./panels/settings.css";
+@import "./panels/studio.css";
+@import "./panels/quick-search.css";
+@import "./panels/responsive.css";
+@import "./panels/card-tools.css";

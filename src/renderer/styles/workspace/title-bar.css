@@ -1,0 +1,127 @@
+/* 一体化融合顶栏与非侵入式操作回执条。 */
+.main-shell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.titlebar {
+  height: 52px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px 0 14px;
+  position: relative;
+  z-index: 20;
+  -webkit-app-region: drag;
+  user-select: none;
+  gap: 12px;
+}
+.titlebar button {
+  -webkit-app-region: no-drag;
+}
+.title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.titlebar-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.titlebar-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.titlebar-count {
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.title-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.title-actions .btn {
+  min-height: 32px;
+  font-size: 13px;
+  padding: 0 12px;
+}
+/* 锁定首个主动作按钮最小宽度，防止「复制文件 / 查看附件」切换时发生跳动。 */
+.title-actions .btn:first-child {
+  min-inline-size: 7.8em;
+}
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.window-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--line);
+  margin: 0 4px;
+}
+.window-controls .icon-btn {
+  width: 32px;
+  height: 28px;
+  min-height: 28px;
+  border-radius: 8px;
+  color: var(--secondary);
+}
+.window-controls .icon-btn:hover {
+  color: var(--text);
+}
+.window-controls .close:hover {
+  background: var(--sem-red);
+  color: #ffffff;
+}
+
+.operation-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 6px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-solid);
+  color: var(--secondary);
+  font-size: 13px;
+}
+.operation-status.idle {
+  min-height: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+.operation-status > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.operation-status.error {
+  color: var(--sem-red-text);
+}
+.operation-status.success > svg {
+  color: var(--sem-green-text);
+}
+.operation-status .btn {
+  min-height: 28px;
+  font-size: 12.5px;
+  padding: 0 10px;
+}

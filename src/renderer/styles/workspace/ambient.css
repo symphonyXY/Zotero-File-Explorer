@@ -1,0 +1,27 @@
+/* Apple OS 27 极克制琉璃底层环境光：仅在通边侧栏与融合顶栏背后衬一缕清澈柔光，绝不干扰正文。 */
+.app-shell {
+  height: 100%;
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  background: rgba(var(--glass-rgb), var(--shell-alpha));
+}
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: calc(1 - (var(--glass-alpha) - 0.32) / 0.58);
+  background:
+    radial-gradient(
+      520px 380px at 8% 4%,
+      var(--ambient),
+      transparent 70%
+    ),
+    radial-gradient(
+      460px 320px at 88% 0%,
+      var(--ambient-2),
+      transparent 72%
+    );
+}

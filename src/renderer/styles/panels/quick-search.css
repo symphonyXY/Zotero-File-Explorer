@@ -1,0 +1,239 @@
+/* 独立分栏 Spotlight 快捷搜索窗：左侧实时检索结果 + 右侧记忆速览卡实时预览。 */
+.quick-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.quick-shell .titlebar {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+}
+.quick-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.quick-search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  box-shadow: none !important;
+  outline: none;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 4px 0;
+  color: var(--text);
+}
+.quick-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(260px, 1.05fr);
+}
+.quick-results {
+  overflow: auto;
+  padding: 10px;
+  border-right: 1px solid var(--line);
+}
+.quick-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  min-height: 62px;
+  user-select: none;
+  cursor: pointer;
+  transition: background 110ms ease;
+}
+.quick-row:hover {
+  background: var(--hover);
+}
+.quick-row.active {
+  background: var(--accent-soft);
+}
+.quick-row-text {
+  flex: 1;
+  min-width: 0;
+}
+.quick-row strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quick-row small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+  color: var(--secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quick-file {
+  width: 34px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--subtle);
+  color: var(--secondary);
+  flex-shrink: 0;
+}
+.quick-file.has-card {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.quick-star {
+  color: var(--sem-orange);
+  flex-shrink: 0;
+}
+.quick-empty {
+  text-align: center;
+  color: var(--secondary);
+  font-size: 13.5px;
+  line-height: 1.7;
+  max-width: 340px;
+  margin: 64px auto 20px;
+}
+.quick-empty > svg {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+.quick-empty .btn {
+  margin-top: 14px;
+}
+
+/* 右侧实时记忆速览卡分栏 */
+.quick-peek {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface-solid);
+}
+.quick-peek-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 18px;
+}
+.quick-peek-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.quick-peek-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.quick-peek h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+.quick-peek-authors {
+  font-size: 12.5px;
+  color: var(--secondary);
+  margin-top: 4px;
+}
+.quick-peek-tldr {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+.quick-peek-tldr span,
+.quick-peek-abstract span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.quick-peek-tldr p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.quick-peek-kws {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+.quick-peek-md {
+  margin-top: 12px;
+}
+.quick-peek-md .markdown {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.quick-peek-md .markdown h1 {
+  font-size: 14.5px;
+  margin: 12px 0 4px;
+}
+.quick-peek-abstract {
+  margin-top: 12px;
+}
+.quick-peek-abstract p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+.quick-peek-none {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.quick-peek-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-subtle);
+}
+.quick-peek-actions .btn {
+  flex: 1;
+  min-height: 32px;
+  font-size: 13px;
+}
+
+.quick-shell > footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-subtle);
+}
+.quick-shell > footer > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}

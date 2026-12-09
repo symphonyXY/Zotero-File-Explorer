@@ -1,0 +1,304 @@
+/* 速览卡工作室：清爽标签栏、紧凑文献标题栏、3 秒记忆锚点条、分屏编辑器与纯净阅读视图。 */
+.studio {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-solid);
+  border-radius: 16px 0 0 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+  animation: sheet-in var(--motion-time) var(--ease-apple);
+}
+.workbench-tabs {
+  height: 46px;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 18px;
+  overflow: auto;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-subtle);
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary);
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-right: 6px;
+  transition:
+    background 130ms ease,
+    color 130ms ease;
+}
+.back-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.workbench-tab {
+  display: flex;
+  align-items: center;
+  border-radius: 9px;
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  max-width: 240px;
+  transition: background 130ms ease;
+}
+.workbench-tab:hover {
+  background: var(--hover);
+}
+.workbench-tab.active {
+  background: var(--surface-solid);
+  border-color: var(--line);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+.workbench-tab button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 5px;
+  color: var(--secondary);
+}
+.workbench-tab.active button:first-child {
+  color: var(--text);
+  font-weight: 500;
+}
+.workbench-tab button:first-child {
+  flex: 1;
+  font-size: 13px;
+}
+.workbench-tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workbench-tab small {
+  font-size: 11.5px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.workbench-tab small[data-status="failed"] {
+  color: var(--sem-red-text);
+}
+
+.studio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 24px 12px;
+}
+.studio-paper-meta {
+  min-width: 0;
+  flex: 1;
+}
+.studio-header h2 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-header p {
+  font-size: 12.5px;
+  color: var(--secondary);
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.studio-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px 12px;
+  gap: 14px;
+}
+.draft-status {
+  font-size: 12.5px;
+  color: var(--secondary);
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.draft-status > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sem-green);
+}
+.draft-status[data-status="pending"] > span {
+  background: var(--accent);
+}
+.draft-status[data-status="failed"] > span {
+  background: var(--sem-red);
+}
+
+/* 工作室内置 3 秒记忆锚点条 */
+.studio-recall-strip {
+  margin: 0 24px 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.studio-recall-tldr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.studio-recall-tldr input {
+  flex: 1;
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.studio-recall-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.studio-paste-box {
+  margin: 0 24px 12px;
+}
+
+.studio-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  margin: 0 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-solid);
+}
+.editor-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.markdown-toolbar {
+  min-height: 42px;
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 3px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-subtle);
+}
+.markdown-toolbar > span {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+  padding-right: 8px;
+}
+.markdown-toolbar .icon-btn {
+  width: 28px;
+  min-height: 28px;
+}
+.editor-pane textarea {
+  flex: 1;
+  resize: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+  outline: none !important;
+  line-height: 1.8;
+  padding: 20px 22px;
+  font-family:
+    "Cascadia Code", Consolas, "Inter", "Microsoft YaHei UI", monospace;
+  font-size: 13.5px;
+  background: transparent;
+  min-height: 0;
+}
+.split-handle {
+  cursor: col-resize;
+  background: var(--line);
+  transition: background 140ms ease;
+}
+.split-handle:hover {
+  background: var(--accent);
+}
+.preview-pane {
+  overflow: auto;
+  padding: 24px 28px;
+  min-width: 0;
+  position: relative;
+}
+.mode-read {
+  display: block;
+}
+.mode-read .preview-pane {
+  height: 100%;
+  padding: 32px max(28px, calc((100% - 740px) / 2));
+}
+.mode-read .markdown {
+  font-size: 15px;
+  line-height: 1.85;
+}
+.read-tldr {
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+.card-picker {
+  padding: 36px;
+  display: flex;
+  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.card-picker h3 {
+  font-size: 16px;
+}
+.conflict-panel {
+  margin: 0 24px 12px;
+  padding: 14px 16px;
+  background: var(--accent-soft);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.conflict-panel.danger-panel {
+  background: color-mix(in srgb, var(--sem-red) 10%, var(--surface-solid));
+  border: 1px solid color-mix(in srgb, var(--sem-red) 28%, transparent);
+}
+.conflict-panel pre {
+  max-height: 150px;
+  overflow: auto;
+  white-space: pre-wrap;
+  padding: 10px 12px;
+  background: var(--surface-solid);
+  border-radius: 8px;
+  margin: 0;
+  font-size: 12.5px;
+}
+.conflict-panel h3 {
+  font-size: 14px;
+}

@@ -1,0 +1,47 @@
+/* 跨区域工作区适配与恢复条。 */
+.resume-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 18px 8px;
+  font-size: 12.5px;
+  color: var(--secondary);
+}
+.resume-strip .btn {
+  min-height: 30px;
+  font-size: 12.5px;
+  padding: 0 10px;
+  background: var(--surface-solid);
+}
+.studio-container {
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 1120px) {
+  .titlebar-count {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .toolbar-area {
+    padding: 12px 14px 8px;
+  }
+  .title-actions .btn {
+    padding: 0 9px;
+    font-size: 12.5px;
+  }
+  .clear-filter {
+    margin-left: 0;
+  }
+}
+.sidebar svg {
+  flex-shrink: 0;
+}
+.side-bottom > .btn > span {
+  flex-wrap: nowrap;
+}
+.side-tools .btn > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

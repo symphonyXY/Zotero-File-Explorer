@@ -1,0 +1,57 @@
+/* 窄窗布局适配与防嵌套玻璃兜底。 */
+@media (max-width: 960px) {
+  .settings-body {
+    flex-direction: column;
+  }
+  .settings-nav {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 16px 10px;
+  }
+  .settings-nav nav {
+    flex-direction: row;
+    overflow: auto;
+  }
+  .settings-nav-item {
+    width: auto;
+    white-space: nowrap;
+  }
+  .palette-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio-header {
+    padding: 14px 16px 10px;
+  }
+  .studio-mode,
+  .card-tools-wrap,
+  .studio-recall-strip,
+  .studio-body {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+  .studio-mode {
+    padding: 0;
+    margin-bottom: 10px;
+  }
+  .card-tools-hint {
+    display: none;
+  }
+  .template-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .quick-split {
+    grid-template-columns: 1fr;
+  }
+  .quick-peek {
+    display: none;
+  }
+}
+
+/* 设置外壳采用高可读实底，避免弹窗上再叠模糊导致字迹灰浊。 */
+.settings-panel {
+  backdrop-filter: none;
+}
